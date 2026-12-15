@@ -11,18 +11,18 @@ preview with voiceover, a downloadable flyer, script, and caption.
 Option A — Direct upload (fastest):
 1. Cloudflare dashboard -> Workers & Pages -> Create -> Pages -> Upload assets
 2. Project name: covaads
-3. Upload index.html and _headers (or covaads-cloudflare.zip)
+3. Upload the contents of the `public/` folder (or covaads-cloudflare.zip)
 4. Deploy. Your site goes live at https://covaads.pages.dev
 
 Option B — GitHub (auto-deploy on every push):
 1. Push this folder to a GitHub repo named `covaads`
 2. Cloudflare dashboard -> Workers & Pages -> Create -> Pages -> Connect to Git
 3. Pick the repo. Framework preset: None. Build command: (empty).
-   Build output directory: / (repository root — index.html is at the root)
+   Build output directory: public
 4. Deploy.
 
 Option C — Wrangler CLI:
-  npx wrangler pages deploy . --project-name covaads
+  npx wrangler pages deploy public --project-name covaads
 
 ## Status
 - Checkout is marked "coming soon" — payments are not connected yet.
