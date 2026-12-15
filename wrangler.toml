@@ -1,0 +1,3 @@
+name = "covaads"
+compatibility_date = "2026-12-15"
+pages_build_output_dir = "."
