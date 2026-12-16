@@ -154,6 +154,15 @@ section{padding:56px 0}
 .btn-dark{background:#073b2a;color:#fff}
 .btn-outline{background:transparent;border:1.5px solid #c8d5c8;color:#132019}
 .tts-note{font-size:.83rem;color:#6a7a6e;margin-top:12px}
+.voice-picker{display:flex;align-items:center;gap:10px;margin-top:14px}
+.voice-picker label{font-size:.87rem;font-weight:800;white-space:nowrap}
+.voice-picker select{flex:1;min-width:0;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.player-panel .voice-picker{margin:0 0 12px}
+.player-panel .voice-picker label{color:#d6e8da}
+.player-panel .voice-picker select{background:#17211a;color:#fff;border-color:rgba(255,255,255,.35)}
+.trial-badge{margin-top:14px;text-align:center;background:rgba(255,200,0,.16);border:1px solid rgba(255,200,0,.55);color:var(--yellow);font-weight:800;font-size:.9rem;padding:9px 12px;border-radius:999px}
+.trial-badge.used-up{background:rgba(255,75,36,.16);border-color:rgba(255,75,36,.6);color:#ffb59f}
+.trial-note{font-size:.9rem;font-weight:700;color:var(--green2);margin:-8px 0 16px}
 .shuffle-row{display:flex;justify-content:center;margin-top:24px}
 
 /* Examples */
@@ -243,7 +252,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
       <a class="btn btn-ghost" href="#video">See the video</a>
     </div>
     <div class="hero-facts">
-      <span>9:16 for TikTok &amp; Reels</span><span>4 animated scenes</span><span>English or Pidgin voice</span><span>Flyer included</span>
+      <span>9:16 for TikTok &amp; Reels</span><span>4 animated scenes</span><span>Real voice in the video</span><span>2 free video trials</span><span>Flyer included</span>
     </div>
   </div>
 </header>
@@ -334,13 +343,17 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
   <div class="wrap">
     <div class="section-head">
       <h2>Your video ad</h2>
-      <p>Four scenes built from your details above — hook, benefit, price, and your WhatsApp — animated with zoom, pan and slide effects, big captions burned in, and a voice talking over the preview.</p>
+      <p>Four scenes built from your details above — hook, benefit, price, and your WhatsApp — animated with zoom, pan and slide effects, big captions burned in, and a real voice talking over it, in the preview and inside the exported file.</p>
     </div>
     <div class="video-grid">
       <div class="player-panel">
         <canvas id="videoCanvas" width="720" height="1280" aria-label="Vertical 9 by 16 video ad preview"></canvas>
         <div class="video-progress"><div id="videoProgressFill"></div></div>
         <div class="video-time"><span id="videoClock">0.0s</span><span>9:16 · 720×1280</span></div>
+        <div class="voice-picker">
+          <label for="voiceSelectVideo">Voice</label>
+          <select id="voiceSelectVideo" class="voice-select" aria-label="Choose the voice for your video"></select>
+        </div>
         <div class="video-controls">
           <button type="button" class="btn btn-yellow" id="playVideoBtn">▶ Play video with voice</button>
           <div class="row">
@@ -348,7 +361,8 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
             <button type="button" class="btn btn-light" id="exportVideoBtn">Export video</button>
           </div>
         </div>
-        <p id="videoStatus" role="status">Press play to watch it with the voice. Export records the full video in real time, so keep this tab open.</p>
+        <p class="trial-badge" id="trialBadge">2 free video trials — real voice included</p>
+        <p id="videoStatus" role="status">Press play to watch it with the real voice — listening is always free. Export records the full video with the voice inside it, in real time, so keep this tab open.</p>
       </div>
       <div>
         <div class="voice-row">
@@ -366,10 +380,10 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
           <figure class="scene-card"><canvas id="scene3" width="360" height="640"></canvas><figcaption>4 · Order now<span>Your WhatsApp, big</span></figcaption></figure>
         </div>
         <div class="honest-note">
-          <strong>About the voice in the export — straight talk:</strong> the preview talks using your phone or computer’s built-in voice, but browsers cannot put that device voice inside a video file. So the exported WebM video is <strong>silent, with the big captions burned in</strong>. To post it with sound, add your own voiceover in TikTok or CapCut using the script below — or record the preview. A real recorded Nigerian voice in the export is exactly what a paid version would add.
+          <strong>Real voice, inside the file:</strong> pick from 12 voices and the exported video carries that voice with it — no need to record anything yourself. Your <strong>first 2 video exports are free</strong> (watermarked); playing the preview and hearing the voice never uses a trial. If the voice service cannot be reached, the export falls back to silent with captions and your trial is not used.
         </div>
         <div class="honest-note">
-          <strong>Posting tip:</strong> WebM uploads well from a computer. If TikTok on your phone refuses the file, open it in CapCut and export — that also lets you add trending music under your voice.
+          <strong>Posting tip:</strong> WebM uploads well from a computer. If TikTok on your phone refuses the file, open it in CapCut and export — that also lets you add trending music quietly under the voice.
         </div>
       </div>
     </div>
@@ -380,7 +394,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
   <div class="wrap">
     <div class="section-head">
       <h2>Now the words that sell it</h2>
-      <p>Generated from the details you entered above. Record the voiceover over your flyer or product video, then paste the caption.</p>
+      <p>Generated from the details you entered above. Hear the voiceover in a real voice, export your video, then paste the caption when you post.</p>
     </div>
     <div class="pack-grid">
       <article class="pack-card">
@@ -392,11 +406,15 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
           <button type="button" data-lang="hype" aria-pressed="false">Hype</button>
         </div>
         <div class="output" id="scriptOut"></div>
+        <div class="voice-picker">
+          <label for="voiceSelectScript">Voice</label>
+          <select id="voiceSelectScript" class="voice-select" aria-label="Choose the voice for the preview"></select>
+        </div>
         <div class="card-actions">
           <button type="button" class="btn btn-dark" id="speakBtn">▶ Hear a preview</button>
           <button type="button" class="btn btn-outline" data-copy="scriptOut">Copy script</button>
         </div>
-        <p class="tts-note">Preview uses your phone or computer’s built-in voice, so it will sound different on every device — and Pidgin will be read with that device’s accent. Record your own voice, or a voice actor’s, for the final ad.</p>
+        <p class="tts-note">Preview uses the real voice you pick above — the same voice that goes inside your exported video. The voices speak English, so a Pidgin script is read as written, with an English accent. Listening never uses a free trial.</p>
       </article>
 
       <article class="pack-card">
@@ -430,7 +448,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
     <div class="how-grid">
       <div class="how-item"><div class="big">1</div><h3>Type what you sell</h3><p>Business name, product, price, one strong reason to buy, and your WhatsApp number. Add a product photo if you have one.</p></div>
       <div class="how-item"><div class="big">2</div><h3>Pick a look</h3><p>Switch templates, colours and sizes until it feels like your brand. Everything updates instantly, right on your phone.</p></div>
-      <div class="how-item"><div class="big">3</div><h3>Download &amp; post</h3><p>Save the flyer, copy the caption, record the voiceover script. Post it on TikTok, Instagram and WhatsApp Status the same minute.</p></div>
+      <div class="how-item"><div class="big">3</div><h3>Download &amp; post</h3><p>Export the video with the voice inside it, save the flyer, copy the caption. Post it on TikTok, Instagram and WhatsApp Status the same minute.</p></div>
     </div>
   </div>
 </section>
@@ -444,7 +462,8 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
     <div class="pricing-grid">
       <article class="price-card">
         <h3>Free</h3><div class="price">₦0</div>
-        <ul><li>Watermarked 9:16 video ad + flyers</li><li>All 4 templates &amp; colour themes</li><li>English, Pidgin &amp; hype scripts</li><li>Caption + hashtags</li><li>Small “Made with CovaAds” mark</li></ul>
+        <p class="trial-note" id="trialNote">You have 2 of 2 free video exports left (real voice included, watermarked). Listening to previews never uses a trial.</p>
+        <ul><li>2 free video exports with real voice</li><li>Watermarked 9:16 video ad + flyers</li><li>All 4 templates &amp; colour themes</li><li>English, Pidgin &amp; hype scripts</li><li>Caption + hashtags</li><li>Small “Made with CovaAds” mark</li></ul>
         <a class="btn btn-green" href="#maker">Make a free flyer</a>
       </article>
       <article class="price-card featured">
@@ -456,7 +475,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
       <article class="price-card">
         <span class="soon">Checkout coming soon</span>
         <h3 style="margin-top:8px">Pro</h3><div class="price">₦5,000 <small>/ month</small></div>
-        <ul><li>Clean HD videos &amp; flyers all month</li><li>Real voice baked into the video</li><li>No watermark, ever</li><li>Saved brand colours &amp; details</li><li>New templates first</li><li>For sellers who post every week</li></ul>
+        <ul><li>Clean HD videos &amp; flyers all month</li><li>Real voice in every video, no trial limit</li><li>No watermark, ever</li><li>Saved brand colours &amp; details</li><li>New templates first</li><li>For sellers who post every week</li></ul>
         <button type="button" class="btn btn-disabled" disabled>Coming soon</button>
       </article>
     </div>
@@ -466,13 +485,14 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
 <section style="padding-top:8px">
   <div class="wrap faq">
     <div class="section-head"><h2>Questions, answered straight</h2></div>
-    <details><summary>Is the free flyer really free?</summary><p>Yes. You can design and download as many watermarked flyers as you like, with the script and caption included. There is no sign-up and no card.</p></details>
+    <details><summary>Is the free flyer really free?</summary><p>Yes. You can design and download as many watermarked flyers as you like, with the script and caption included. Video exports with the real voice are free for your first 2 trials. There is no sign-up and no card.</p></details>
+    <details><summary>How do the 2 free trials work?</summary><p>Your first 2 complete video exports — real voice inside the file, small watermark — are free. A trial is only used when an export with the voice downloads successfully. Playing the video, hearing voice previews, and downloading flyers never use a trial. After the 2 trials, paid plans will unlock more exports when checkout opens.</p></details>
     <details><summary>Why is there a watermark?</summary><p>The free flyer carries a small “Made with CovaAds” mark. That is how other sellers find the tool. Clean, no-watermark HD downloads will come with the paid plans.</p></details>
     <details><summary>Can I pay for Pro now?</summary><p>Not yet — checkout is still being set up, so the paid buttons are switched off on purpose. Use the free version today; paid plans will open here when payment is ready.</p></details>
     <details><summary>Do I need a product photo?</summary><p>No. Without a photo, the maker designs a graphic background in your colours. But a real, bright photo of what you sell will almost always sell better — natural light near a window works well.</p></details>
     <details><summary>What sizes should I post?</summary><p>Square (1080×1080) works everywhere. Portrait (1080×1350) takes up more of the screen on Instagram and Facebook feeds, so it often gets more attention. Both are included free.</p></details>
-    <details><summary>Is the voice preview a real Nigerian voice?</summary><p>No, and we will not pretend it is. The preview uses your device’s built-in text-to-speech voice just so you can hear the timing. The script itself is yours to record in your own voice — that usually sounds more trustworthy in an ad anyway.</p></details>
-    <details><summary>Why is my exported video silent?</summary><p>The preview voice comes from your device’s built-in text-to-speech, and browsers do not allow that voice to be recorded into a video file. Your export still has the animation and big captions. Add your own voiceover in TikTok or CapCut with the script we generate — a paid version with a real recorded voice baked in is the plan.</p></details>
+    <details><summary>What voices can I choose?</summary><p>There are 12 real voices to pick from in the video section. They speak English, so an English or Hype script sounds natural, while a Pidgin script is read as written with an English accent. The voice you hear in the preview is the same one that goes inside your exported video.</p></details>
+    <details><summary>Does the exported video include the voice?</summary><p>Yes — the exported file carries the real voice with the animation and big captions, ready to post. The only exception: if the voice service cannot be reached or your browser cannot mix audio, the export falls back to silent with captions, we tell you on screen, and no free trial is used.</p></details>
     <details><summary>Where does my photo go?</summary><p>Your photo is used inside your browser to draw the flyer. This page has no account and no upload server, so closing the page clears it.</p></details>
   </div>
 </section>
@@ -481,7 +501,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
   <div class="wrap">
     <h2>Your next customer is scrolling right now.</h2>
     <p>Give them something worth stopping for — flyer, voiceover and caption, in about a minute.</p>
-    <a class="btn btn-dark" href="#maker" style="background:#073b2a;color:#fff">Make my free flyer</a>
+    <a class="btn btn-dark" href="#maker" style="background:#073b2a;color:#fff">Make my free ad video</a>
   </div>
 </section>
 </main>
@@ -520,7 +540,7 @@ var PRESETS=[
    data:{business:"Gadget Plug NG",category:"gadgets",product:"Phones & original accessories",price:"From ₦15,000",phone:"0800 000 0000",benefit:"Tested, trusted and fairly priced. Pay on delivery in Lagos.",location:"Ikeja, Lagos",cta:"Order on WhatsApp"}}
 ];
 
-var state={template:"bold",theme:"green",height:1080,photo:null,lang:"english",variant:0};
+var state={template:"bold",theme:"green",height:1080,photo:null,lang:"english",variant:0,voice:"luna"};
 var FIELDS=["business","category","product","price","phone","benefit","location","cta"];
 
 function readData(){
@@ -765,6 +785,7 @@ function update(){
   var d=readData();
   render(canvas,d,state.template,state.theme,state.photo,true);
   $("scriptOut").textContent=scripts(d,state.variant)[state.lang];
+  if(typeof previewState!=="undefined"&&(previewState.playing||previewState.loading)&&previewState.text!==$("scriptOut").textContent)stopPreview();
   $("captionOut").textContent=caption(d,state.variant);
   if(!video.playing)renderVideoAssets();
 }
@@ -798,11 +819,10 @@ $("themeBtns").addEventListener("click",function(e){
 $("scriptTabs").addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b)return;
   state.lang=b.dataset.lang; pressGroup("scriptTabs","lang",state.lang); pressGroup("videoLang","lang",state.lang);
-  if(window.speechSynthesis)speechSynthesis.cancel();
-  $("speakBtn").textContent="▶ Hear a preview";
+  stopPreview();
   update();
 });
-$("shuffleBtn").addEventListener("click",function(){state.variant=(state.variant+1)%3;update()});
+$("shuffleBtn").addEventListener("click",function(){stopPreview();state.variant=(state.variant+1)%3;update()});
 
 function loadPreset(p,scroll){
   FIELDS.forEach(function(f){$(f).value=p.data[f]||""});
@@ -1017,26 +1037,134 @@ function drawVideoFrame(elapsed,snap,durs){
   }else renderSceneTo(cv,idx,p,snap);
   return idx;
 }
-function speakLine(text,lang){
-  if(!window.speechSynthesis)return;
-  if(speechSynthesis.speaking)speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(text.replace(/₦/g,"naira "));
+/* ---------- real TTS voice (user's API) ---------- */
+var TTS_URL="https://tts.ehijieagbonhese25.workers.dev/tts";
+var VOICES=["angus","asteria","arcas","orion","orpheus","athena","luna","zeus","perseus","helios","hera","stella"];
+var ttsCache={},ttsPending={};
+var voicePlayer=new Audio(); voicePlayer.preload="auto";
+var previewState={playing:false,loading:false,token:0,text:""};
+
+function voiceLabel(v){return v.charAt(0).toUpperCase()+v.slice(1)}
+function ttsText(text){return String(text).replace(/₦/g,"naira ").replace(/\s+/g," ").trim()}
+function estimateDuration(text){return Math.max(2,ttsText(text).split(/\s+/).filter(Boolean).length/2.4)}
+function fetchVoice(text){
+  var clean=ttsText(text),voice=state.voice,key=voice+"\n"+clean;
+  if(ttsCache[key])return Promise.resolve(ttsCache[key]);
+  if(ttsPending[key])return ttsPending[key];
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort()},30000):null;
+  var p=fetch(TTS_URL,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({text:clean,voice:voice}),signal:ctrl?ctrl.signal:undefined})
+    .then(function(res){
+      if(timer)clearTimeout(timer);
+      if(!res.ok)throw new Error("TTS HTTP "+res.status);
+      return res.blob();
+    })
+    .then(function(blob){
+      if(!blob||blob.size<500)throw new Error("TTS returned no audio");
+      var entry={blob:blob,url:URL.createObjectURL(blob),duration:estimateDuration(clean),text:clean,voice:voice};
+      return new Promise(function(resolve){
+        var probe=new Audio(),done=false;
+        function finish(){if(done)return;done=true;ttsCache[key]=entry;delete ttsPending[key];resolve(entry)}
+        probe.addEventListener("loadedmetadata",function(){
+          if(isFinite(probe.duration)&&probe.duration>0)entry.duration=probe.duration;
+          finish();
+        });
+        probe.addEventListener("error",finish);
+        setTimeout(finish,4000);
+        probe.src=entry.url;
+      });
+    })
+    .catch(function(err){if(timer)clearTimeout(timer);delete ttsPending[key];throw err});
+  ttsPending[key]=p;
+  return p;
+}
+function deviceSpeak(text,lang,onend){
+  if(!window.speechSynthesis){if(onend)onend();return false}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(ttsText(text));
   u.rate=lang==="hype"?1.1:1.04; u.lang="en-NG";
   var voices=speechSynthesis.getVoices();
   var pick=voices.filter(function(v){return /en[-_]NG/i.test(v.lang)})[0]||voices.filter(function(v){return /^en/i.test(v.lang)})[0];
   if(pick)u.voice=pick;
+  u.onend=u.onerror=function(){if(onend)onend()};
   speechSynthesis.speak(u);
+  return true;
+}
+function stopPreview(){
+  previewState.token++; previewState.playing=false; previewState.loading=false;
+  voicePlayer.pause();
+  try{voicePlayer.currentTime=0}catch(e){}
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  var b=$("speakBtn"); if(b)b.textContent="▶ Hear a preview";
+}
+function initVoicePickers(){
+  try{
+    var saved=localStorage.getItem("covaads_voice");
+    if(VOICES.indexOf(saved)>=0)state.voice=saved;
+  }catch(e){}
+  document.querySelectorAll(".voice-select").forEach(function(sel){
+    VOICES.forEach(function(v){
+      var o=document.createElement("option");
+      o.value=v; o.textContent=voiceLabel(v); sel.appendChild(o);
+    });
+    sel.value=state.voice;
+    sel.addEventListener("change",function(){
+      state.voice=sel.value;
+      try{localStorage.setItem("covaads_voice",state.voice)}catch(e){}
+      document.querySelectorAll(".voice-select").forEach(function(s){s.value=state.voice});
+      stopPreview();
+      if(video.playing)stopVideo("Voice changed to "+voiceLabel(state.voice)+". Press play to hear it.");
+    });
+  });
+}
+
+/* ---------- 2 free trials (localStorage; no login/backend yet) ---------- */
+var FREE_TRIALS=2,TRIAL_KEY="covaads_free_trials_used_v1";
+function trialsUsed(){
+  try{
+    var n=parseInt(localStorage.getItem(TRIAL_KEY),10);
+    return isNaN(n)?0:Math.max(0,Math.min(FREE_TRIALS,n));
+  }catch(e){return 0}
+}
+function trialsLeft(){return FREE_TRIALS-trialsUsed()}
+function renderTrials(){
+  var left=trialsLeft(),badge=$("trialBadge"),note=$("trialNote");
+  if(badge){
+    badge.textContent=left===2?"2 free video trials — real voice included":
+      left===1?"1 free trial left — real voice included":"Free trials used up";
+    badge.classList.toggle("used-up",left===0);
+  }
+  if(note)note.textContent=left>0?
+    "You have "+left+" of 2 free video exports left (real voice included, watermarked). Listening to previews never uses a trial.":
+    "Your 2 free video exports are used up. Paid plans will unlock more when checkout opens.";
+  var btn=$("exportVideoBtn");
+  if(btn&&!video.exporting)btn.textContent=left>0?"Export video":"Export video — trials used";
+}
+function consumeTrial(){
+  try{localStorage.setItem(TRIAL_KEY,String(Math.min(FREE_TRIALS,trialsUsed()+1)))}catch(e){}
+  renderTrials();
+}
+
+/* ---------- video playback + export ---------- */
+function scaledDurations(lines,total){
+  var base=sceneDurations(lines),sum=base.reduce(function(a,b){return a+b},0);
+  return base.map(function(d){return d/sum*total});
 }
 function stopVideo(message){
+  video.loadToken=(video.loadToken||0)+1;
   video.playing=false; cancelAnimationFrame(video.raf);
+  voicePlayer.pause();
+  try{voicePlayer.currentTime=0}catch(e){}
   if(window.speechSynthesis)speechSynthesis.cancel();
+  if(video.bufferSource){try{video.bufferSource.stop()}catch(e){}video.bufferSource=null}
   if(video.recorder&&video.recorder.state!=="inactive"){video.cancelled=true;video.recorder.stop()}
   $("playVideoBtn").disabled=false; $("exportVideoBtn").disabled=false;
   video.exporting=false;
+  renderTrials();
   if(message)$("videoStatus").textContent=message;
 }
-function playVideo(withVoice,onDone){
-  var snap=currentSnap(),durs=sceneDurations(snap.lines);
+function animateVideo(snap,durs,onDone,deviceVoice){
   var total=durs.reduce(function(a,b){return a+b},0);
   video.playing=true; video.spoken=-1;
   var start=performance.now();
@@ -1048,12 +1176,13 @@ function playVideo(withVoice,onDone){
       $("videoProgressFill").style.width="100%";
       $("videoClock").textContent=total.toFixed(1)+"s / "+total.toFixed(1)+"s";
       video.playing=false;
-      if(onDone)onDone(); else $("videoStatus").textContent="That is your ad. Play it again, change the voice, or export the video.";
+      if(onDone)onDone();
+      else $("videoStatus").textContent="That is your ad. Play it again, try another voice, or export the video.";
       return;
     }
     var idx=drawVideoFrame(elapsed,snap,durs);
     if(video.captureTrack&&video.captureTrack.requestFrame)video.captureTrack.requestFrame();
-    if(withVoice&&idx!==video.spoken){video.spoken=idx;speakLine(snap.lines[idx],snap.lang)}
+    if(deviceVoice&&idx!==video.spoken){video.spoken=idx;deviceSpeak(snap.lines[idx],snap.lang)}
     $("videoProgressFill").style.width=(elapsed/total*100)+"%";
     $("videoClock").textContent=elapsed.toFixed(1)+"s / "+total.toFixed(1)+"s";
     video.raf=requestAnimationFrame(frame);
@@ -1062,55 +1191,191 @@ function playVideo(withVoice,onDone){
   return total;
 }
 $("playVideoBtn").addEventListener("click",function(){
-  if(video.playing)stopVideo();
-  $("videoStatus").textContent=window.speechSynthesis?"Playing with your device's voice — captions and scenes stay in sync.":"Playing silently: this browser has no built-in voice.";
-  playVideo(true);
+  stopPreview();
+  if(video.playing||video.exporting)stopVideo();
+  var token=(video.loadToken=(video.loadToken||0)+1);
+  var snap=currentSnap(),text=snap.lines.join(" ");
+  $("playVideoBtn").disabled=true;
+  $("videoStatus").textContent="Loading the "+voiceLabel(state.voice)+" voice…";
+  fetchVoice(text).then(function(entry){
+    if(token!==video.loadToken)return;
+    $("playVideoBtn").disabled=false;
+    var durs=scaledDurations(snap.lines,entry.duration+0.5);
+    voicePlayer.src=entry.url;
+    try{voicePlayer.currentTime=0}catch(e){}
+    var started=false;
+    function begin(){
+      if(started||token!==video.loadToken)return;
+      started=true;
+      $("videoStatus").textContent="Playing with the real "+voiceLabel(entry.voice)+" voice — the same voice that goes inside your exported video.";
+      animateVideo(snap,durs,function(){
+        var left=trialsLeft();
+        $("videoStatus").textContent="That is your ad. Play it again, try another voice, or export it — "+left+" free trial"+(left===1?"":"s")+" left.";
+      },false);
+    }
+    var pp=voicePlayer.play();
+    if(pp&&pp.then)pp.then(begin,begin); else begin();
+    setTimeout(begin,1200);
+  }).catch(function(){
+    if(token!==video.loadToken)return;
+    $("playVideoBtn").disabled=false;
+    var durs=sceneDurations(snap.lines);
+    if(window.speechSynthesis){
+      $("videoStatus").textContent="The real voice could not load (check your connection) — playing with your device's built-in voice instead.";
+      animateVideo(snap,durs,null,true);
+    }else{
+      $("videoStatus").textContent="The real voice could not load (check your connection) — playing silently with captions.";
+      animateVideo(snap,durs,null,false);
+    }
+  });
 });
 $("stopVideoBtn").addEventListener("click",function(){stopVideo("Stopped. Press play whenever you are ready.")});
 $("videoLang").addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b)return;
   if(video.playing)stopVideo();
+  stopPreview();
   state.lang=b.dataset.lang; pressGroup("videoLang","lang",state.lang); pressGroup("scriptTabs","lang",state.lang);
   update();
 });
+function blobArrayBuffer(blob){
+  if(blob.arrayBuffer)return blob.arrayBuffer();
+  return new Promise(function(resolve,reject){
+    var r=new FileReader();
+    r.onload=function(){resolve(r.result)};
+    r.onerror=function(){reject(new Error("Could not read audio"))};
+    r.readAsArrayBuffer(blob);
+  });
+}
+function decodeAudio(ctx,buf){
+  return new Promise(function(resolve,reject){
+    var p;
+    try{p=ctx.decodeAudioData(buf,resolve,reject)}catch(e){reject(e);return}
+    if(p&&p.then)p.then(resolve,reject);
+  });
+}
 $("exportVideoBtn").addEventListener("click",function(){
   var cv=$("videoCanvas");
-  if(!cv.captureStream||typeof MediaRecorder==="undefined"){
-    $("videoStatus").textContent="Video export is not supported in this browser. Try Chrome on Android or a computer — the preview and flyer still work here.";
+  if(video.exporting)return;
+  if(trialsLeft()<=0){
+    renderTrials();
+    $("videoStatus").innerHTML='Your 2 free trials are used up. <a href="#pricing" style="color:var(--yellow);font-weight:800">See the paid plans below</a> — checkout is coming soon, so paid exports are not open yet. Previews are still free.';
     return;
   }
+  if(!cv.captureStream||typeof MediaRecorder==="undefined"){
+    $("videoStatus").textContent="Video export is not supported in this browser. Try Chrome on Android or a computer — the preview and flyer still work here, and no trial was used.";
+    return;
+  }
+  stopPreview();
   if(video.playing)stopVideo();
-  var mime=["video/webm;codecs=vp8","video/webm","video/webm;codecs=vp9"].filter(function(m){
-    try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}
-  })[0];
-  renderVideoAssets();
-  var stream=cv.captureStream(30), chunks=[];
-  video.captureTrack=stream.getVideoTracks()[0]||null;
-  try{video.recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:7000000}:undefined)}
-  catch(e){$("videoStatus").textContent="This browser refused to record the video. Try Chrome — the preview still works here.";return}
-  video.cancelled=false; video.exporting=true;
+  var token=(video.loadToken=(video.loadToken||0)+1);
+  var snap=currentSnap(),text=snap.lines.join(" ");
+  video.exporting=true; video.cancelled=false;
   $("playVideoBtn").disabled=true; $("exportVideoBtn").disabled=true;
-  video.recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
-  video.recorder.onerror=function(){$("videoStatus").textContent="This browser could not record the video. Try Chrome on Android or a computer."};
-  video.recorder.onstop=function(){
-    video.captureTrack=null;
-    $("playVideoBtn").disabled=false; $("exportVideoBtn").disabled=false; video.exporting=false;
-    if(video.cancelled||!chunks.length){if(!video.cancelled)$("videoStatus").textContent="Export produced no video in this browser. Try Chrome.";video.recorder=null;return}
-    var blob=new Blob(chunks,{type:"video/webm"}), d=readData(), a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);
-    a.download=slug(d.business)+"-video-ad-9x16.webm";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},6000);
-    $("videoStatus").textContent="Video exported ("+(blob.size/1048576).toFixed(1)+" MB WebM, silent with captions burned in). Add your voiceover in TikTok or CapCut using the script below.";
-    video.recorder=null;
-  };
-  var total=sceneDurations(currentSnap().lines).reduce(function(a,b){return a+b},0);
-  $("videoStatus").textContent="Recording your "+total.toFixed(0)+"-second video in real time — keep this tab open and on screen…";
-  video.recorder.start(250);
-  playVideo(false,function(){
-    setTimeout(function(){if(video.recorder&&video.recorder.state!=="inactive")video.recorder.stop()},250);
+  $("videoStatus").textContent="Loading the "+voiceLabel(state.voice)+" voice for your video…";
+  fetchVoice(text).then(function(entry){
+    if(token!==video.loadToken)return;
+    startExport(snap,entry,token);
+  }).catch(function(){
+    if(token!==video.loadToken)return;
+    startExport(snap,null,token);
   });
 });
+function startExport(snap,entry,token){
+  var cv=$("videoCanvas");
+  renderSceneTo(cv,0,0.55,snap);
+  var audioSetup=Promise.resolve(null);
+  if(entry){
+    audioSetup=Promise.resolve().then(function(){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)throw new Error("No WebAudio");
+      if(!video.audioCtx)video.audioCtx=new AC();
+      var ctx=video.audioCtx;
+      var resumed=ctx.state==="suspended"?ctx.resume():Promise.resolve();
+      return resumed.then(function(){return blobArrayBuffer(entry.blob)})
+        .then(function(buf){return decodeAudio(ctx,buf)})
+        .then(function(buffer){return {ctx:ctx,buffer:buffer}});
+    }).catch(function(){return null});
+  }
+  audioSetup.then(function(audio){
+    if(token!==video.loadToken)return;
+    var withVoice=!!(entry&&audio);
+    var durs=withVoice?scaledDurations(snap.lines,entry.duration+0.5):sceneDurations(snap.lines);
+    var total=durs.reduce(function(a,b){return a+b},0);
+    var canvasStream=cv.captureStream(30);
+    video.captureTrack=canvasStream.getVideoTracks()[0]||null;
+    var stream=canvasStream,source=null;
+    if(withVoice){
+      var dest=audio.ctx.createMediaStreamDestination();
+      source=audio.ctx.createBufferSource();
+      source.buffer=audio.buffer;
+      source.connect(dest);
+      source.connect(audio.ctx.destination);
+      var tracks=canvasStream.getVideoTracks().concat(dest.stream.getAudioTracks());
+      stream=new MediaStream(tracks);
+      video.bufferSource=source;
+    }
+    var candidates=withVoice?
+      ["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"]:
+      ["video/webm;codecs=vp8","video/webm;codecs=vp9","video/webm","video/mp4"];
+    var mime=candidates.filter(function(m){
+      try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}
+    })[0];
+    var ext=(mime&&mime.indexOf("mp4")>=0)?"mp4":"webm";
+    var chunks=[];
+    try{
+      video.recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:7000000,audioBitsPerSecond:128000}:undefined);
+    }catch(e){
+      video.exporting=false; video.captureTrack=null; video.bufferSource=null;
+      $("playVideoBtn").disabled=false; $("exportVideoBtn").disabled=false; renderTrials();
+      $("videoStatus").textContent="This browser refused to record the video. Try Chrome — no trial was used.";
+      return;
+    }
+    video.recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+    video.recorder.onerror=function(){
+      $("videoStatus").textContent="This browser could not record the video. Try Chrome on Android or a computer — no trial was used.";
+    };
+    video.recorder.onstop=function(){
+      video.captureTrack=null; video.bufferSource=null;
+      $("playVideoBtn").disabled=false; $("exportVideoBtn").disabled=false;
+      video.exporting=false;
+      var wasCancelled=video.cancelled;
+      video.recorder=null;
+      renderTrials();
+      if(wasCancelled){
+        $("videoStatus").textContent="Export cancelled — no trial was used.";
+        return;
+      }
+      if(!chunks.length){
+        $("videoStatus").textContent="Export produced no video in this browser. Try Chrome — no trial was used.";
+        return;
+      }
+      var blob=new Blob(chunks,{type:mime?mime.split(";")[0]:"video/webm"});
+      var d=readData(),a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download=slug(d.business)+"-video-ad-9x16."+ext;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},6000);
+      if(withVoice){
+        consumeTrial();
+        var left=trialsLeft();
+        $("videoStatus").textContent="Video exported ("+(blob.size/1048576).toFixed(1)+" MB "+ext.toUpperCase()+") with the "+voiceLabel(entry.voice)+" voice inside the file. "+
+          (left>0?"You have "+left+" free trial left.":"That was your last free trial — see the paid plans below; checkout is coming soon.");
+      }else{
+        $("videoStatus").textContent="Video exported ("+(blob.size/1048576).toFixed(1)+" MB "+ext.toUpperCase()+"), but the real voice could not be added this time, so it is silent with captions burned in — no trial was used. Check your connection and export again for the voice.";
+      }
+    };
+    $("videoStatus").textContent=withVoice?
+      "Recording your "+total.toFixed(0)+"-second video with the "+voiceLabel(entry.voice)+" voice in real time — keep this tab open and on screen. Your free trial is used when the download completes.":
+      "The real voice could not load, so this export will be silent with captions — no trial will be used. Recording in real time, keep this tab open…";
+    video.recorder.start(250);
+    if(source)source.start();
+    animateVideo(snap,durs,function(){
+      setTimeout(function(){
+        if(video.recorder&&video.recorder.state!=="inactive")video.recorder.stop();
+      },300);
+    },false);
+  });
+}
 
 /* download + copy + speech */
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"ad"}
@@ -1155,19 +1420,51 @@ document.querySelectorAll("[data-copy]").forEach(function(b){
 });
 $("speakBtn").addEventListener("click",function(){
   var btn=$("speakBtn");
-  if(!window.speechSynthesis){$("copyStatus").textContent="This browser has no built-in voice preview.";return}
-  if(speechSynthesis.speaking){speechSynthesis.cancel();btn.textContent="▶ Hear a preview";return}
-  var u=new SpeechSynthesisUtterance($("scriptOut").textContent.replace(/₦/g,"naira "));
-  u.rate=state.lang==="hype"?1.08:1; u.lang="en-NG";
-  var voices=speechSynthesis.getVoices();
-  var pick=voices.filter(function(v){return /en[-_]NG/i.test(v.lang)})[0]||voices.filter(function(v){return /^en/i.test(v.lang)})[0];
-  if(pick)u.voice=pick;
-  u.onend=u.onerror=function(){btn.textContent="▶ Hear a preview"};
-  btn.textContent="■ Stop preview";
-  speechSynthesis.speak(u);
+  if(previewState.playing||previewState.loading){
+    stopPreview();
+    $("copyStatus").textContent="Preview stopped.";
+    return;
+  }
+  if(video.playing||video.exporting)stopVideo();
+  var text=$("scriptOut").textContent,token=++previewState.token;
+  previewState.loading=true; previewState.text=text;
+  btn.textContent="Loading voice…";
+  fetchVoice(text).then(function(entry){
+    if(token!==previewState.token)return;
+    previewState.loading=false; previewState.playing=true;
+    voicePlayer.src=entry.url;
+    try{voicePlayer.currentTime=0}catch(e){}
+    btn.textContent="■ Stop preview";
+    $("copyStatus").textContent="Playing the real "+voiceLabel(entry.voice)+" voice — the same voice that goes inside your exported video. Listening never uses a free trial.";
+    voicePlayer.onended=function(){
+      if(token===previewState.token){previewState.playing=false;btn.textContent="▶ Hear a preview"}
+    };
+    var pp=voicePlayer.play();
+    if(pp&&pp.catch)pp.catch(function(){
+      if(token===previewState.token){
+        previewState.playing=false; btn.textContent="▶ Hear a preview";
+        $("copyStatus").textContent="Your browser blocked audio playback — tap Hear a preview again.";
+      }
+    });
+  }).catch(function(){
+    if(token!==previewState.token)return;
+    previewState.loading=false;
+    if(window.speechSynthesis){
+      previewState.playing=true; btn.textContent="■ Stop preview";
+      $("copyStatus").textContent="The real voice could not load (check your connection) — playing your device's built-in voice instead.";
+      deviceSpeak(text,state.lang,function(){
+        if(token===previewState.token){previewState.playing=false;btn.textContent="▶ Hear a preview"}
+      });
+    }else{
+      btn.textContent="▶ Hear a preview";
+      $("copyStatus").textContent="The real voice could not load — check your connection and try again.";
+    }
+  });
 });
 
 /* start */
+initVoicePickers();
+renderTrials();
 loadPreset(PRESETS[0],false);
 renderExamples();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){update();renderExamples()});
