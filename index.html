@@ -1,518 +1,568 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CovaAds — Type it. CovaAds makes your ad video.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Type what you sell and CovaAds makes a ready-to-post 9:16 ad video with a real voiceover, plus a flyer, script, caption and hashtags. Built for Nigerian sellers and small businesses. 2 free video trials.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CovaAds">
+<meta property="og:title" content="CovaAds — Type it. CovaAds makes your ad video.">
+<meta property="og:description" content="A ready-to-post ad video with voiceover, flyer, script and caption — from just your product and price. 2 free video trials.">
+<meta property="og:url" content="https://covaads.pages.dev/">
+<meta property="og:image" content="https://covaads.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CovaAds — Type it. CovaAds makes your ad video.">
+<meta name="twitter:description" content="A ready-to-post ad video with voiceover, flyer, script and caption — from just your product and price. 2 free video trials.">
+<meta name="twitter:image" content="https://covaads.pages.dev/og.png">
+<meta name="theme-color" content="#0a0614">
 <style>
+*{box-sizing:border-box;margin:0;padding:0}
 :root{
-  color-scheme:light dark;
-  --bg:#eef3ee; --surface:#ffffff; --surface2:#e3ece3; --ink:#132019; --muted:#5a6a5f;
-  --line:#d3ddd3; --green:#073b2a; --green2:#0e7a4a; --yellow:#ffc800; --yellow-ink:#2a2000;
-  --coral:#ff4b24; --shadow:0 18px 45px rgba(7,59,42,.13); --radius:20px;
+ --bg:#07040e;--panel:#0e0a1a;--panel2:#130e24;--line:#261c42;--line2:#372a5c;
+ --text:#f5f2ff;--muted:#a79fc0;--faint:#7d76a0;
+ --grad:linear-gradient(92deg,#a855f7 0%,#ec4899 55%,#fb7185 100%);
+ --amber:#f5b93f;--amber-bg:rgba(245,185,63,.12);--ok:#4ade80;--err:#fb7185;
+ --radius:24px;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0d1511;--surface:#17211a;--surface2:#1f2c22;--ink:#edf5ee;--muted:#a7b8ab;--line:#2b3a2f;--shadow:0 18px 45px rgba(0,0,0,.35)}
-}
-*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.02;margin:0;letter-spacing:-.02em}
-p{margin:0}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.wrap{width:min(1180px,100% - 32px);margin:0 auto}
-
-/* Hero */
-.hero{background:var(--green);color:#fff;overflow:hidden;position:relative}
-.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--yellow);right:-180px;top:-300px;opacity:.95}
-.hero::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:44px solid #0e7a4a;right:110px;bottom:-210px}
-.hero-inner{position:relative;z-index:1;padding:52px 0 46px}
-.hero-inner h1,.hero-inner .hero-facts{max-width:780px}
-.brand{display:flex;align-items:center;gap:11px;margin-bottom:30px;font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:-.02em}
-.brand .mark{width:40px;height:40px;border-radius:12px;background:var(--yellow);display:grid;place-items:center;color:var(--green);font-size:1rem;flex:0 0 40px}
-.brand em{font-style:normal;color:var(--yellow)}
-.brand small{font-family:"Public Sans",sans-serif;font-size:.82rem;font-weight:600;color:#bcd6c2;letter-spacing:0;margin-left:6px}
-.hero .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:7px 13px;border-radius:999px;font-size:.86rem;font-weight:700}
-.hero .tag i{width:9px;height:9px;border-radius:50%;background:var(--yellow);display:block}
-.hero h1{font-size:clamp(2.6rem,7vw,4.7rem);font-weight:800;margin:20px 0 16px}
-.hero h1 em{font-style:normal;color:var(--yellow)}
-.hero p.lede{font-size:clamp(1.02rem,2.4vw,1.22rem);color:#d6e8da;max-width:600px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 22px;border-radius:999px;border:0;font-weight:800;text-decoration:none;font-size:1rem;transition:transform .15s ease,background .15s ease}
-.btn:active{transform:scale(.98)}
-.btn-yellow{background:var(--yellow);color:var(--yellow-ink)}
-.btn-green{background:var(--green2);color:#fff}
-.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
-.hero-note{font-size:.9rem;color:#bcd6c2}
-.hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:.92rem;font-weight:600;color:#d6e8da}
-.hero-facts span::before{content:"✓ ";color:var(--yellow);font-weight:800}
-
-/* Tool */
-section{padding:56px 0}
-.tool{padding-top:42px}
-.section-head{max-width:680px;margin-bottom:28px}
-.section-head h2{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:800}
-.section-head p{color:var(--muted);margin-top:10px;font-size:1.05rem}
-.tool-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.step{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
-.step-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--green);color:var(--yellow);display:grid;place-items:center;font-weight:800;font-family:"Bricolage Grotesque",sans-serif}
-.step h3{font-size:1.3rem}
-.step p{color:var(--muted);font-size:.93rem;margin-top:2px}
-.panel + .panel{margin-top:20px}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.chip{min-height:40px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:.9rem}
-.chip:hover{border-color:var(--green2)}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.full{grid-column:1/-1}
-.field label{font-size:.87rem;font-weight:800}
-.field label small{color:var(--muted);font-weight:600}
-.field input,.field select,.field textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);outline:none}
-.field textarea{resize:vertical;min-height:76px}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(14,122,74,.18)}
-.upload{margin-top:16px;border:1.5px dashed var(--line);border-radius:15px;padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--bg)}
-.upload strong{display:block;font-size:.96rem}
-.upload span{color:var(--muted);font-size:.87rem}
-.upload .grow{flex:1;min-width:170px}
-.upload label.btn{min-height:46px;padding:10px 18px}
-#photoInput{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
-#removePhoto{display:none;min-height:44px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
-.group-label{font-size:.87rem;font-weight:800;margin:20px 0 10px}
-.group-label:first-of-type{margin-top:0}
-.templates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.template-btn{text-align:left;min-height:76px;padding:13px 15px;border-radius:15px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.template-btn strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}
-.template-btn span{font-size:.83rem;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
-.template-btn[aria-pressed="true"]{border-color:var(--green2);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--green2)}
-.themes{display:flex;flex-wrap:wrap;gap:10px}
-.theme-btn{width:52px;height:52px;border-radius:50%;border:3px solid transparent;padding:3px;background:transparent;position:relative}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;
+ background-image:radial-gradient(900px 520px at 50% -120px,rgba(147,51,234,.38),transparent 65%),
+ radial-gradient(700px 500px at 88% 8%,rgba(236,72,153,.14),transparent 60%),
+ radial-gradient(700px 600px at 8% 30%,rgba(109,40,217,.16),transparent 60%)}
+button{font-family:inherit;cursor:pointer;color:inherit;background:none;border:none}
+input,select,textarea{font-family:inherit;color:var(--text);min-width:0}
+.studio>*,.right-col>*,.two-col>*,.row2>*{min-width:0}
+a{color:#e9b8ff}
+:focus-visible{outline:2px solid #c084fc;outline-offset:2px;border-radius:6px}
+.wrap{max-width:1580px;margin:0 auto;padding:0 28px}
+/* nav */
+header.nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(7,4,14,.78);border-bottom:1px solid rgba(55,42,92,.45)}
+.nav-in{display:flex;align-items:center;gap:26px;height:72px}
+.logo{display:flex;align-items:center;gap:11px;font-size:1.45rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--text)}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;font-size:1rem;color:#fff;box-shadow:0 6px 22px rgba(236,72,153,.45)}
+.logo em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pillnav{display:flex;gap:4px;margin:0 auto}
+.pillnav button{padding:10px 22px;border-radius:999px;font-size:.98rem;font-weight:600;color:var(--muted);min-height:42px}
+.pillnav button[aria-pressed="true"]{background:#1d1533;color:#fff}
+.pillnav button:hover{color:#fff}
+.nav-right{display:flex;align-items:center;gap:14px;margin-left:auto}
+.trials-pill{display:flex;align-items:center;gap:7px;background:var(--amber-bg);border:1px solid rgba(245,185,63,.45);color:var(--amber);font-weight:700;font-size:.9rem;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.btn-login{background:#fff;color:#14092b;font-weight:800;padding:11px 26px;border-radius:999px;font-size:.97rem;min-height:44px}
+.btn-login:hover{background:#f1eaff}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;font-size:1.05rem;display:none;place-items:center;flex:none}
+.avatar-wrap{position:relative}
+.menu{position:absolute;right:0;top:54px;width:260px;background:var(--panel2);border:1px solid var(--line2);border-radius:18px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:none;z-index:70}
+.menu.open{display:block}
+.menu .m-email{font-weight:700;word-break:break-all}
+.menu .m-trials{color:var(--amber);font-size:.9rem;margin:6px 0 14px}
+.menu button{width:100%;text-align:left;padding:11px 12px;border-radius:10px;font-weight:600;min-height:44px}
+.menu button:hover{background:#1d1533}
+/* studio */
+.studio{display:grid;grid-template-columns:392px minmax(0,1fr) 392px;gap:30px;padding:30px 0 10px;align-items:start}
+.panel{background:linear-gradient(180deg,rgba(24,17,44,.72),rgba(13,9,26,.92));border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.panel h2{font-size:1.72rem;letter-spacing:-.02em}
+.panel .sub{color:var(--muted);margin:8px 0 22px;line-height:1.45;font-size:.97rem}
+.lbl{display:block;font-size:.76rem;font-weight:800;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:20px 0 9px}
+.lbl:first-of-type{margin-top:0}
+.inp{width:100%;background:#0a0716;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:1rem;min-height:50px}
+.inp:focus{border-color:#8b5cf6;outline:none;box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+textarea.inp{resize:vertical;line-height:1.45}
+select.inp{appearance:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sellbox{background:#0a0716;border:1px solid var(--line);border-radius:16px;padding:6px 16px}
+.sellbox:focus-within{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+.sellbox input{width:100%;background:none;border:none;font-size:1.06rem;font-weight:650;padding:11px 0 3px;min-height:40px}
+.sellbox textarea{width:100%;background:none;border:none;resize:none;color:#d9d2f2;font-size:.98rem;line-height:1.45;padding:2px 0 11px}
+.sellbox input:focus,.sellbox textarea:focus{outline:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.chip{border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font-size:.86rem;font-weight:650;color:var(--muted);min-height:38px}
+.chip:hover{color:#fff;border-color:#8b5cf6}
+.dropzone{border:1.6px dashed #4c3a7d;border-radius:18px;padding:22px 16px;text-align:center;background:rgba(88,48,180,.07);position:relative}
+.dropzone .cam{font-size:1.9rem;display:block;margin-bottom:8px}
+.dropzone strong{display:block;font-size:1rem}
+.dropzone span{color:var(--faint);font-size:.87rem}
+.dropzone label{position:absolute;inset:0;cursor:pointer}
+.dropzone input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.photo-bar{display:none;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.photo-bar.show{display:flex}
+.badge-ai{background:var(--grad);color:#fff;font-size:.74rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.06em}
+.mini-btn{border:1px solid var(--line2);border-radius:999px;padding:8px 15px;font-size:.87rem;font-weight:700;min-height:40px;color:#e6defc}
+.mini-btn:hover{border-color:#8b5cf6}
+.mini-btn:disabled{opacity:.5;cursor:wait}
+.btn-ai{width:100%;margin-top:12px;border:1px solid #5b3bb5;background:rgba(109,40,217,.16);border-radius:14px;padding:13px;font-weight:750;font-size:.97rem;min-height:50px}
+.btn-ai:hover{background:rgba(109,40,217,.3)}
+.btn-ai:disabled{opacity:.55;cursor:wait}
+.seg{display:flex;gap:10px}
+.seg button{flex:1;padding:13px 6px;border:1px solid var(--line2);border-radius:999px;font-weight:750;font-size:.97rem;color:var(--muted);min-height:48px}
+.seg button[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 24px rgba(236,72,153,.35)}
+.btn-grad{width:100%;background:var(--grad);color:#fff;font-weight:800;font-size:1.06rem;padding:17px;border-radius:16px;margin-top:24px;min-height:58px;box-shadow:0 14px 34px rgba(219,39,119,.38)}
+.btn-grad:hover{filter:brightness(1.08)}
+.btn-grad:disabled{opacity:.6;cursor:wait}
+.smallprint{text-align:center;color:var(--faint);font-size:.87rem;margin-top:14px}
+details.more{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+details.more summary{cursor:pointer;font-weight:750;color:#d9c8ff;min-height:40px;display:flex;align-items:center}
+details.more .lbl{margin-top:14px}
+.save-row{margin-top:16px}
+.btn-ghost{width:100%;border:1px solid var(--line2);border-radius:14px;padding:13px;font-weight:750;min-height:50px;color:#e6defc}
+.btn-ghost:hover{border-color:#8b5cf6}
+.btn-ghost:disabled{opacity:.55;cursor:wait}
+/* preview */
+.preview-col{display:flex;flex-direction:column;align-items:center;padding-top:6px}
+.preview-cap{font-size:.78rem;font-weight:800;letter-spacing:.22em;color:var(--muted);margin-bottom:18px}
+.phone{position:relative;width:min(404px,100%);aspect-ratio:9/16;border-radius:46px;overflow:hidden;border:3px solid #2b1f4d;box-shadow:0 34px 90px rgba(109,40,217,.45),0 0 0 8px rgba(20,12,40,.6);background:#1a0f33}
+.phone canvas{width:100%;height:100%;display:block}
+.play-overlay{position:absolute;left:22px;bottom:118px;width:62px;height:62px;border-radius:50%;background:#fff;color:#6d28d9;font-size:1.35rem;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:3}
+.play-overlay:hover{transform:scale(1.05)}
+.progress{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.18);z-index:3}
+.progress i{display:block;height:100%;width:0;background:var(--grad)}
+.scene-dots{display:flex;align-items:center;gap:12px;margin-top:22px}
+.scene-dots button{width:40px;height:40px;border-radius:50%;border:1.6px solid var(--line2);color:var(--muted);font-weight:750;font-size:.95rem}
+.scene-dots button[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.scene-dots span{color:var(--faint);font-size:.92rem;margin-left:4px}
+.video-clock{color:var(--faint);font-size:.86rem;margin-top:10px}
+.status{color:var(--muted);line-height:1.5;font-size:.94rem;margin-top:14px;text-align:center;max-width:460px;min-height:1.4em}
+/* right column */
+.right-col{display:flex;flex-direction:column;gap:26px}
+.voice-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.voice-card{min-width:0;display:flex;align-items:center;gap:11px;text-align:left;background:#0a0716;border:1.6px solid var(--line);border-radius:16px;padding:13px 14px;min-height:66px;width:100%}
+.voice-card:hover{border-color:#5b3bb5}
+.voice-card[aria-pressed="true"]{border-color:#a855f7;background:rgba(109,40,217,.18);box-shadow:0 0 0 1px #a855f7 inset}
+.voice-card .vp{width:38px;height:38px;flex:none;border-radius:50%;background:#241a45;color:#fff;display:grid;place-items:center;font-size:.8rem}
+.voice-card[aria-pressed="true"] .vp{background:var(--grad)}
+.voice-card .vt{min-width:0;overflow:hidden}
+.voice-card .vn{font-weight:800;font-size:1rem;display:block}
+.voice-card .vd{color:var(--muted);font-size:.79rem;display:block;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.voice-card .check{margin-left:auto;color:#e9b8ff;font-weight:900;display:none}
+.voice-card[aria-pressed="true"] .check{display:block}
+details.more-voices{margin-top:14px}
+details.more-voices summary{cursor:pointer;color:#d9c8ff;font-weight:700;min-height:40px;display:flex;align-items:center}
+details.more-voices .voice-grid{margin-top:10px}
+.btn-hear{width:100%;margin-top:18px;background:rgba(109,40,217,.22);border:1px solid #5b3bb5;border-radius:14px;padding:15px;font-weight:800;font-size:1rem;min-height:54px}
+.btn-hear:hover{background:rgba(109,40,217,.36)}
+.btn-hear:disabled{opacity:.6;cursor:wait}
+.export-line{display:flex;gap:11px;color:#d9d2f2;line-height:1.5;font-size:.95rem;margin-top:16px}
+.export-line .ic{flex:none;width:26px;height:26px;border-radius:50%;background:var(--amber-bg);color:var(--amber);display:grid;place-items:center;font-size:.8rem;font-weight:900}
+.pro-line{display:flex;align-items:center;gap:12px;margin-top:20px;font-weight:700}
+.pro-tag{background:var(--grad);color:#fff;font-size:.78rem;font-weight:900;padding:5px 12px;border-radius:999px;letter-spacing:.05em}
+/* below studio */
+.section{padding:44px 0 6px}
+.section h2.sec-t{font-size:1.9rem;letter-spacing:-.02em}
+.section p.sec-s{color:var(--muted);margin:8px 0 24px;line-height:1.5;max-width:760px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.flyer-canvas{width:100%;border-radius:18px;display:block;background:#160e2c}
+.template-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.template-btn{text-align:left;border:1.6px solid var(--line);border-radius:14px;padding:13px 15px;background:#0a0716;min-height:64px}
+.template-btn strong{display:block}
+.template-btn span{color:var(--muted);font-size:.84rem;line-height:1.4;display:block;margin-top:2px}
+.template-btn[aria-pressed="true"]{border-color:#a855f7;background:rgba(109,40,217,.16)}
+.themes{display:flex;gap:11px;flex-wrap:wrap}
+.theme-btn{width:46px;height:46px;border-radius:50%;padding:3px;border:2px solid transparent}
 .theme-btn i{display:block;width:100%;height:100%;border-radius:50%}
-.theme-btn[aria-pressed="true"]{border-color:var(--green2)}
-.segmented{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface2);padding:6px;border-radius:999px}
-.segmented button{min-height:46px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:800;padding:9px 10px}
-.segmented button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.12)}
-
-/* Preview */
-.preview-col{position:sticky;top:20px}
-.preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.preview-head h3{font-size:1.3rem}
-.free-badge{background:var(--yellow);color:var(--yellow-ink);font-size:.78rem;font-weight:800;padding:6px 11px;border-radius:999px;white-space:nowrap}
-.canvas-shell{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:12px}
-#flyer{display:block;width:100%;height:auto;border-radius:10px;background:#222}
-.download-row{display:grid;grid-template-columns:1.25fr .75fr;gap:10px;margin-top:16px}
-.download-row .btn{width:100%}
-.fineprint{font-size:.85rem;color:var(--muted);margin-top:12px;text-align:center}
-.status{min-height:24px;text-align:center;font-size:.9rem;font-weight:700;color:var(--green2);margin-top:6px}
-
-/* Video studio */
-.video-studio{padding-top:10px}
-.video-grid{display:grid;grid-template-columns:400px 1fr;gap:30px;align-items:start}
-.player-panel{background:#0b100d;border-radius:26px;padding:18px;box-shadow:var(--shadow);color:#fff}
-#videoCanvas{display:block;width:100%;height:auto;border-radius:16px;background:#222;aspect-ratio:9/16}
-.video-progress{height:8px;background:rgba(255,255,255,.18);border-radius:99px;margin:16px 2px 8px;overflow:hidden}
-#videoProgressFill{height:100%;width:0;background:var(--yellow);border-radius:99px}
-.video-time{display:flex;justify-content:space-between;font-size:.85rem;color:#b9c8bc;font-weight:700;margin-bottom:14px}
-.video-controls{display:grid;gap:10px}
-.video-controls .btn{width:100%}
-.video-controls .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn-light{background:#fff;color:#132019}
-.btn-darkghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
-#videoStatus{min-height:44px;font-size:.88rem;color:#c8d8ca;text-align:center;margin-top:10px}
-.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}
-.scene-card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px}
-.scene-card canvas{width:100%;height:auto;display:block;border-radius:10px;aspect-ratio:9/16}
-.scene-card figcaption{font-size:.82rem;font-weight:800;padding:9px 4px 4px;line-height:1.3}
-.scene-card figcaption span{display:block;color:var(--muted);font-weight:600;font-size:.76rem}
-.voice-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.voice-row .tabs{margin:0;min-width:min(360px,100%);background:var(--surface2)}
-.voice-row .tabs button{color:var(--muted)}
-.voice-row .tabs button[aria-pressed="true"]{background:var(--green);color:var(--yellow)}
-.honest-note{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px 19px;margin-top:18px;color:var(--muted);font-size:.94rem}
-.honest-note strong{color:var(--ink)}
-
-/* Pack */
-.pack{background:var(--green);color:#fff}
-.pack .section-head p{color:#bcd6c2}
-.pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.pack-card{background:#fff;color:#132019;border-radius:var(--radius);padding:24px}
-.pack-card h3{font-size:1.45rem}
-.pack-card .sub{color:#5a6a5f;font-size:.92rem;margin:6px 0 16px}
-.tabs{display:flex;gap:6px;background:#e3ece3;padding:5px;border-radius:999px;margin-bottom:16px}
-.tabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;font-weight:800;color:#5a6a5f;padding:8px 6px;font-size:.92rem}
-.tabs button[aria-pressed="true"]{background:#073b2a;color:#ffc800}
-.output{background:#eef3ee;border:1px solid #d3ddd3;border-radius:15px;padding:18px;min-height:190px;white-space:pre-wrap;font-size:1.02rem;line-height:1.65}
-.card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.card-actions .btn{min-height:48px;padding:11px 18px;font-size:.95rem}
-.btn-dark{background:#073b2a;color:#fff}
-.btn-outline{background:transparent;border:1.5px solid #c8d5c8;color:#132019}
-.tts-note{font-size:.83rem;color:#6a7a6e;margin-top:12px}
-.voice-picker{display:flex;align-items:center;gap:10px;margin-top:14px}
-.voice-picker label{font-size:.87rem;font-weight:800;white-space:nowrap}
-.voice-picker select{flex:1;min-width:0;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
-.player-panel .voice-picker{margin:0 0 12px}
-.player-panel .voice-picker label{color:#d6e8da}
-.player-panel .voice-picker select{background:#17211a;color:#fff;border-color:rgba(255,255,255,.35)}
-.trial-badge{margin-top:14px;text-align:center;background:rgba(255,200,0,.16);border:1px solid rgba(255,200,0,.55);color:var(--yellow);font-weight:800;font-size:.9rem;padding:9px 12px;border-radius:999px}
-.trial-badge.used-up{background:rgba(255,75,36,.16);border-color:rgba(255,75,36,.6);color:#ffb59f}
-.trial-note{font-size:.9rem;font-weight:700;color:var(--green2);margin:-8px 0 16px}
-.shuffle-row{display:flex;justify-content:center;margin-top:24px}
-
-/* Examples */
-.examples-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.example{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:left;color:var(--ink);box-shadow:0 8px 24px rgba(7,59,42,.07)}
-.example canvas{width:100%;height:auto;display:block;border-radius:11px}
-.example strong{display:block;margin:13px 4px 2px;font-family:"Bricolage Grotesque",sans-serif;font-size:1.08rem}
-.example span{display:block;margin:0 4px 6px;color:var(--muted);font-size:.87rem}
-.example .use{color:var(--green2);font-weight:800}
-
-/* How */
-.how{background:var(--surface);border-block:1px solid var(--line)}
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-.how-item{padding:6px 28px 6px 0}
-.how-item + .how-item{border-left:1px solid var(--line);padding-left:28px}
-.how-item .big{font-family:"Bricolage Grotesque",sans-serif;font-size:3.2rem;font-weight:800;color:var(--green2);line-height:1}
-.how-item h3{font-size:1.3rem;margin:14px 0 8px}
-.how-item p{color:var(--muted)}
-
-/* Pricing */
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
-.price-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
-.price-card.featured{background:var(--green);color:#fff;border-color:var(--green)}
+.theme-btn[aria-pressed="true"]{border-color:#e9b8ff}
+.tabs{display:inline-flex;gap:4px;background:#0a0716;border:1px solid var(--line);border-radius:999px;padding:4px;flex-wrap:wrap}
+.tabs button{padding:9px 18px;border-radius:999px;font-weight:700;color:var(--muted);min-height:42px}
+.tabs button[aria-pressed="true"]{background:var(--grad);color:#fff}
+.output{background:#0a0716;border:1px solid var(--line);border-radius:16px;padding:18px;line-height:1.65;white-space:pre-wrap;font-size:1rem;min-height:120px;margin-top:16px}
+.card-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:16px}
+.card-actions .btn-grad{width:auto;margin-top:0;padding:13px 22px;min-height:50px;font-size:.97rem}
+.card-actions .btn-ghost{width:auto;padding:13px 20px}
+.note{color:var(--faint);font-size:.88rem;line-height:1.55;margin-top:14px}
+.scenes-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.scene-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:left}
+.scene-card canvas{width:100%;border-radius:12px;display:block}
+.scene-card strong{display:block;margin-top:10px}
+.scene-card span{color:var(--muted);font-size:.86rem}
+.examples-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.example{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;text-align:left}
+.example:hover{border-color:#5b3bb5}
+.example canvas{width:100%;border-radius:14px;display:block}
+.example strong{display:block;margin-top:12px;font-size:1.02rem}
+.example span{color:var(--muted);font-size:.88rem;display:block;margin-top:2px}
+.example .use{color:#e9b8ff;font-weight:750;margin-top:9px}
+/* views */
+.view{display:none}
+.view.active{display:block}
+.ads-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.ad-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.ad-card h3{font-size:1.15rem;line-height:1.35}
+.ad-card .ad-price{color:var(--amber);font-weight:800;margin:8px 0}
+.ad-card .ad-meta{color:var(--muted);font-size:.9rem;line-height:1.6}
+.ad-card .card-actions{margin-top:18px}
+.empty{border:1.6px dashed var(--line2);border-radius:22px;padding:52px 26px;text-align:center;color:var(--muted);line-height:1.6}
+.empty h3{color:var(--text);font-size:1.35rem;margin-bottom:8px}
+.empty .btn-grad{width:auto;padding:14px 28px}
+/* pricing */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.price-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px;position:relative;display:flex;flex-direction:column}
+.price-card.featured{border-color:#a855f7;box-shadow:0 20px 50px rgba(147,51,234,.3)}
 .price-card h3{font-size:1.25rem}
-.price{font-family:"Bricolage Grotesque",sans-serif;font-size:2.6rem;font-weight:800;margin:14px 0 2px;letter-spacing:-.03em}
-.price small{font-size:.95rem;font-family:"Public Sans",sans-serif;font-weight:600;color:var(--muted)}
-.featured .price small{color:#bcd6c2}
-.price-card ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px;color:var(--muted);font-size:.96rem;flex:1}
-.featured ul{color:#d6e8da}
-.price-card li::before{content:"✓ ";color:var(--green2);font-weight:800}
-.featured li::before{color:var(--yellow)}
-.price-card .btn{width:100%}
-.btn-disabled{background:var(--surface2);color:var(--muted);cursor:not-allowed}
-.featured .btn-disabled{background:rgba(255,255,255,.14);color:#d6e8da}
-.soon{font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--coral)}
-.featured .soon{color:var(--yellow)}
-
-/* FAQ */
-.faq{max-width:800px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:4px 20px;margin-bottom:10px}
-summary{min-height:56px;display:flex;align-items:center;font-weight:800;cursor:pointer;list-style:none;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.4rem;color:var(--green2);flex:0 0 auto}
-details[open] summary::after{content:"–"}
-details p{color:var(--muted);padding:0 0 18px}
-.final{background:var(--yellow);color:var(--yellow-ink);text-align:center}
-.final h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;max-width:700px;margin:0 auto}
-.final p{margin:14px auto 24px;max-width:540px;font-weight:600}
-footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
-
-@media (max-width:900px){
-  .tool-grid,.pack-grid,.video-grid{grid-template-columns:1fr}
-  .player-panel{max-width:420px;margin:0 auto;width:100%}
-  .preview-col{position:static;order:-1}
-  .examples-grid{grid-template-columns:1fr 1fr}
-  .pricing-grid,.how-grid{grid-template-columns:1fr}
-  .how-item{padding:20px 0}
-  .how-item + .how-item{border-left:0;border-top:1px solid var(--line);padding-left:0}
+.price-card .price{font-size:2.5rem;font-weight:850;letter-spacing:-.03em;margin:12px 0 4px}
+.price-card .price small{font-size:1rem;color:var(--muted);font-weight:600}
+.price-card ul{list-style:none;margin:18px 0 24px;line-height:2;color:#d9d2f2;font-size:.97rem}
+.price-card ul li::before{content:"✓ ";color:var(--ok);font-weight:900}
+.soon{position:absolute;top:22px;right:22px;background:var(--amber-bg);color:var(--amber);border:1px solid rgba(245,185,63,.4);font-size:.74rem;font-weight:800;padding:5px 11px;border-radius:999px}
+.btn-disabled{width:100%;border:1px solid var(--line2);border-radius:14px;padding:14px;font-weight:750;color:var(--faint);min-height:52px;margin-top:auto;cursor:not-allowed}
+.price-card .btn-grad{margin-top:auto}
+/* faq/footer */
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:750;padding:15px 0;min-height:48px}
+.faq p{color:var(--muted);line-height:1.65;padding-bottom:18px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 44px;color:var(--muted);line-height:1.7;font-size:.94rem}
+/* modal + toast */
+.modal-back{position:fixed;inset:0;background:rgba(4,2,10,.78);backdrop-filter:blur(6px);z-index:100;display:none;place-items:center;padding:18px}
+.modal-back.open{display:grid}
+.modal{width:min(440px,100%);background:linear-gradient(180deg,#1a1233,#0e0a1e);border:1px solid var(--line2);border-radius:26px;padding:32px;box-shadow:0 40px 100px rgba(0,0,0,.7);position:relative;max-height:92vh;overflow:auto}
+.modal h2{font-size:1.55rem}
+.modal .reason{color:#e9b8ff;background:rgba(109,40,217,.18);border:1px solid #5b3bb5;border-radius:12px;padding:12px 15px;line-height:1.5;margin:16px 0 4px;font-size:.95rem;display:none}
+.modal .reason.show{display:block}
+.modal .tabs{margin:20px 0 6px;display:flex}
+.modal .tabs button{flex:1}
+.modal .err{color:var(--err);line-height:1.5;margin-top:14px;min-height:1.3em;font-size:.94rem}
+.modal .fine{color:var(--faint);font-size:.86rem;line-height:1.55;margin-top:16px}
+.modal-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;background:#1d1533;font-size:1.05rem}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:#1d1533;border:1px solid #5b3bb5;color:#fff;font-weight:650;padding:15px 24px;border-radius:16px;z-index:120;transition:transform .3s;max-width:min(92vw,560px);text-align:center;line-height:1.45;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.toast.show{transform:translate(-50%,0)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:1240px){
+ .studio{grid-template-columns:350px minmax(0,1fr) 350px;gap:20px}
 }
-@media (max-width:560px){
-  section{padding:42px 0}
-  .hero-inner{padding:38px 0 36px}
-  .brand small{display:none}
-  .brand{margin-bottom:24px}
-  .hero::before{width:300px;height:300px;right:-170px;top:-190px}
-  .fields{grid-template-columns:1fr}
-  .panel,.pack-card{padding:19px}
-  .templates{grid-template-columns:1fr 1fr}
-  .download-row{grid-template-columns:1fr}
-  .examples-grid{gap:11px}
-  .scenes{grid-template-columns:1fr 1fr}
-  .example{padding:8px}
-  .tabs button{font-size:.85rem}
+@media(max-width:1020px){
+ .studio{grid-template-columns:1fr 1fr}
+ .preview-col{grid-column:1/-1;order:-1}
+ .right-col{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+ .two-col,.pricing-grid{grid-template-columns:1fr}
+ .examples-grid,.scenes-row{grid-template-columns:1fr 1fr}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:680px){
+ .wrap{padding:0 16px}
+ header.nav{backdrop-filter:none;background:rgba(7,4,14,.96)}
+ .nav-in{gap:12px;height:64px}
+ .logo{font-size:1.18rem}.logo .mark{width:33px;height:33px}
+ .pillnav{order:3;margin:0;position:fixed;left:12px;right:12px;bottom:12px;z-index:65;background:rgba(19,14,36,.94);border:1px solid var(--line2);border-radius:999px;padding:5px;justify-content:space-around;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+ .pillnav button{flex:1;min-width:0;padding:11px 4px}
+ .trials-pill{font-size:.8rem;padding:8px 11px}
+ .btn-login{padding:10px 18px}
+ .studio{grid-template-columns:1fr;padding-top:20px}
+ .right-col{grid-template-columns:1fr}
+ .panel{padding:22px}
+ .phone{width:min(360px,100%);border-radius:38px}
+ body{padding-bottom:84px}
+ .examples-grid,.scenes-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+ .row2{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<header class="hero">
-  <div class="wrap hero-inner">
-    <div class="brand"><span class="mark" aria-hidden="true">▶</span><span>Cova<em>Ads</em></span><small>For online sellers &amp; small businesses</small></div>
-    <h1>Type it. CovaAds makes your <em>ad video.</em></h1>
-    <p class="lede">Enter your product and price, add a photo if you have one — and get animated ad scenes turned into a short vertical video with big captions and a voice talking over it, plus a flyer and caption to post with it.</p>
-    <div class="hero-actions">
-      <a class="btn btn-yellow" href="#maker">Make my video ad</a>
-      <a class="btn btn-ghost" href="#video">See the video</a>
+<header class="nav">
+ <div class="wrap nav-in">
+  <a class="logo" href="#create" data-nav="create"><span class="mark" aria-hidden="true">▶</span><span>Cova<em>Ads</em></span></a>
+  <nav class="pillnav" aria-label="Main">
+   <button type="button" data-nav="create" aria-pressed="true">Create</button>
+   <button type="button" data-nav="ads" aria-pressed="false">My Ads</button>
+   <button type="button" data-nav="pricing" aria-pressed="false">Pricing</button>
+  </nav>
+  <div class="nav-right">
+   <span class="trials-pill" id="trialsPill">⚡ 2 free trials</span>
+   <button type="button" class="btn-login" id="loginBtn">Log in</button>
+   <div class="avatar-wrap">
+    <button type="button" class="avatar" id="avatarBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">D</button>
+    <div class="menu" id="accountMenu" role="menu">
+     <div class="m-email" id="menuEmail"></div>
+     <div class="m-trials" id="menuTrials"></div>
+     <button type="button" id="menuMyAds">My Ads</button>
+     <button type="button" id="logoutBtn">Log out</button>
     </div>
-    <div class="hero-facts">
-      <span>9:16 for TikTok &amp; Reels</span><span>4 animated scenes</span><span>Real voice in the video</span><span>2 free video trials</span><span>Flyer included</span>
-    </div>
+   </div>
   </div>
+ </div>
 </header>
 
-<main>
-<section class="tool" id="maker">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Your ad, step by step</h2>
-      <p>An example is loaded so you can see it work. Replace the details with your own — the flyer updates as you type.</p>
+<main class="wrap">
+<!-- ============ CREATE ============ -->
+<section class="view active" id="view-create">
+ <div class="studio">
+  <div class="panel" aria-label="Create your ad">
+   <h2>Create your ad</h2>
+   <p class="sub">Describe your product — get a ready-to-post video ad with voiceover.</p>
+   <div class="presets" id="presetChips" aria-label="Start from an example"></div>
+   <label class="lbl" for="product">What are you selling?</label>
+   <div class="sellbox">
+    <input id="product" maxlength="52" autocomplete="off" aria-label="Product or service">
+    <textarea id="benefit" maxlength="110" rows="2" aria-label="Why should they buy? One strong line" placeholder="Why should they buy? One strong line…"></textarea>
+   </div>
+   <div class="row2">
+    <div><label class="lbl" for="price">Price</label><input class="inp" id="price" maxlength="20" placeholder="₦28,500"></div>
+    <div><label class="lbl" for="phone">WhatsApp number</label><input class="inp" id="phone" maxlength="22" inputmode="tel" autocomplete="tel" placeholder="0803 000 0000"></div>
+   </div>
+   <span class="lbl" id="photoLbl">Product photo</span>
+   <div class="dropzone">
+    <span class="cam" aria-hidden="true">📷</span>
+    <strong id="uploadTitle">Add product photo</strong>
+    <span id="uploadSub">Tap to upload · PNG or JPG</span>
+    <label for="photoInput" aria-label="Upload product photo"></label>
+    <input type="file" id="photoInput" accept="image/*" aria-labelledby="photoLbl">
+   </div>
+   <div class="photo-bar" id="photoBar">
+    <span class="badge-ai" id="aiBadge" style="display:none">AI IMAGE</span>
+    <button type="button" class="mini-btn" id="removePhoto">Remove image</button>
+    <button type="button" class="mini-btn" id="regenAi" style="display:none">↻ Regenerate AI image</button>
+   </div>
+   <button type="button" class="btn-ai" id="aiImageBtn">✨ Generate AI scene image</button>
+   <span class="lbl">Ad style</span>
+   <div class="seg" id="styleSeg" role="group" aria-label="Ad style">
+    <button type="button" data-style="bold" aria-pressed="true">Bold</button>
+    <button type="button" data-style="clean" aria-pressed="false">Clean</button>
+    <button type="button" data-style="hype" aria-pressed="false">Hype</button>
+   </div>
+   <button type="button" class="btn-grad" id="generateBtn">✦&nbsp; Generate ad video</button>
+   <p class="smallprint">4 scenes · voiceover · caption &amp; hashtags included</p>
+   <div class="save-row"><button type="button" class="btn-ghost" id="saveAdBtn">♡ Save to My Ads</button></div>
+   <details class="more">
+    <summary>More details — business, category, location</summary>
+    <label class="lbl" for="business">Business name</label>
+    <input class="inp" id="business" maxlength="34" autocomplete="organization">
+    <label class="lbl" for="category">Category</label>
+    <select class="inp" id="category">
+     <option value="fashion">Fashion &amp; shoes</option>
+     <option value="beauty">Beauty &amp; skincare</option>
+     <option value="hair">Hair &amp; wigs</option>
+     <option value="food">Food &amp; catering</option>
+     <option value="gadgets">Phones &amp; gadgets</option>
+     <option value="services">Services</option>
+     <option value="other">Other business</option>
+    </select>
+    <div class="row2">
+     <div><label class="lbl" for="location">Location (optional)</label><input class="inp" id="location" maxlength="30"></div>
+     <div><label class="lbl" for="cta">Call to action</label>
+      <select class="inp" id="cta">
+       <option>Order on WhatsApp</option><option>DM to order</option>
+       <option>Shop now</option><option>Book now</option><option>Call to order</option>
+      </select>
+     </div>
     </div>
-
-    <div class="tool-grid">
-      <div>
-        <div class="panel">
-          <div class="step"><span class="step-num">1</span><div><h3>What are you selling?</h3><p>Short and clear sells best. Start from an example if you like:</p></div></div>
-          <div class="presets" id="presetChips"></div>
-          <div class="fields">
-            <div class="field"><label for="business">Business name</label><input id="business" maxlength="34" autocomplete="organization"></div>
-            <div class="field"><label for="category">Category</label>
-              <select id="category">
-                <option value="fashion">Fashion &amp; shoes</option>
-                <option value="beauty">Beauty &amp; skincare</option>
-                <option value="hair">Hair &amp; wigs</option>
-                <option value="food">Food &amp; catering</option>
-                <option value="gadgets">Phones &amp; gadgets</option>
-                <option value="services">Services</option>
-                <option value="other">Other business</option>
-              </select>
-            </div>
-            <div class="field full"><label for="product">Product or service</label><input id="product" maxlength="52"></div>
-            <div class="field"><label for="price">Price or offer</label><input id="price" maxlength="20" placeholder="₦28,500"></div>
-            <div class="field"><label for="phone">WhatsApp / phone</label><input id="phone" maxlength="22" inputmode="tel" autocomplete="tel"></div>
-            <div class="field full"><label for="benefit">Why should they buy? <small>— one strong line</small></label><textarea id="benefit" maxlength="110"></textarea></div>
-            <div class="field"><label for="location">Location <small>(optional)</small></label><input id="location" maxlength="30"></div>
-            <div class="field"><label for="cta">Call to action</label>
-              <select id="cta">
-                <option>Order on WhatsApp</option><option>DM to order</option>
-                <option>Shop now</option><option>Book now</option><option>Call to order</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="upload">
-            <div class="grow"><strong id="uploadTitle">Add your product photo</strong><span id="uploadSub">Optional — without one, we design a graphic background for you.</span></div>
-            <label class="btn btn-green" for="photoInput">Choose photo</label>
-            <input type="file" id="photoInput" accept="image/*">
-            <button type="button" id="removePhoto">Remove</button>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="step"><span class="step-num">2</span><div><h3>Pick the look</h3><p>Four genuinely different layouts. Try them all — it is instant.</p></div></div>
-          <p class="group-label">Template</p>
-          <div class="templates" id="templateBtns">
-            <button type="button" class="template-btn" data-template="bold" aria-pressed="true"><strong>Bold Sale</strong><span>Big headline, price burst. Built to stop the scroll.</span></button>
-            <button type="button" class="template-btn" data-template="clean" aria-pressed="false"><strong>Clean Shop</strong><span>Photo first, calm and premium. Good for beauty &amp; food.</span></button>
-            <button type="button" class="template-btn" data-template="hero" aria-pressed="false"><strong>Photo Hero</strong><span>Full-screen photo with the offer over it.</span></button>
-            <button type="button" class="template-btn" data-template="pop" aria-pressed="false"><strong>Market Pop</strong><span>Centered, framed, price loud and clear.</span></button>
-          </div>
-          <p class="group-label">Colour theme</p>
-          <div class="themes" id="themeBtns"></div>
-          <p class="group-label">Size</p>
-          <div class="segmented" id="sizeBtns">
-            <button type="button" data-size="1080" aria-pressed="true">Square · 1080×1080</button>
-            <button type="button" data-size="1350" aria-pressed="false">Portrait · 1080×1350</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="preview-col">
-        <div class="panel">
-          <div class="preview-head"><h3>Your flyer</h3><span class="free-badge">FREE · WATERMARKED</span></div>
-          <div class="canvas-shell"><canvas id="flyer" width="1080" height="1080" aria-label="Live preview of your flyer"></canvas></div>
-          <div class="download-row">
-            <button type="button" class="btn btn-yellow" id="downloadBtn">Download flyer PNG</button>
-            <a class="btn btn-ghost" href="#pack">Get script + caption</a>
-          </div>
-          <p class="status" id="downloadStatus" role="status"></p>
-          <p class="fineprint">Free downloads carry a small “Made with CovaAds” mark. Clean HD downloads are coming with paid plans below.</p>
-        </div>
-      </div>
-    </div>
+   </details>
   </div>
+
+  <div class="preview-col">
+   <div class="preview-cap">PREVIEW · 9:16 VIDEO</div>
+   <div class="phone">
+    <canvas id="videoCanvas" width="720" height="1280" role="img" aria-label="Vertical 9 by 16 video ad preview"></canvas>
+    <button type="button" class="play-overlay" id="playVideoBtn" aria-label="Play video with voice">▶</button>
+    <div class="progress"><i id="videoProgressFill"></i></div>
+   </div>
+   <div class="scene-dots" id="sceneDots" role="group" aria-label="Preview scenes">
+    <button type="button" data-scene="0" aria-pressed="true" aria-label="Scene 1, the hook">1</button>
+    <button type="button" data-scene="1" aria-pressed="false" aria-label="Scene 2, the benefit">2</button>
+    <button type="button" data-scene="2" aria-pressed="false" aria-label="Scene 3, the price">3</button>
+    <button type="button" data-scene="3" aria-pressed="false" aria-label="Scene 4, order now">4</button>
+    <span>4 scenes</span>
+   </div>
+   <div class="video-clock"><span id="videoClock">0.0s</span> · 720×1280</div>
+   <p class="status" id="videoStatus" role="status">Press play to watch it with the real voice — listening is always free.</p>
+  </div>
+
+  <div class="right-col">
+   <div class="panel" aria-label="Voiceover">
+    <h2 style="font-size:1.45rem">Voiceover</h2>
+    <p class="sub" style="margin-bottom:18px">Pick a voice to read your ad script.</p>
+    <div class="voice-grid" id="voiceGrid"></div>
+    <details class="more-voices">
+     <summary>More voices (6)</summary>
+     <div class="voice-grid" id="voiceGridMore"></div>
+    </details>
+    <button type="button" class="btn-hear" id="hearBtn">▶&nbsp; Hear preview</button>
+    <p class="note">Tap ▶ on any voice card to hear that voice. Listening never uses a trial. Voices speak English, so a Pidgin script is read as written, with an English accent.</p>
+   </div>
+
+   <div class="panel" aria-label="Export">
+    <h2 style="font-size:1.45rem">Export</h2>
+    <p class="sub" style="margin-bottom:18px">Ready for TikTok &amp; WhatsApp Status.</p>
+    <button type="button" class="btn-grad" id="exportVideoBtn" style="margin-top:0">⬇&nbsp; Export video with voice</button>
+    <div class="export-line"><span class="ic" aria-hidden="true">⚡</span><span id="trialLine">1 trial will be used — you have 2 free trials left.</span></div>
+    <div class="export-line"><span class="ic" aria-hidden="true">◐</span><span>Free exports include a small <strong>CovaAds watermark</strong>. Go Pro for clean HD exports.</span></div>
+    <div class="pro-line"><span class="pro-tag">PRO</span><span>₦5,000/month · clean HD, no watermark</span></div>
+    <p class="note">Export records in real time with the voice inside the file — keep this tab open. WebM uploads well from a computer; if TikTok on your phone refuses it, open it in CapCut and export.</p>
+   </div>
+  </div>
+ </div>
+
+ <!-- scenes strip -->
+ <div class="section">
+  <h2 class="sec-t">The 4 scenes</h2>
+  <p class="sec-s">Hook, benefit, price, and your WhatsApp — they rebuild instantly when you change anything above. Pick the script language:</p>
+  <div class="tabs" id="videoLang" role="group" aria-label="Script language">
+   <button type="button" data-lang="english" aria-pressed="true">English</button>
+   <button type="button" data-lang="pidgin" aria-pressed="false">Pidgin</button>
+   <button type="button" data-lang="hype" aria-pressed="false">Hype</button>
+  </div>
+  <div class="scenes-row" style="margin-top:22px">
+   <button type="button" class="scene-card" data-scene-card="0"><canvas id="scene0" width="360" height="640" role="img" aria-label="Scene 1, the hook"></canvas><strong>1 · The hook</strong><span>Stops the scroll</span></button>
+   <button type="button" class="scene-card" data-scene-card="1"><canvas id="scene1" width="360" height="640" role="img" aria-label="Scene 2, the benefit"></canvas><strong>2 · The benefit</strong><span>Why they should care</span></button>
+   <button type="button" class="scene-card" data-scene-card="2"><canvas id="scene2" width="360" height="640" role="img" aria-label="Scene 3, the price"></canvas><strong>3 · The price</strong><span>The offer, loud and clear</span></button>
+   <button type="button" class="scene-card" data-scene-card="3"><canvas id="scene3" width="360" height="640" role="img" aria-label="Scene 4, order now"></canvas><strong>4 · Order now</strong><span>Your WhatsApp, big</span></button>
+  </div>
+ </div>
+
+ <!-- flyer + words -->
+ <div class="section">
+  <h2 class="sec-t">Flyer, script &amp; caption</h2>
+  <p class="sec-s">Also included free: a flyer to post with the video, the voiceover script, and a caption with hashtags. Guests can download all of these — no account needed.</p>
+  <div class="two-col">
+   <div class="panel">
+    <h2 style="font-size:1.35rem">Your flyer</h2>
+    <p class="sub">Free · watermarked. Pick a layout, colour and size.</p>
+    <span class="lbl">Template</span>
+    <div class="template-grid" id="templateBtns">
+     <button type="button" class="template-btn" data-template="bold" aria-pressed="true"><strong>Bold Sale</strong><span>Big headline, price burst.</span></button>
+     <button type="button" class="template-btn" data-template="clean" aria-pressed="false"><strong>Clean Shop</strong><span>Photo first, calm and premium.</span></button>
+     <button type="button" class="template-btn" data-template="hero" aria-pressed="false"><strong>Photo Hero</strong><span>Full-screen photo, offer over it.</span></button>
+     <button type="button" class="template-btn" data-template="pop" aria-pressed="false"><strong>Market Pop</strong><span>Centered, framed, price loud.</span></button>
+    </div>
+    <span class="lbl">Colour theme</span>
+    <div class="themes" id="themeBtns"></div>
+    <span class="lbl">Size</span>
+    <div class="seg" id="sizeBtns">
+     <button type="button" data-size="1080" aria-pressed="true">Square · 1080×1080</button>
+     <button type="button" data-size="1350" aria-pressed="false">Portrait · 1080×1350</button>
+    </div>
+    <div style="margin-top:20px"><canvas id="flyer" class="flyer-canvas" width="1080" height="1080" role="img" aria-label="Live preview of your flyer"></canvas></div>
+    <div class="card-actions">
+     <button type="button" class="btn-grad" id="downloadBtn">Download flyer PNG</button>
+    </div>
+    <p class="note" id="downloadStatus" role="status"></p>
+   </div>
+
+   <div style="display:flex;flex-direction:column;gap:26px">
+    <div class="panel">
+     <h2 style="font-size:1.35rem">Voiceover script</h2>
+     <p class="sub">About 15 seconds when read with energy.</p>
+     <div class="tabs" id="scriptTabs" role="group" aria-label="Script language">
+      <button type="button" data-lang="english" aria-pressed="true">English</button>
+      <button type="button" data-lang="pidgin" aria-pressed="false">Naija Pidgin</button>
+      <button type="button" data-lang="hype" aria-pressed="false">Hype</button>
+     </div>
+     <div class="output" id="scriptOut"></div>
+     <div class="card-actions">
+      <button type="button" class="btn-grad" id="speakBtn">▶ Hear a preview</button>
+      <button type="button" class="btn-ghost" data-copy="scriptOut">Copy script</button>
+      <button type="button" class="btn-ghost" id="shuffleBtn">↻ Different wording</button>
+     </div>
+    </div>
+    <div class="panel">
+     <h2 style="font-size:1.35rem">Caption + hashtags</h2>
+     <p class="sub">Ready for TikTok, Instagram, Facebook or WhatsApp Status.</p>
+     <div class="output" id="captionOut" style="margin-top:0"></div>
+     <div class="card-actions">
+      <button type="button" class="btn-grad" data-copy="captionOut">Copy caption</button>
+      <button type="button" class="btn-ghost" id="downloadPack">Download full pack (.txt)</button>
+     </div>
+     <p class="note" id="copyStatus" role="status"></p>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="section">
+  <h2 class="sec-t">Made with CovaAds</h2>
+  <p class="sec-s">Tap any example to load it into the maker, then change the name, price and photo to yours.</p>
+  <div class="examples-grid" id="examplesGrid"></div>
+ </div>
 </section>
 
-<section class="video-studio" id="video">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Your video ad</h2>
-      <p>Four scenes built from your details above — hook, benefit, price, and your WhatsApp — animated with zoom, pan and slide effects, big captions burned in, and a real voice talking over it, in the preview and inside the exported file.</p>
-    </div>
-    <div class="video-grid">
-      <div class="player-panel">
-        <canvas id="videoCanvas" width="720" height="1280" aria-label="Vertical 9 by 16 video ad preview"></canvas>
-        <div class="video-progress"><div id="videoProgressFill"></div></div>
-        <div class="video-time"><span id="videoClock">0.0s</span><span>9:16 · 720×1280</span></div>
-        <div class="voice-picker">
-          <label for="voiceSelectVideo">Voice</label>
-          <select id="voiceSelectVideo" class="voice-select" aria-label="Choose the voice for your video"></select>
-        </div>
-        <div class="video-controls">
-          <button type="button" class="btn btn-yellow" id="playVideoBtn">▶ Play video with voice</button>
-          <div class="row">
-            <button type="button" class="btn btn-darkghost" id="stopVideoBtn">■ Stop</button>
-            <button type="button" class="btn btn-light" id="exportVideoBtn">Export video</button>
-          </div>
-        </div>
-        <p class="trial-badge" id="trialBadge">2 free video trials — real voice included</p>
-        <p id="videoStatus" role="status">Press play to watch it with the real voice — listening is always free. Export records the full video with the voice inside it, in real time, so keep this tab open.</p>
-      </div>
-      <div>
-        <div class="voice-row">
-          <div><h3 style="font-size:1.35rem">The scenes</h3><p style="color:var(--muted);font-size:.93rem;margin-top:4px">They rebuild instantly when you change anything above.</p></div>
-          <div class="tabs" id="videoLang">
-            <button type="button" data-lang="english" aria-pressed="true">English</button>
-            <button type="button" data-lang="pidgin" aria-pressed="false">Pidgin</button>
-            <button type="button" data-lang="hype" aria-pressed="false">Hype</button>
-          </div>
-        </div>
-        <div class="scenes">
-          <figure class="scene-card"><canvas id="scene0" width="360" height="640"></canvas><figcaption>1 · The hook<span>Stops the scroll</span></figcaption></figure>
-          <figure class="scene-card"><canvas id="scene1" width="360" height="640"></canvas><figcaption>2 · The benefit<span>Why they should care</span></figcaption></figure>
-          <figure class="scene-card"><canvas id="scene2" width="360" height="640"></canvas><figcaption>3 · The price<span>The offer, loud and clear</span></figcaption></figure>
-          <figure class="scene-card"><canvas id="scene3" width="360" height="640"></canvas><figcaption>4 · Order now<span>Your WhatsApp, big</span></figcaption></figure>
-        </div>
-        <div class="honest-note">
-          <strong>Real voice, inside the file:</strong> pick from 12 voices and the exported video carries that voice with it — no need to record anything yourself. Your <strong>first 2 video exports are free</strong> (watermarked); playing the preview and hearing the voice never uses a trial. If the voice service cannot be reached, the export falls back to silent with captions and your trial is not used.
-        </div>
-        <div class="honest-note">
-          <strong>Posting tip:</strong> WebM uploads well from a computer. If TikTok on your phone refuses the file, open it in CapCut and export — that also lets you add trending music quietly under the voice.
-        </div>
-      </div>
-    </div>
+<!-- ============ MY ADS ============ -->
+<section class="view" id="view-ads">
+ <div class="section">
+  <h2 class="sec-t">My Ads</h2>
+  <p class="sec-s">Ads you saved to your account. Load one to keep editing, or save the ad you are working on now.</p>
+  <div class="card-actions" style="margin:0 0 26px">
+   <button type="button" class="btn-grad" id="saveCurrentBtn" style="margin-top:0">♡ Save current ad</button>
+   <button type="button" class="btn-ghost" id="refreshAdsBtn">↻ Refresh</button>
   </div>
+  <div id="adsArea" aria-live="polite"></div>
+ </div>
 </section>
 
-<section class="pack" id="pack">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Now the words that sell it</h2>
-      <p>Generated from the details you entered above. Hear the voiceover in a real voice, export your video, then paste the caption when you post.</p>
-    </div>
-    <div class="pack-grid">
-      <article class="pack-card">
-        <h3>Voiceover script</h3>
-        <p class="sub">About 15 seconds when read with energy.</p>
-        <div class="tabs" id="scriptTabs">
-          <button type="button" data-lang="english" aria-pressed="true">English</button>
-          <button type="button" data-lang="pidgin" aria-pressed="false">Naija Pidgin</button>
-          <button type="button" data-lang="hype" aria-pressed="false">Hype</button>
-        </div>
-        <div class="output" id="scriptOut"></div>
-        <div class="voice-picker">
-          <label for="voiceSelectScript">Voice</label>
-          <select id="voiceSelectScript" class="voice-select" aria-label="Choose the voice for the preview"></select>
-        </div>
-        <div class="card-actions">
-          <button type="button" class="btn btn-dark" id="speakBtn">▶ Hear a preview</button>
-          <button type="button" class="btn btn-outline" data-copy="scriptOut">Copy script</button>
-        </div>
-        <p class="tts-note">Preview uses the real voice you pick above — the same voice that goes inside your exported video. The voices speak English, so a Pidgin script is read as written, with an English accent. Listening never uses a free trial.</p>
-      </article>
-
-      <article class="pack-card">
-        <h3>Caption + hashtags</h3>
-        <p class="sub">Ready for TikTok, Instagram, Facebook or WhatsApp Status.</p>
-        <div class="output" id="captionOut" style="min-height:262px"></div>
-        <div class="card-actions">
-          <button type="button" class="btn btn-dark" data-copy="captionOut">Copy caption</button>
-          <button type="button" class="btn btn-outline" id="downloadPack">Download full pack (.txt)</button>
-        </div>
-        <p class="tts-note" id="copyStatus" role="status"></p>
-      </article>
-    </div>
-    <div class="shuffle-row"><button type="button" class="btn btn-yellow" id="shuffleBtn">↻ Try different wording</button></div>
+<!-- ============ PRICING ============ -->
+<section class="view" id="view-pricing">
+ <div class="section">
+  <h2 class="sec-t">Pricing</h2>
+  <p class="sec-s">Start free today. Paid checkout is not open yet — nothing here will charge you. When it opens, it will be on this page.</p>
+  <div class="pricing-grid">
+   <article class="price-card">
+    <h3>Free</h3><div class="price">₦0</div>
+    <p class="note" id="trialNote" style="margin-top:6px">Create a free account to get 2 free video exports with real voice (watermarked). Listening to previews never uses a trial.</p>
+    <ul><li>2 free video exports with real voice</li><li>Watermarked 9:16 video ad + flyers</li><li>All templates, themes &amp; 12 voices</li><li>English, Pidgin &amp; hype scripts</li><li>Caption + hashtags</li><li>Save ads to your account</li></ul>
+    <button type="button" class="btn-grad" data-nav="create">Make a free ad</button>
+   </article>
+   <article class="price-card featured">
+    <span class="soon">Checkout coming soon</span>
+    <h3>Single HD</h3><div class="price">₦1,000 <small>/ ad</small></div>
+    <ul><li>One clean HD export, no watermark</li><li>Video with voice + flyer</li><li>Script &amp; caption pack included</li><li>Cheaper than one designer flyer</li></ul>
+    <button type="button" class="btn-disabled" disabled>Coming soon</button>
+   </article>
+   <article class="price-card">
+    <span class="soon">Checkout coming soon</span>
+    <h3>Pro</h3><div class="price">₦5,000 <small>/ month</small></div>
+    <ul><li>Clean HD videos &amp; flyers all month</li><li>Real voice in every video</li><li>No watermark, no trial limit</li><li>Saved ads &amp; brand details</li><li>New templates first</li><li>For sellers who post every week</li></ul>
+    <button type="button" class="btn-disabled" disabled>Coming soon</button>
+   </article>
   </div>
+ </div>
 </section>
 
-<section id="examples">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Made with CovaAds</h2>
-      <p>Tap any example to load it into the maker, then change the name, price and photo to yours.</p>
-    </div>
-    <div class="examples-grid" id="examplesGrid"></div>
-  </div>
-</section>
-
-<section class="how">
-  <div class="wrap">
-    <div class="section-head"><h2>How it works</h2></div>
-    <div class="how-grid">
-      <div class="how-item"><div class="big">1</div><h3>Type what you sell</h3><p>Business name, product, price, one strong reason to buy, and your WhatsApp number. Add a product photo if you have one.</p></div>
-      <div class="how-item"><div class="big">2</div><h3>Pick a look</h3><p>Switch templates, colours and sizes until it feels like your brand. Everything updates instantly, right on your phone.</p></div>
-      <div class="how-item"><div class="big">3</div><h3>Download &amp; post</h3><p>Export the video with the voice inside it, save the flyer, copy the caption. Post it on TikTok, Instagram and WhatsApp Status the same minute.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="pricing">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Pricing</h2>
-      <p>Start free today. Paid plans are not open yet — checkout is coming soon, and nothing here will charge you.</p>
-    </div>
-    <div class="pricing-grid">
-      <article class="price-card">
-        <h3>Free</h3><div class="price">₦0</div>
-        <p class="trial-note" id="trialNote">You have 2 of 2 free video exports left (real voice included, watermarked). Listening to previews never uses a trial.</p>
-        <ul><li>2 free video exports with real voice</li><li>Watermarked 9:16 video ad + flyers</li><li>All 4 templates &amp; colour themes</li><li>English, Pidgin &amp; hype scripts</li><li>Caption + hashtags</li><li>Small “Made with CovaAds” mark</li></ul>
-        <a class="btn btn-green" href="#maker">Make a free flyer</a>
-      </article>
-      <article class="price-card featured">
-        <span class="soon">Checkout coming soon</span>
-        <h3 style="margin-top:8px">Single HD</h3><div class="price">₦1,000 <small>/ flyer</small></div>
-        <ul><li>One clean flyer, no watermark</li><li>Full HD square + portrait</li><li>Voiceover script &amp; caption pack</li><li>Cheaper than one designer flyer</li></ul>
-        <button type="button" class="btn btn-disabled" disabled>Coming soon</button>
-      </article>
-      <article class="price-card">
-        <span class="soon">Checkout coming soon</span>
-        <h3 style="margin-top:8px">Pro</h3><div class="price">₦5,000 <small>/ month</small></div>
-        <ul><li>Clean HD videos &amp; flyers all month</li><li>Real voice in every video, no trial limit</li><li>No watermark, ever</li><li>Saved brand colours &amp; details</li><li>New templates first</li><li>For sellers who post every week</li></ul>
-        <button type="button" class="btn btn-disabled" disabled>Coming soon</button>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:8px">
-  <div class="wrap faq">
-    <div class="section-head"><h2>Questions, answered straight</h2></div>
-    <details><summary>Is the free flyer really free?</summary><p>Yes. You can design and download as many watermarked flyers as you like, with the script and caption included. Video exports with the real voice are free for your first 2 trials. There is no sign-up and no card.</p></details>
-    <details><summary>How do the 2 free trials work?</summary><p>Your first 2 complete video exports — real voice inside the file, small watermark — are free. A trial is only used when an export with the voice downloads successfully. Playing the video, hearing voice previews, and downloading flyers never use a trial. After the 2 trials, paid plans will unlock more exports when checkout opens.</p></details>
-    <details><summary>Why is there a watermark?</summary><p>The free flyer carries a small “Made with CovaAds” mark. That is how other sellers find the tool. Clean, no-watermark HD downloads will come with the paid plans.</p></details>
-    <details><summary>Can I pay for Pro now?</summary><p>Not yet — checkout is still being set up, so the paid buttons are switched off on purpose. Use the free version today; paid plans will open here when payment is ready.</p></details>
-    <details><summary>Do I need a product photo?</summary><p>No. Without a photo, the maker designs a graphic background in your colours. But a real, bright photo of what you sell will almost always sell better — natural light near a window works well.</p></details>
-    <details><summary>What sizes should I post?</summary><p>Square (1080×1080) works everywhere. Portrait (1080×1350) takes up more of the screen on Instagram and Facebook feeds, so it often gets more attention. Both are included free.</p></details>
-    <details><summary>What voices can I choose?</summary><p>There are 12 real voices to pick from in the video section. They speak English, so an English or Hype script sounds natural, while a Pidgin script is read as written with an English accent. The voice you hear in the preview is the same one that goes inside your exported video.</p></details>
-    <details><summary>Does the exported video include the voice?</summary><p>Yes — the exported file carries the real voice with the animation and big captions, ready to post. The only exception: if the voice service cannot be reached or your browser cannot mix audio, the export falls back to silent with captions, we tell you on screen, and no free trial is used.</p></details>
-    <details><summary>Where does my photo go?</summary><p>Your photo is used inside your browser to draw the flyer. This page has no account and no upload server, so closing the page clears it.</p></details>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap">
-    <h2>Your next customer is scrolling right now.</h2>
-    <p>Give them something worth stopping for — flyer, voiceover and caption, in about a minute.</p>
-    <a class="btn btn-dark" href="#maker" style="background:#073b2a;color:#fff">Make my free ad video</a>
-  </div>
-</section>
+<!-- ============ FAQ ============ -->
+<div class="section faq">
+ <h2 class="sec-t" style="margin-bottom:22px">Questions, answered straight</h2>
+ <details><summary>How do the 2 free trials work?</summary><p>Create a free account and you get 2 free video exports — real voice inside the file, small watermark. A trial is only kept when an export with the voice downloads successfully: if the export fails or comes out silent, your trial is returned automatically. Playing the preview, hearing voices, and downloading flyers, scripts and captions never use a trial, and guests can do all of those without an account.</p></details>
+ <details><summary>What voices can I choose?</summary><p>There are 12 real voices in the Voiceover panel. They speak English, so an English or Hype script sounds natural, while a Pidgin script is read as written with an English accent. The voice you hear in the preview is the same one that goes inside your exported video.</p></details>
+ <details><summary>Does the exported video include the voice?</summary><p>Yes — the exported file carries the real voice with the animation and big captions, ready to post. The only exception: if the voice service cannot be reached or your browser cannot mix audio, the export falls back to silent with captions, we tell you on screen, and your trial is returned. Video export works best in Chrome; Safari may not support recording.</p></details>
+ <details><summary>Where does my photo go?</summary><p>A photo you upload is used only inside your browser to draw your ad — it is not uploaded. Two exceptions to know about: if you tap “Generate AI scene image”, your product description is sent to our image service to create the picture; and if you save an ad while logged in, the text you typed (product, price, phone, script and so on) is stored on our server under your account so you can load it later. Saved ads do not store your photo.</p></details>
+ <details><summary>Can I pay for Pro now?</summary><p>Not yet — checkout is still being set up, so the paid buttons are switched off on purpose and nothing can charge you. Use the free version today; paid plans will open on the Pricing page when payment is ready.</p></details>
+ <details><summary>Do I need a product photo?</summary><p>No. Without a photo we design a graphic scene in your colours, and logged-in users can generate an AI scene image instead. But a real, bright photo of what you sell will almost always sell better — natural light near a window works well.</p></details>
+</div>
 </main>
-<footer><div class="wrap"><strong>CovaAds</strong> · Type it. CovaAds makes your ad video.<br>Video ads, flyers, voiceover scripts and captions for Nigerian sellers &amp; small businesses</div></footer>
+
+<footer>
+ <div class="wrap"><strong style="color:var(--text)">CovaAds</strong> · Type it. CovaAds makes your ad video.<br>
+ Video ads, flyers, voiceover scripts and captions for Nigerian sellers &amp; small businesses.</div>
+</footer>
+
+<!-- auth modal -->
+<div class="modal-back" id="authBack">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <button type="button" class="modal-close" id="authClose" aria-label="Close">✕</button>
+  <h2 id="authTitle">Welcome to CovaAds</h2>
+  <p class="reason" id="authReason"></p>
+  <div class="tabs" id="authTabs" role="group" aria-label="Log in or create account">
+   <button type="button" data-mode="login" aria-pressed="true">Log in</button>
+   <button type="button" data-mode="signup" aria-pressed="false">Create account</button>
+  </div>
+  <form id="authForm" novalidate>
+   <label class="lbl" for="authEmail">Email</label>
+   <input class="inp" id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+   <label class="lbl" for="authPassword">Password</label>
+   <input class="inp" id="authPassword" type="password" autocomplete="current-password" required placeholder="Your password">
+   <p class="err" id="authError" role="alert"></p>
+   <button type="submit" class="btn-grad" id="authSubmit" style="margin-top:6px">Log in</button>
+  </form>
+  <p class="fine">Free account = 2 free video trials with real voice. No email verification or password reset yet — keep your password safe. Your ad stays exactly as you left it.</p>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" aria-live="polite" id="liveRegion"></p>
 
 <script>
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
-
 var THEMES={
+  cova:{name:"Cova Purple",bg:"#6d28d9",deep:"#2a0a52",accent:"#fbbf24",accentInk:"#3a2503",panel:"#f3e8ff",soft:"#9333ea",ink:"#2a1450"},
   green:{name:"Naija Green",bg:"#073b2a",deep:"#042418",accent:"#ffc800",accentInk:"#2a2000",panel:"#e9f4ec",soft:"#0e7a4a",ink:"#132019"},
   sunset:{name:"Sunset Coral",bg:"#d63a16",deep:"#2a0e0a",accent:"#ffd166",accentInk:"#331a00",panel:"#fff0e6",soft:"#ff6a3d",ink:"#2b130c"},
   royal:{name:"Royal Purple",bg:"#2b1666",deep:"#170b38",accent:"#ffc800",accentInk:"#2a2000",panel:"#efe9ff",soft:"#5b3bb5",ink:"#1d123d"},
@@ -530,8 +580,8 @@ var CATS={
   other:{label:"SPECIAL OFFER",tags:"#NaijaBusiness #ShopNigeria #SmallBusinessNG #LagosSeller #SupportNaijaBusiness"}
 };
 var PRESETS=[
-  {id:"sneakers",title:"Sneaker seller",note:"Bold Sale · Naija Green",template:"bold",theme:"green",
-   data:{business:"Tunde Kicks",category:"fashion",product:"Premium sneakers, fresh stock",price:"₦28,500",phone:"0800 000 0000",benefit:"Clean look, comfy fit, sizes 40–45. Nationwide delivery.",location:"Lagos",cta:"Order on WhatsApp"}},
+  {id:"sneakers",title:"Sneaker seller",note:"Bold · Cova Purple",template:"bold",theme:"cova",
+   data:{business:"Tunde Kicks",category:"fashion",product:"Premium sneakers",price:"₦28,500",phone:"0803 000 0000",benefit:"Comfort you can feel. Style they will notice.",location:"Lagos",cta:"Order on WhatsApp"}},
   {id:"hair",title:"Hair vendor",note:"Photo Hero · Royal Purple",template:"hero",theme:"royal",
    data:{business:"Ada Hair Co.",category:"hair",product:"Luxury bone-straight wig",price:"₦85,000",phone:"0800 000 0000",benefit:"Soft, full and ready to wear. No shedding, no tangling.",location:"Abuja",cta:"DM to order"}},
   {id:"food",title:"Food & catering",note:"Clean Shop · Sunset Coral",template:"clean",theme:"sunset",
@@ -539,9 +589,6 @@ var PRESETS=[
   {id:"gadgets",title:"Phone & gadgets",note:"Market Pop · Ocean",template:"pop",theme:"ocean",
    data:{business:"Gadget Plug NG",category:"gadgets",product:"Phones & original accessories",price:"From ₦15,000",phone:"0800 000 0000",benefit:"Tested, trusted and fairly priced. Pay on delivery in Lagos.",location:"Ikeja, Lagos",cta:"Order on WhatsApp"}}
 ];
-
-var state={template:"bold",theme:"green",height:1080,photo:null,lang:"english",variant:0,voice:"luna"};
-var FIELDS=["business","category","product","price","phone","benefit","location","cta"];
 
 function readData(){
   var d={}; FIELDS.forEach(function(f){d[f]=$(f).value.trim()});
@@ -553,7 +600,7 @@ function readData(){
 
 /* ---------- canvas helpers ---------- */
 function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-function font(weight,size,display){return weight+" "+size+"px "+(display?"'Bricolage Grotesque',":"")+"'Public Sans',system-ui,sans-serif"}
+function font(weight,size,display){return weight+" "+size+"px system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"}
 function wrap(c,text,maxW){
   var words=String(text).split(/\s+/).filter(Boolean),lines=[],line="";
   words.forEach(function(w){
@@ -598,19 +645,18 @@ function graphic(c,x,y,w,h,t,d,radius){
   var g=c.createLinearGradient(x,y,x+w,y+h);
   g.addColorStop(0,t.soft); g.addColorStop(1,t.deep);
   c.fillStyle=g; c.fillRect(x,y,w,h);
-  c.globalAlpha=.9; c.fillStyle=t.accent;
+  c.globalAlpha=.45; c.fillStyle=t.accent;
   c.beginPath(); c.arc(x+w*.82,y+h*.16,Math.min(w,h)*.34,0,7); c.fill();
   c.globalAlpha=.35; c.fillStyle="#ffffff";
   c.beginPath(); c.arc(x+w*.12,y+h*.92,Math.min(w,h)*.42,0,7); c.fill();
   c.globalAlpha=.55; dots(c,x+50,y+46,6,3,34,6,"#ffffff");
   c.globalAlpha=1;
-  /* monogram */
-  var letter=(d.business||"A").trim().charAt(0).toUpperCase()||"A";
-  var R=Math.min(w,h)*.22, cx=x+w/2, cy=y+h*.42;
-  c.fillStyle="rgba(255,255,255,.96)"; c.beginPath(); c.arc(cx,cy,R,0,7); c.fill();
-  c.strokeStyle=t.accent; c.lineWidth=10; c.beginPath(); c.arc(cx,cy,R+16,0,7); c.stroke();
-  c.fillStyle=t.bg; c.font=font(800,R*1.15,true); c.textAlign="center"; c.textBaseline="middle";
-  c.fillText(letter,cx,cy+6);
+  var EMOJI={fashion:"👟",beauty:"💄",hair:"💇‍♀️",food:"🍛",gadgets:"📱",services:"✨",other:"🛍️"};
+  var R=Math.min(w,h)*.38, cx=x+w/2, cy=y+h*.44;
+  c.globalAlpha=.35; c.fillStyle="#ffffff";
+  c.beginPath(); c.arc(cx,cy,R*1.25,0,7); c.fill(); c.globalAlpha=1;
+  c.font=Math.round(R*1.5)+"px system-ui,sans-serif"; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(EMOJI[d.category]||EMOJI.other,cx,cy+8);
   c.restore();
 }
 function photoCover(c,img,x,y,w,h,radius){
@@ -778,110 +824,6 @@ function caption(d,v){
   return lines.join("\n");
 }
 
-/* ---------- wiring ---------- */
-var canvas=$("flyer");
-function update(){
-  canvas.height=state.height;
-  var d=readData();
-  render(canvas,d,state.template,state.theme,state.photo,true);
-  $("scriptOut").textContent=scripts(d,state.variant)[state.lang];
-  if(typeof previewState!=="undefined"&&(previewState.playing||previewState.loading)&&previewState.text!==$("scriptOut").textContent)stopPreview();
-  $("captionOut").textContent=caption(d,state.variant);
-  if(!video.playing)renderVideoAssets();
-}
-FIELDS.forEach(function(f){$(f).addEventListener("input",update);$(f).addEventListener("change",update)});
-
-function pressGroup(containerId,attr,value){
-  Array.prototype.forEach.call($(containerId).querySelectorAll("button"),function(b){
-    b.setAttribute("aria-pressed",String(b.dataset[attr]===String(value)));
-  });
-}
-$("templateBtns").addEventListener("click",function(e){
-  var b=e.target.closest("button"); if(!b)return;
-  state.template=b.dataset.template; pressGroup("templateBtns","template",state.template); update();
-});
-$("sizeBtns").addEventListener("click",function(e){
-  var b=e.target.closest("button"); if(!b)return;
-  state.height=parseInt(b.dataset.size,10); pressGroup("sizeBtns","size",state.height); update();
-});
-Object.keys(THEMES).forEach(function(k){
-  var t=THEMES[k], b=document.createElement("button");
-  b.type="button"; b.className="theme-btn"; b.dataset.theme=k;
-  b.title=t.name; b.setAttribute("aria-label",t.name+" colour theme");
-  b.setAttribute("aria-pressed",String(k===state.theme));
-  b.innerHTML='<i style="background:linear-gradient(135deg,'+t.bg+' 55%,'+t.accent+' 55%)"></i>';
-  $("themeBtns").appendChild(b);
-});
-$("themeBtns").addEventListener("click",function(e){
-  var b=e.target.closest("button"); if(!b)return;
-  state.theme=b.dataset.theme; pressGroup("themeBtns","theme",state.theme); update();
-});
-$("scriptTabs").addEventListener("click",function(e){
-  var b=e.target.closest("button"); if(!b)return;
-  state.lang=b.dataset.lang; pressGroup("scriptTabs","lang",state.lang); pressGroup("videoLang","lang",state.lang);
-  stopPreview();
-  update();
-});
-$("shuffleBtn").addEventListener("click",function(){stopPreview();state.variant=(state.variant+1)%3;update()});
-
-function loadPreset(p,scroll){
-  FIELDS.forEach(function(f){$(f).value=p.data[f]||""});
-  state.template=p.template; state.theme=p.theme;
-  pressGroup("templateBtns","template",state.template);
-  pressGroup("themeBtns","theme",state.theme);
-  update();
-  if(scroll)$("maker").scrollIntoView({behavior:"smooth"});
-}
-PRESETS.forEach(function(p){
-  var chip=document.createElement("button");
-  chip.type="button"; chip.className="chip"; chip.textContent=p.title;
-  chip.addEventListener("click",function(){loadPreset(p,false)});
-  $("presetChips").appendChild(chip);
-
-  var card=document.createElement("button");
-  card.type="button"; card.className="example";
-  card.setAttribute("aria-label","Load the "+p.title+" example into the maker");
-  var cv=document.createElement("canvas"); cv.width=540; cv.height=540; cv.dataset.preset=p.id;
-  card.appendChild(cv);
-  var s=document.createElement("strong"); s.textContent=p.title; card.appendChild(s);
-  var n=document.createElement("span"); n.textContent=p.note; card.appendChild(n);
-  var u=document.createElement("span"); u.className="use"; u.textContent="Use this example →"; card.appendChild(u);
-  card.addEventListener("click",function(){loadPreset(p,true)});
-  $("examplesGrid").appendChild(card);
-});
-function renderExamples(){
-  PRESETS.forEach(function(p){
-    var cv=document.querySelector('canvas[data-preset="'+p.id+'"]');
-    if(cv)render(cv,p.data,p.template,p.theme,null,true);
-  });
-}
-
-/* photo */
-$("photoInput").addEventListener("change",function(e){
-  var file=e.target.files&&e.target.files[0]; if(!file)return;
-  var url=URL.createObjectURL(file), img=new Image();
-  img.onload=function(){
-    state.photo=img;
-    $("uploadTitle").textContent="Photo added";
-    $("uploadSub").textContent=file.name+" — it is on your flyer now. Choose another any time.";
-    $("removePhoto").style.display="inline-block";
-    update();
-  };
-  img.onerror=function(){$("uploadSub").textContent="That file could not be read as an image. Try a JPG or PNG."};
-  img.src=url;
-});
-$("removePhoto").addEventListener("click",function(){
-  state.photo=null; $("photoInput").value="";
-  $("uploadTitle").textContent="Add your product photo";
-  $("uploadSub").textContent="Optional — without one, we design a graphic background for you.";
-  $("removePhoto").style.display="none"; update();
-});
-
-/* ---------- video ad: scenes, animation, voice, export ---------- */
-var video={playing:false,raf:0,spoken:-1,recorder:null,cancelled:false,exporting:false};
-var offA=document.createElement("canvas"),offB=document.createElement("canvas");
-offA.width=offB.width=720; offA.height=offB.height=1280;
-
 function sceneLines(d,lang){
   if(lang==="pidgin")return [
     "My people, make una hear word! "+d.product+" don land!",
@@ -942,8 +884,10 @@ function drawScene(c,idx,p,snap){
   var e=easeOut(p/0.2), dy=(1-e)*58, f,b;
   c.clearRect(0,0,W,H);
   if(idx===0){
-    c.fillStyle=t.bg; c.fillRect(0,0,W,H);
-    c.fillStyle=t.accent; c.beginPath(); c.arc(W+30,-40,230,0,7); c.fill();
+    if(snap.theme==="cova"){var gg=c.createLinearGradient(0,0,W,H);gg.addColorStop(0,"#7c3aed");gg.addColorStop(.55,"#c026d3");gg.addColorStop(1,"#fb7185");c.fillStyle=gg}
+    else c.fillStyle=t.bg;
+    c.fillRect(0,0,W,H);
+    c.globalAlpha=.35; c.fillStyle=t.accent; c.beginPath(); c.arc(W+30,-40,230,0,7); c.fill(); c.globalAlpha=1;
     c.globalAlpha=.3; dots(c,W-190,230,4,3,32,6,"#ffffff"); c.globalAlpha=1;
     sceneTop(c,d,t,0,false);
     c.save(); c.globalAlpha=e; c.translate(0,dy);
@@ -953,7 +897,8 @@ function drawScene(c,idx,p,snap){
     f=fit(c,d.product.toUpperCase(),648,3,78,800,true,42);
     drawLines(c,f.lines,36,222,f.size*1.04);
     c.restore();
-    imageFx(c,img,36,520,648,440,t,d,30,p,1);
+    imageFx(c,img,36,520,648,400,t,d,30,p,1);
+    pill(c,d.price,684,936,"#fbbf24","#3a2503",40,"right");
   }else if(idx===1){
     c.fillStyle=t.panel; c.fillRect(0,0,W,H);
     imageFx(c,img,0,0,W,800,t,d,0,p,-1);
@@ -1020,6 +965,7 @@ function renderVideoAssets(){
   for(var i=0;i<4;i++)renderSceneTo($("scene"+i),i,0.55,snap);
   renderSceneTo($("videoCanvas"),0,0.55,snap);
   $("videoProgressFill").style.width="0%";
+  if(typeof setSceneDots==="function")setSceneDots(0);
   $("videoClock").textContent="0.0s / "+durs.reduce(function(a,b){return a+b},0).toFixed(1)+"s";
 }
 function drawVideoFrame(elapsed,snap,durs){
@@ -1037,8 +983,7 @@ function drawVideoFrame(elapsed,snap,durs){
   }else renderSceneTo(cv,idx,p,snap);
   return idx;
 }
-/* ---------- real TTS voice (user's API) ---------- */
-var TTS_URL="https://tts.ehijieagbonhese25.workers.dev/tts";
+var TTS_URL=(window.__COVA_TTS_URL||"https://tts.ehijieagbonhese25.workers.dev/tts");
 var VOICES=["angus","asteria","arcas","orion","orpheus","athena","luna","zeus","perseus","helios","hera","stella"];
 var ttsCache={},ttsPending={};
 var voicePlayer=new Audio(); voicePlayer.preload="auto";
@@ -1047,8 +992,8 @@ var previewState={playing:false,loading:false,token:0,text:""};
 function voiceLabel(v){return v.charAt(0).toUpperCase()+v.slice(1)}
 function ttsText(text){return String(text).replace(/₦/g,"naira ").replace(/\s+/g," ").trim()}
 function estimateDuration(text){return Math.max(2,ttsText(text).split(/\s+/).filter(Boolean).length/2.4)}
-function fetchVoice(text){
-  var clean=ttsText(text),voice=state.voice,key=voice+"\n"+clean;
+function fetchVoice(text,voiceOverride){
+  var clean=ttsText(text),voice=voiceOverride||state.voice,key=voice+"\n"+clean;
   if(ttsCache[key])return Promise.resolve(ttsCache[key]);
   if(ttsPending[key])return ttsPending[key];
   var ctrl=("AbortController" in window)?new AbortController():null;
@@ -1096,78 +1041,433 @@ function stopPreview(){
   voicePlayer.pause();
   try{voicePlayer.currentTime=0}catch(e){}
   if(window.speechSynthesis)speechSynthesis.cancel();
-  var b=$("speakBtn"); if(b)b.textContent="▶ Hear a preview";
+  if(typeof setHearButtons==="function")setHearButtons("▶&nbsp; Hear preview");
 }
-function initVoicePickers(){
-  try{
-    var saved=localStorage.getItem("covaads_voice");
-    if(VOICES.indexOf(saved)>=0)state.voice=saved;
-  }catch(e){}
-  document.querySelectorAll(".voice-select").forEach(function(sel){
-    VOICES.forEach(function(v){
-      var o=document.createElement("option");
-      o.value=v; o.textContent=voiceLabel(v); sel.appendChild(o);
-    });
-    sel.value=state.voice;
-    sel.addEventListener("change",function(){
-      state.voice=sel.value;
-      try{localStorage.setItem("covaads_voice",state.voice)}catch(e){}
-      document.querySelectorAll(".voice-select").forEach(function(s){s.value=state.voice});
-      stopPreview();
-      if(video.playing)stopVideo("Voice changed to "+voiceLabel(state.voice)+". Press play to hear it.");
+
+/* ================= CovaAds v2 glue: state, API, views, auth, export ================= */
+var state={template:"bold",theme:"cova",style:"bold",height:1080,photo:null,photoSource:null,lang:"english",variant:0,voice:"luna"};
+var FIELDS=["business","category","product","price","phone","benefit","location","cta"];
+var STYLES={bold:{template:"bold",theme:"cova"},clean:{template:"clean",theme:"royal"},hype:{template:"pop",theme:"sunset"}};
+var VOICE_INFO=[
+ ["luna","Warm · Female"],["angus","Deep · Male"],["asteria","Bright · Female"],
+ ["orion","Calm · Male"],["athena","Confident · Female"],["zeus","Bold · Male"],
+ ["arcas","Smooth"],["orpheus","Storyteller"],["perseus","Strong"],
+ ["helios","Sunny"],["hera","Regal"],["stella","Soft"]];
+var user=null, authMode="login", pendingAction=null, currentScene=0, adsCache=null;
+var video={playing:false,raf:0,spoken:-1,recorder:null,cancelled:false,exporting:false,loadToken:0,captureTrack:null,bufferSource:null,audioCtx:null};
+var offA=document.createElement("canvas"),offB=document.createElement("canvas");
+offA.width=offB.width=720; offA.height=offB.height=1280;
+var canvas=$("flyer");
+
+function toast(msg,ms){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  $("liveRegion").textContent=msg;
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show")},ms||4200);
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* ---------- API ---------- */
+function api(path,opts){
+  opts=opts||{};
+  var init={method:opts.method||"GET",credentials:"same-origin",headers:{}};
+  if(opts.body!==undefined){init.headers["Content-Type"]="application/json";init.body=JSON.stringify(opts.body)}
+  return fetch(path,init).then(function(res){
+    return res.text().then(function(txt){
+      var data=null; try{data=txt?JSON.parse(txt):null}catch(e){}
+      return {status:res.status,ok:res.ok,data:data};
     });
   });
 }
-
-/* ---------- 2 free trials (localStorage; no login/backend yet) ---------- */
-var FREE_TRIALS=2,TRIAL_KEY="covaads_free_trials_used_v1";
-function trialsUsed(){
-  try{
-    var n=parseInt(localStorage.getItem(TRIAL_KEY),10);
-    return isNaN(n)?0:Math.max(0,Math.min(FREE_TRIALS,n));
-  }catch(e){return 0}
+function apiError(r,fallback){
+  if(r&&r.data&&r.data.error)return r.data.error;
+  if(r&&r.status===503)return "That part of CovaAds is not switched on yet — please try again later.";
+  if(r&&r.status)return "Something went wrong ("+r.status+"). Please try again.";
+  return fallback||"Could not reach CovaAds. Check your connection and try again.";
 }
-function trialsLeft(){return FREE_TRIALS-trialsUsed()}
-function renderTrials(){
-  var left=trialsLeft(),badge=$("trialBadge"),note=$("trialNote");
-  if(badge){
-    badge.textContent=left===2?"2 free video trials — real voice included":
-      left===1?"1 free trial left — real voice included":"Free trials used up";
-    badge.classList.toggle("used-up",left===0);
-  }
-  if(note)note.textContent=left>0?
-    "You have "+left+" of 2 free video exports left (real voice included, watermarked). Listening to previews never uses a trial.":
+
+/* ---------- trials / account UI ---------- */
+function trialsDisplay(){
+  if(!user)return "2 free trials";
+  var n=user.trialsLeft;
+  return n===1?"1 free trial left":n+" free trials left";
+}
+function renderAccount(){
+  var pill=$("trialsPill");
+  pill.textContent="⚡ "+trialsDisplay();
+  $("loginBtn").style.display=user?"none":"";
+  var av=$("avatarBtn");
+  av.style.display=user?"grid":"none";
+  if(user){
+    av.textContent=(user.email||"?").charAt(0).toUpperCase();
+    $("menuEmail").textContent=user.email;
+    $("menuTrials").textContent=trialsDisplay()+(user.plan&&user.plan!=="free"?" · "+user.plan+" plan":"");
+  }else $("accountMenu").classList.remove("open");
+  var line=$("trialLine");
+  if(!user)line.innerHTML="Export uses 1 of your <strong>2 free trials</strong> — create a free account to export.";
+  else if(user.trialsLeft>0)line.innerHTML="1 trial will be used — you have <strong>"+user.trialsLeft+" free trial"+(user.trialsLeft===1?"":"s")+" left</strong>.";
+  else line.innerHTML="Your free trials are used up. <a href=\"#pricing\" data-nav=\"pricing\">See Pro</a> — checkout coming soon.";
+  var note=$("trialNote");
+  if(user)note.textContent=user.trialsLeft>0?
+    "You have "+user.trialsLeft+" free video export"+(user.trialsLeft===1?"":"s")+" left (real voice included, watermarked). Listening to previews never uses a trial.":
     "Your 2 free video exports are used up. Paid plans will unlock more when checkout opens.";
-  var btn=$("exportVideoBtn");
-  if(btn&&!video.exporting)btn.textContent=left>0?"Export video":"Export video — trials used";
+  else note.textContent="Create a free account to get 2 free video exports with real voice (watermarked). Listening to previews never uses a trial.";
 }
-function consumeTrial(){
-  try{localStorage.setItem(TRIAL_KEY,String(Math.min(FREE_TRIALS,trialsUsed()+1)))}catch(e){}
-  renderTrials();
+function setTrials(n){ if(user&&typeof n==="number")user.trialsLeft=n; renderAccount(); }
+
+/* ---------- views ---------- */
+function showView(name){
+  ["create","ads","pricing"].forEach(function(v){
+    $("view-"+v).classList.toggle("active",v===name);
+  });
+  document.querySelectorAll(".pillnav button").forEach(function(b){
+    b.setAttribute("aria-pressed",String(b.dataset.nav===name));
+  });
+  if(location.hash!=="#"+name)history.replaceState(null,"","#"+name);
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(name==="ads")loadAds();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-nav]"); if(!b)return;
+  e.preventDefault(); showView(b.dataset.nav);
+});
+
+/* ---------- auth ---------- */
+function openAuth(reason,action){
+  pendingAction=action||null;
+  var r=$("authReason");
+  if(reason){r.textContent=reason;r.classList.add("show")}else r.classList.remove("show");
+  $("authError").textContent="";
+  setAuthMode(reason?"signup":"login");
+  $("authBack").classList.add("open");
+  setTimeout(function(){$("authEmail").focus()},60);
+}
+function closeAuth(){$("authBack").classList.remove("open")}
+function setAuthMode(mode){
+  authMode=mode;
+  document.querySelectorAll("#authTabs button").forEach(function(b){
+    b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
+  });
+  $("authSubmit").textContent=mode==="signup"?"Create free account":"Log in";
+  $("authPassword").setAttribute("autocomplete",mode==="signup"?"new-password":"current-password");
+}
+$("authTabs").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(b)setAuthMode(b.dataset.mode);
+});
+$("loginBtn").addEventListener("click",function(){openAuth(null,null)});
+$("authClose").addEventListener("click",closeAuth);
+$("authBack").addEventListener("click",function(e){if(e.target===this)closeAuth()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeAuth();$("accountMenu").classList.remove("open")}});
+$("authForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var email=$("authEmail").value.trim(), pw=$("authPassword").value;
+  var err=$("authError"), btn=$("authSubmit");
+  if(!email||email.indexOf("@")<1){err.textContent="Enter a valid email address.";return}
+  if(!pw||pw.length<6){err.textContent="Password must be at least 6 characters.";return}
+  btn.disabled=true; btn.textContent=authMode==="signup"?"Creating account…":"Logging in…";
+  err.textContent="";
+  api("/api/auth/"+(authMode==="signup"?"signup":"login"),{method:"POST",body:{email:email,password:pw}})
+  .then(function(r){
+    btn.disabled=false; setAuthMode(authMode);
+    if(r.ok&&r.data&&r.data.user){
+      user=r.data.user; renderAccount(); closeAuth();
+      toast(authMode==="signup"?"Account created — you have 2 free trials. Welcome!":"Welcome back! You have "+user.trialsLeft+" free trial"+(user.trialsLeft===1?"":"s")+" left.");
+      adsCache=null;
+      var act=pendingAction; pendingAction=null;
+      if(act)act();
+    }else{
+      err.textContent=apiError(r,"Could not log in. Check your connection and try again.");
+    }
+  }).catch(function(){
+    btn.disabled=false; setAuthMode(authMode);
+    err.textContent="Could not reach CovaAds — the account service may not be switched on yet. Your ad is safe; try again later.";
+  });
+});
+$("avatarBtn").addEventListener("click",function(){
+  var m=$("accountMenu"), open=m.classList.toggle("open");
+  this.setAttribute("aria-expanded",String(open));
+});
+$("menuMyAds").addEventListener("click",function(){$("accountMenu").classList.remove("open");showView("ads")});
+$("logoutBtn").addEventListener("click",function(){
+  api("/api/auth/logout",{method:"POST"}).catch(function(){}).then(function(){
+    user=null; adsCache=null; renderAccount(); toast("Logged out. Your ad is still here.");
+    if($("view-ads").classList.contains("active"))loadAds();
+  });
+});
+function requireLogin(reason,action){
+  if(user)return true;
+  openAuth(reason,action);
+  return false;
 }
 
-/* ---------- video playback + export ---------- */
+/* ---------- create: fields, flyer, words ---------- */
+function pressGroup(containerId,attr,value){
+  Array.prototype.forEach.call($(containerId).querySelectorAll("button"),function(b){
+    b.setAttribute("aria-pressed",String(b.dataset[attr]===String(value)));
+  });
+}
+function update(){
+  canvas.height=state.height;
+  var d=readData();
+  render(canvas,d,state.template,state.theme,state.photo,true);
+  $("scriptOut").textContent=scripts(d,state.variant)[state.lang];
+  if(previewState&&(previewState.playing||previewState.loading)&&previewState.text!==$("scriptOut").textContent)stopPreview();
+  $("captionOut").textContent=caption(d,state.variant);
+  if(!video.playing&&!video.exporting)renderVideoAssets();
+}
+FIELDS.forEach(function(f){$(f).addEventListener("input",update);$(f).addEventListener("change",update)});
+
+$("styleSeg").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b)return;
+  state.style=b.dataset.style;
+  state.template=STYLES[state.style].template;
+  state.theme=STYLES[state.style].theme;
+  pressGroup("styleSeg","style",state.style);
+  pressGroup("templateBtns","template",state.template);
+  pressGroup("themeBtns","theme",state.theme);
+  update();
+});
+$("templateBtns").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b)return;
+  state.template=b.dataset.template; pressGroup("templateBtns","template",state.template); update();
+});
+$("sizeBtns").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b)return;
+  state.height=parseInt(b.dataset.size,10); pressGroup("sizeBtns","size",state.height); update();
+});
+Object.keys(THEMES).forEach(function(k){
+  var t=THEMES[k], b=document.createElement("button");
+  b.type="button"; b.className="theme-btn"; b.dataset.theme=k;
+  b.title=t.name; b.setAttribute("aria-label",t.name+" colour theme");
+  b.setAttribute("aria-pressed",String(k===state.theme));
+  b.innerHTML='<i style="background:linear-gradient(135deg,'+t.bg+' 55%,'+t.accent+' 55%)"></i>';
+  $("themeBtns").appendChild(b);
+});
+$("themeBtns").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b)return;
+  state.theme=b.dataset.theme; pressGroup("themeBtns","theme",state.theme); update();
+});
+function setLang(lang){
+  state.lang=lang;
+  pressGroup("scriptTabs","lang",lang); pressGroup("videoLang","lang",lang);
+  stopPreview(); update();
+}
+$("scriptTabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setLang(b.dataset.lang)});
+$("videoLang").addEventListener("click",function(e){var b=e.target.closest("button");if(b){if(video.playing)stopVideo();setLang(b.dataset.lang)}});
+$("shuffleBtn").addEventListener("click",function(){stopPreview();state.variant=(state.variant+1)%3;update();toast("New wording — script, caption and scenes updated.")});
+
+function loadPreset(p,scroll){
+  FIELDS.forEach(function(f){$(f).value=p.data[f]||""});
+  state.template=p.template; state.theme=p.theme;
+  state.style=p.template==="clean"?"clean":(p.template==="bold"?"bold":"hype");
+  pressGroup("templateBtns","template",state.template);
+  pressGroup("themeBtns","theme",state.theme);
+  pressGroup("styleSeg","style",state.style);
+  update();
+  if(scroll){showView("create");window.scrollTo({top:0,behavior:"smooth"})}
+}
+PRESETS.forEach(function(p){
+  var chip=document.createElement("button");
+  chip.type="button"; chip.className="chip"; chip.textContent=p.title;
+  chip.addEventListener("click",function(){loadPreset(p,false);toast(p.title+" example loaded — make it yours.")});
+  $("presetChips").appendChild(chip);
+  var card=document.createElement("button");
+  card.type="button"; card.className="example";
+  card.setAttribute("aria-label","Load the "+p.title+" example into the maker");
+  var cv=document.createElement("canvas"); cv.width=540; cv.height=540; cv.dataset.preset=p.id;
+  card.appendChild(cv);
+  var s=document.createElement("strong"); s.textContent=p.title; card.appendChild(s);
+  var n=document.createElement("span"); n.textContent=p.note; card.appendChild(n);
+  var u=document.createElement("span"); u.className="use"; u.textContent="Use this example →"; card.appendChild(u);
+  card.addEventListener("click",function(){loadPreset(p,true)});
+  $("examplesGrid").appendChild(card);
+});
+function renderExamples(){
+  PRESETS.forEach(function(p){
+    var cv=document.querySelector('canvas[data-preset="'+p.id+'"]');
+    if(cv)render(cv,p.data,p.template,p.theme,null,true);
+  });
+}
+
+/* ---------- photo / AI image ---------- */
+function setPhoto(img,source,label){
+  state.photo=img; state.photoSource=source;
+  $("photoBar").classList.add("show");
+  $("aiBadge").style.display=source==="ai"?"":"none";
+  $("regenAi").style.display=source==="ai"?"":"none";
+  $("uploadTitle").textContent=source==="ai"?"AI scene image added":"Photo added";
+  $("uploadSub").textContent=label||"It is on your ad now. Tap to change it.";
+  update();
+}
+function clearPhoto(){
+  state.photo=null; state.photoSource=null; $("photoInput").value="";
+  $("photoBar").classList.remove("show");
+  $("uploadTitle").textContent="Add product photo";
+  $("uploadSub").textContent="Tap to upload · PNG or JPG";
+  update();
+}
+$("photoInput").addEventListener("change",function(e){
+  var file=e.target.files&&e.target.files[0]; if(!file)return;
+  var url=URL.createObjectURL(file), img=new Image();
+  img.onload=function(){setPhoto(img,"photo",file.name+" — used only in your browser.")};
+  img.onerror=function(){toast("That file could not be read as an image. Try a JPG or PNG.")};
+  img.src=url;
+});
+$("removePhoto").addEventListener("click",clearPhoto);
+function generateAiImage(){
+  if(!requireLogin("Create a free account to generate AI scene images — you also get 2 free video trials.",generateAiImage))return;
+  var d=readData(), btn=$("aiImageBtn"), regen=$("regenAi");
+  btn.disabled=true; regen.disabled=true;
+  btn.textContent="✨ Generating your scene image…";
+  api("/api/image",{method:"POST",body:{product:d.product,benefit:d.benefit,category:d.category,style:state.style}})
+  .then(function(r){
+    btn.disabled=false; regen.disabled=false;
+    btn.textContent="✨ Generate AI scene image";
+    if(r.ok&&r.data&&r.data.image){
+      var img=new Image();
+      img.onload=function(){
+        setPhoto(img,"ai","AI-generated from your product description.");
+        toast("AI image ready"+(typeof r.data.remainingToday==="number"?" — "+r.data.remainingToday+" left today.":"."));
+      };
+      img.onerror=function(){toast("The AI image could not be loaded. Your photo/template flow still works.")};
+      img.src=r.data.image;
+    }else if(r.status===401){
+      user=null; renderAccount();
+      openAuth("Please log in again to generate AI images.",generateAiImage);
+    }else{
+      toast(apiError(r,"AI images are unavailable right now. Your photo and template flow still works."),5600);
+    }
+  }).catch(function(){
+    btn.disabled=false; regen.disabled=false;
+    btn.textContent="✨ Generate AI scene image";
+    toast("Could not reach the AI image service. Your photo and template flow still works.",5600);
+  });
+}
+$("aiImageBtn").addEventListener("click",generateAiImage);
+$("regenAi").addEventListener("click",generateAiImage);
+
+/* ---------- voices ---------- */
+function buildVoiceCards(){
+  VOICE_INFO.forEach(function(v,i){
+    var card=document.createElement("button");
+    card.type="button"; card.className="voice-card"; card.dataset.voice=v[0];
+    card.setAttribute("aria-pressed",String(v[0]===state.voice));
+    card.setAttribute("aria-label","Use the "+voiceLabel(v[0])+" voice, "+v[1]);
+    card.innerHTML='<span class="vp" data-play="1" aria-hidden="true">▶</span><span class="vt"><span class="vn">'+voiceLabel(v[0])+'</span><span class="vd">'+v[1]+'</span></span><span class="check" aria-hidden="true">✓</span>';
+    card.addEventListener("click",function(e){
+      var play=e.target.closest("[data-play]");
+      selectVoice(v[0]);
+      if(play)previewVoice(v[0]);
+    });
+    $(i<6?"voiceGrid":"voiceGridMore").appendChild(card);
+  });
+}
+function selectVoice(v){
+  if(state.voice!==v){stopPreview();if(video.playing)stopVideo("Voice changed to "+voiceLabel(v)+". Press play to hear it.")}
+  state.voice=v;
+  try{localStorage.setItem("covaads_voice",v)}catch(e){}
+  document.querySelectorAll(".voice-card").forEach(function(c){
+    c.setAttribute("aria-pressed",String(c.dataset.voice===v));
+  });
+}
+function previewVoice(voice){
+  var text=$("scriptOut").textContent.trim()||
+    "Hi, this is "+voiceLabel(voice)+". I will read your ad script like this.";
+  playPreview(text,voice);
+}
+function setHearButtons(label){
+  $("hearBtn").innerHTML=label;
+  $("speakBtn").innerHTML=label.replace("Hear preview","Hear a preview");
+}
+function playPreview(text,voice){
+  if(previewState.playing||previewState.loading){stopPreview();$("copyStatus").textContent="Preview stopped.";return}
+  if(video.playing||video.exporting)stopVideo();
+  var token=++previewState.token;
+  previewState.loading=true; previewState.text=text;
+  setHearButtons("Loading voice…");
+  fetchVoice(text,voice).then(function(entry){
+    if(token!==previewState.token)return;
+    previewState.loading=false; previewState.playing=true;
+    voicePlayer.src=entry.url;
+    try{voicePlayer.currentTime=0}catch(e){}
+    setHearButtons("■&nbsp; Stop preview");
+    $("copyStatus").textContent="Playing the real "+voiceLabel(entry.voice)+" voice — the same voice that goes inside your exported video. Listening never uses a free trial.";
+    voicePlayer.onended=function(){
+      if(token===previewState.token){previewState.playing=false;setHearButtons("▶&nbsp; Hear preview")}
+    };
+    var pp=voicePlayer.play();
+    if(pp&&pp.catch)pp.catch(function(){
+      if(token===previewState.token){
+        previewState.playing=false; setHearButtons("▶&nbsp; Hear preview");
+        toast("Your browser blocked audio playback — tap Hear preview again.");
+      }
+    });
+  }).catch(function(){
+    if(token!==previewState.token)return;
+    previewState.loading=false;
+    if(window.speechSynthesis){
+      previewState.playing=true; setHearButtons("■&nbsp; Stop preview");
+      $("copyStatus").textContent="The real voice could not load (check your connection) — playing your device's built-in voice instead.";
+      deviceSpeak(text,state.lang,function(){
+        if(token===previewState.token){previewState.playing=false;setHearButtons("▶&nbsp; Hear preview")}
+      });
+    }else{
+      setHearButtons("▶&nbsp; Hear preview");
+      toast("The real voice could not load — check your connection and try again.");
+    }
+  });
+}
+$("hearBtn").addEventListener("click",function(){previewVoice(state.voice)});
+$("speakBtn").addEventListener("click",function(){previewVoice(state.voice)});
+
+/* ---------- video preview ---------- */
+function setSceneDots(idx){
+  currentScene=idx;
+  document.querySelectorAll("#sceneDots button").forEach(function(b){
+    b.setAttribute("aria-pressed",String(parseInt(b.dataset.scene,10)===idx));
+  });
+}
+function showScene(idx){
+  if(video.playing)stopVideo();
+  setSceneDots(idx);
+  renderSceneTo($("videoCanvas"),idx,0.55,currentSnap());
+  $("videoProgressFill").style.width=(idx/4*100)+"%";
+}
+$("sceneDots").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(b)showScene(parseInt(b.dataset.scene,10));
+});
+document.querySelectorAll("[data-scene-card]").forEach(function(card){
+  card.addEventListener("click",function(){
+    showScene(parseInt(card.dataset.sceneCard,10));
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+});
 function scaledDurations(lines,total){
   var base=sceneDurations(lines),sum=base.reduce(function(a,b){return a+b},0);
   return base.map(function(d){return d/sum*total});
 }
+function setPlayIcon(playing){
+  var b=$("playVideoBtn");
+  b.textContent=playing?"❚❚":"▶";
+  b.setAttribute("aria-label",playing?"Stop video":"Play video with voice");
+}
 function stopVideo(message){
-  video.loadToken=(video.loadToken||0)+1;
+  video.loadToken++;
   video.playing=false; cancelAnimationFrame(video.raf);
   voicePlayer.pause();
   try{voicePlayer.currentTime=0}catch(e){}
   if(window.speechSynthesis)speechSynthesis.cancel();
   if(video.bufferSource){try{video.bufferSource.stop()}catch(e){}video.bufferSource=null}
   if(video.recorder&&video.recorder.state!=="inactive"){video.cancelled=true;video.recorder.stop()}
-  $("playVideoBtn").disabled=false; $("exportVideoBtn").disabled=false;
   video.exporting=false;
-  renderTrials();
+  $("exportVideoBtn").disabled=false;
+  setPlayIcon(false);
   if(message)$("videoStatus").textContent=message;
 }
 function animateVideo(snap,durs,onDone,deviceVoice){
   var total=durs.reduce(function(a,b){return a+b},0);
   video.playing=true; video.spoken=-1;
-  var start=performance.now();
+  setPlayIcon(true);
+  var start=performance.now(),lastIdx=-1;
   function frame(now){
     if(!video.playing)return;
     var elapsed=(now-start)/1000;
@@ -1175,12 +1475,13 @@ function animateVideo(snap,durs,onDone,deviceVoice){
       drawVideoFrame(total-0.01,snap,durs);
       $("videoProgressFill").style.width="100%";
       $("videoClock").textContent=total.toFixed(1)+"s / "+total.toFixed(1)+"s";
-      video.playing=false;
+      video.playing=false; setPlayIcon(false);
       if(onDone)onDone();
       else $("videoStatus").textContent="That is your ad. Play it again, try another voice, or export the video.";
       return;
     }
     var idx=drawVideoFrame(elapsed,snap,durs);
+    if(idx!==lastIdx){lastIdx=idx;setSceneDots(idx)}
     if(video.captureTrack&&video.captureTrack.requestFrame)video.captureTrack.requestFrame();
     if(deviceVoice&&idx!==video.spoken){video.spoken=idx;deviceSpeak(snap.lines[idx],snap.lang)}
     $("videoProgressFill").style.width=(elapsed/total*100)+"%";
@@ -1190,16 +1491,14 @@ function animateVideo(snap,durs,onDone,deviceVoice){
   video.raf=requestAnimationFrame(frame);
   return total;
 }
-$("playVideoBtn").addEventListener("click",function(){
+function playWithVoice(){
   stopPreview();
-  if(video.playing||video.exporting)stopVideo();
-  var token=(video.loadToken=(video.loadToken||0)+1);
+  if(video.playing||video.exporting){stopVideo("Stopped. Press play whenever you are ready.");return}
+  var token=++video.loadToken;
   var snap=currentSnap(),text=snap.lines.join(" ");
-  $("playVideoBtn").disabled=true;
   $("videoStatus").textContent="Loading the "+voiceLabel(state.voice)+" voice…";
   fetchVoice(text).then(function(entry){
     if(token!==video.loadToken)return;
-    $("playVideoBtn").disabled=false;
     var durs=scaledDurations(snap.lines,entry.duration+0.5);
     voicePlayer.src=entry.url;
     try{voicePlayer.currentTime=0}catch(e){}
@@ -1209,8 +1508,7 @@ $("playVideoBtn").addEventListener("click",function(){
       started=true;
       $("videoStatus").textContent="Playing with the real "+voiceLabel(entry.voice)+" voice — the same voice that goes inside your exported video.";
       animateVideo(snap,durs,function(){
-        var left=trialsLeft();
-        $("videoStatus").textContent="That is your ad. Play it again, try another voice, or export it — "+left+" free trial"+(left===1?"":"s")+" left.";
+        $("videoStatus").textContent="That is your ad. Play it again, try another voice, or export it"+(user?" — "+user.trialsLeft+" free trial"+(user.trialsLeft===1?"":"s")+" left.":".");
       },false);
     }
     var pp=voicePlayer.play();
@@ -1218,7 +1516,6 @@ $("playVideoBtn").addEventListener("click",function(){
     setTimeout(begin,1200);
   }).catch(function(){
     if(token!==video.loadToken)return;
-    $("playVideoBtn").disabled=false;
     var durs=sceneDurations(snap.lines);
     if(window.speechSynthesis){
       $("videoStatus").textContent="The real voice could not load (check your connection) — playing with your device's built-in voice instead.";
@@ -1228,15 +1525,21 @@ $("playVideoBtn").addEventListener("click",function(){
       animateVideo(snap,durs,null,false);
     }
   });
-});
-$("stopVideoBtn").addEventListener("click",function(){stopVideo("Stopped. Press play whenever you are ready.")});
-$("videoLang").addEventListener("click",function(e){
-  var b=e.target.closest("button"); if(!b)return;
-  if(video.playing)stopVideo();
+}
+$("playVideoBtn").addEventListener("click",playWithVoice);
+$("generateBtn").addEventListener("click",function(){
   stopPreview();
-  state.lang=b.dataset.lang; pressGroup("videoLang","lang",state.lang); pressGroup("scriptTabs","lang",state.lang);
+  if(video.playing||video.exporting)stopVideo();
   update();
+  var snap=currentSnap();
+  document.querySelector(".preview-col").scrollIntoView({behavior:"smooth",block:"center"});
+  $("videoStatus").textContent="Your 4-scene ad is ready — playing it now. Tap ❚❚ to stop, or Hear preview for the voice.";
+  animateVideo(snap,sceneDurations(snap.lines),function(){
+    $("videoStatus").textContent="That is your ad. Press ▶ to watch it with the real voice, then export when you are happy.";
+  },false);
 });
+
+/* ---------- export (trial consume -> record -> refund on failure/silent) ---------- */
 function blobArrayBuffer(blob){
   if(blob.arrayBuffer)return blob.arrayBuffer();
   return new Promise(function(resolve,reject){
@@ -1253,34 +1556,69 @@ function decodeAudio(ctx,buf){
     if(p&&p.then)p.then(resolve,reject);
   });
 }
+function refundTrial(receipt,why){
+  if(!receipt)return Promise.resolve();
+  return api("/api/trials/refund",{method:"POST",body:{receipt:receipt}})
+    .then(function(r){
+      if(r.ok&&r.data){
+        setTrials(r.data.trialsLeft);
+        if(r.data.refunded)toast("Your free trial was returned — "+why,6000);
+      }
+    }).catch(function(){});
+}
 $("exportVideoBtn").addEventListener("click",function(){
-  var cv=$("videoCanvas");
   if(video.exporting)return;
-  if(trialsLeft()<=0){
-    renderTrials();
-    $("videoStatus").innerHTML='Your 2 free trials are used up. <a href="#pricing" style="color:var(--yellow);font-weight:800">See the paid plans below</a> — checkout is coming soon, so paid exports are not open yet. Previews are still free.';
-    return;
-  }
+  if(!requireLogin("Create a free account to export — you get 2 free trials with the real voice inside the video.",function(){$("exportVideoBtn").click()}))return;
+  var cv=$("videoCanvas");
   if(!cv.captureStream||typeof MediaRecorder==="undefined"){
-    $("videoStatus").textContent="Video export is not supported in this browser. Try Chrome on Android or a computer — the preview and flyer still work here, and no trial was used.";
+    $("videoStatus").textContent="Video export is not supported in this browser (Safari often blocks it). Try Chrome on Android or a computer — the preview and flyer still work here, and no trial was used.";
+    toast("Export is not supported in this browser — try Chrome. No trial used.",6000);
     return;
   }
   stopPreview();
   if(video.playing)stopVideo();
-  var token=(video.loadToken=(video.loadToken||0)+1);
-  var snap=currentSnap(),text=snap.lines.join(" ");
-  video.exporting=true; video.cancelled=false;
-  $("playVideoBtn").disabled=true; $("exportVideoBtn").disabled=true;
-  $("videoStatus").textContent="Loading the "+voiceLabel(state.voice)+" voice for your video…";
-  fetchVoice(text).then(function(entry){
+  var token=++video.loadToken;
+  var btn=$("exportVideoBtn");
+  btn.disabled=true; btn.innerHTML="Checking your trials…";
+  api("/api/trials/consume",{method:"POST"}).then(function(r){
     if(token!==video.loadToken)return;
-    startExport(snap,entry,token);
+    if(!r.ok){
+      btn.disabled=false; btn.innerHTML="⬇&nbsp; Export video with voice";
+      if(r.status===401){user=null;renderAccount();openAuth("Please log in again to export.",null);return}
+      if(r.data&&r.data.code==="NO_TRIALS"){
+        setTrials(0);
+        $("videoStatus").innerHTML='Your 2 free trials are used up. <a href="#pricing" data-nav="pricing">See the paid plans</a> — checkout is coming soon, so paid exports are not open yet. Previews, flyers and captions are still free.';
+        toast("No free trials left — see Pricing. Checkout is coming soon.",6000);
+        return;
+      }
+      toast(apiError(r,"Could not start the export. No trial was used."),6000);
+      return;
+    }
+    setTrials(r.data.trialsLeft);
+    var receipt=r.data.receipt;
+    var snap=currentSnap(),text=snap.lines.join(" ");
+    video.exporting=true; video.cancelled=false;
+    btn.innerHTML="Recording… keep this tab open";
+    $("videoStatus").textContent="Loading the "+voiceLabel(state.voice)+" voice for your video…";
+    fetchVoice(text).then(function(entry){
+      if(token!==video.loadToken){refundTrial(receipt,"the export was cancelled.");return}
+      startExport(snap,entry,token,receipt);
+    }).catch(function(){
+      if(token!==video.loadToken){refundTrial(receipt,"the export was cancelled.");return}
+      startExport(snap,null,token,receipt);
+    });
   }).catch(function(){
-    if(token!==video.loadToken)return;
-    startExport(snap,null,token);
+    btn.disabled=false; btn.innerHTML="⬇&nbsp; Export video with voice";
+    toast("Could not reach CovaAds to check your trials — the account service may not be switched on yet. No trial was used.",6500);
   });
 });
-function startExport(snap,entry,token){
+function finishExportUi(){
+  video.exporting=false; video.captureTrack=null; video.bufferSource=null;
+  var btn=$("exportVideoBtn");
+  btn.disabled=false; btn.innerHTML="⬇&nbsp; Export video with voice";
+  setPlayIcon(false);
+}
+function startExport(snap,entry,token,receipt){
   var cv=$("videoCanvas");
   renderSceneTo(cv,0,0.55,snap);
   var audioSetup=Promise.resolve(null);
@@ -1297,11 +1635,17 @@ function startExport(snap,entry,token){
     }).catch(function(){return null});
   }
   audioSetup.then(function(audio){
-    if(token!==video.loadToken)return;
+    if(token!==video.loadToken){finishExportUi();refundTrial(receipt,"the export was cancelled.");return}
     var withVoice=!!(entry&&audio);
     var durs=withVoice?scaledDurations(snap.lines,entry.duration+0.5):sceneDurations(snap.lines);
     var total=durs.reduce(function(a,b){return a+b},0);
-    var canvasStream=cv.captureStream(30);
+    var canvasStream;
+    try{canvasStream=cv.captureStream(30)}catch(e){
+      finishExportUi();
+      $("videoStatus").textContent="This browser refused to record the video. Try Chrome.";
+      refundTrial(receipt,"the browser could not record.");
+      return;
+    }
     video.captureTrack=canvasStream.getVideoTracks()[0]||null;
     var stream=canvasStream,source=null;
     if(withVoice){
@@ -1310,8 +1654,7 @@ function startExport(snap,entry,token){
       source.buffer=audio.buffer;
       source.connect(dest);
       source.connect(audio.ctx.destination);
-      var tracks=canvasStream.getVideoTracks().concat(dest.stream.getAudioTracks());
-      stream=new MediaStream(tracks);
+      stream=new MediaStream(canvasStream.getVideoTracks().concat(dest.stream.getAudioTracks()));
       video.bufferSource=source;
     }
     var candidates=withVoice?
@@ -1325,28 +1668,27 @@ function startExport(snap,entry,token){
     try{
       video.recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:7000000,audioBitsPerSecond:128000}:undefined);
     }catch(e){
-      video.exporting=false; video.captureTrack=null; video.bufferSource=null;
-      $("playVideoBtn").disabled=false; $("exportVideoBtn").disabled=false; renderTrials();
-      $("videoStatus").textContent="This browser refused to record the video. Try Chrome — no trial was used.";
+      finishExportUi();
+      $("videoStatus").textContent="This browser refused to record the video. Try Chrome.";
+      refundTrial(receipt,"the browser could not record.");
       return;
     }
     video.recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
     video.recorder.onerror=function(){
-      $("videoStatus").textContent="This browser could not record the video. Try Chrome on Android or a computer — no trial was used.";
+      $("videoStatus").textContent="This browser could not record the video. Try Chrome on Android or a computer.";
     };
     video.recorder.onstop=function(){
-      video.captureTrack=null; video.bufferSource=null;
-      $("playVideoBtn").disabled=false; $("exportVideoBtn").disabled=false;
-      video.exporting=false;
       var wasCancelled=video.cancelled;
       video.recorder=null;
-      renderTrials();
+      finishExportUi();
       if(wasCancelled){
-        $("videoStatus").textContent="Export cancelled — no trial was used.";
+        $("videoStatus").textContent="Export cancelled.";
+        refundTrial(receipt,"the export was cancelled.");
         return;
       }
       if(!chunks.length){
-        $("videoStatus").textContent="Export produced no video in this browser. Try Chrome — no trial was used.";
+        $("videoStatus").textContent="Export produced no video in this browser. Try Chrome.";
+        refundTrial(receipt,"no video was produced.");
         return;
       }
       var blob=new Blob(chunks,{type:mime?mime.split(";")[0]:"video/webm"});
@@ -1356,17 +1698,18 @@ function startExport(snap,entry,token){
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){URL.revokeObjectURL(a.href)},6000);
       if(withVoice){
-        consumeTrial();
-        var left=trialsLeft();
+        var left=user?user.trialsLeft:0;
         $("videoStatus").textContent="Video exported ("+(blob.size/1048576).toFixed(1)+" MB "+ext.toUpperCase()+") with the "+voiceLabel(entry.voice)+" voice inside the file. "+
-          (left>0?"You have "+left+" free trial left.":"That was your last free trial — see the paid plans below; checkout is coming soon.");
+          (left>0?"You have "+left+" free trial"+(left===1?"":"s")+" left.":"That was your last free trial — see Pricing; checkout is coming soon.");
+        toast("Video exported with the "+voiceLabel(entry.voice)+" voice inside it.");
       }else{
-        $("videoStatus").textContent="Video exported ("+(blob.size/1048576).toFixed(1)+" MB "+ext.toUpperCase()+"), but the real voice could not be added this time, so it is silent with captions burned in — no trial was used. Check your connection and export again for the voice.";
+        $("videoStatus").textContent="Video exported ("+(blob.size/1048576).toFixed(1)+" MB "+ext.toUpperCase()+"), but the real voice could not be added this time, so it is silent with captions burned in. Check your connection and export again for the voice.";
+        refundTrial(receipt,"the export came out silent.");
       }
     };
     $("videoStatus").textContent=withVoice?
-      "Recording your "+total.toFixed(0)+"-second video with the "+voiceLabel(entry.voice)+" voice in real time — keep this tab open and on screen. Your free trial is used when the download completes.":
-      "The real voice could not load, so this export will be silent with captions — no trial will be used. Recording in real time, keep this tab open…";
+      "Recording your "+total.toFixed(0)+"-second video with the "+voiceLabel(entry.voice)+" voice in real time — keep this tab open and on screen.":
+      "The real voice could not load, so this export will be silent with captions and your trial will be returned. Recording in real time, keep this tab open…";
     video.recorder.start(250);
     if(source)source.start();
     animateVideo(snap,durs,function(){
@@ -1376,9 +1719,9 @@ function startExport(snap,entry,token){
     },false);
   });
 }
-
-/* download + copy + speech */
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"ad"}
+
+/* ---------- downloads + copy ---------- */
 $("downloadBtn").addEventListener("click",function(){
   update();
   var d=readData();
@@ -1389,7 +1732,8 @@ $("downloadBtn").addEventListener("click",function(){
     a.download=slug(d.business)+"-flyer-1080x"+state.height+".png";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-    $("downloadStatus").textContent="Flyer downloaded — now grab your script and caption below.";
+    $("downloadStatus").textContent="Flyer downloaded — now grab your script and caption.";
+    toast("Flyer PNG downloaded.");
   },"image/png");
 });
 $("downloadPack").addEventListener("click",function(){
@@ -1418,56 +1762,124 @@ document.querySelectorAll("[data-copy]").forEach(function(b){
     }
   });
 });
-$("speakBtn").addEventListener("click",function(){
-  var btn=$("speakBtn");
-  if(previewState.playing||previewState.loading){
-    stopPreview();
-    $("copyStatus").textContent="Preview stopped.";
+
+/* ---------- save / My Ads ---------- */
+function currentAdPayload(){
+  var d=readData();
+  return {business:d.business,category:d.category,product:d.product,price:d.price,phone:d.phone,
+    benefit:d.benefit,location:d.location,cta:d.cta,style:state.style,template:state.template,
+    theme:state.theme,voice:state.voice,scriptStyle:state.lang,
+    script:$("scriptOut").textContent,caption:$("captionOut").textContent};
+}
+function saveAd(){
+  if(!requireLogin("Create a free account to save ads to My Ads — you also get 2 free video trials.",saveAd))return;
+  var btns=[$("saveAdBtn"),$("saveCurrentBtn")];
+  btns.forEach(function(b){b.disabled=true});
+  api("/api/ads",{method:"POST",body:currentAdPayload()}).then(function(r){
+    btns.forEach(function(b){b.disabled=false});
+    if(r.ok){adsCache=null;toast("Saved to My Ads ✓ Find it any time in the My Ads tab.")}
+    else if(r.status===401){user=null;renderAccount();openAuth("Please log in again to save your ad.",saveAd)}
+    else toast(apiError(r,"Could not save your ad. Please try again."),5600);
+  }).catch(function(){
+    btns.forEach(function(b){b.disabled=false});
+    toast("Could not reach CovaAds to save — the account service may not be switched on yet.",6000);
+  });
+}
+$("saveAdBtn").addEventListener("click",saveAd);
+$("saveCurrentBtn").addEventListener("click",saveAd);
+$("refreshAdsBtn").addEventListener("click",function(){adsCache=null;loadAds()});
+
+function loadAds(){
+  var area=$("adsArea");
+  if(!user){
+    area.innerHTML='<div class="empty"><h3>Log in to see your saved ads</h3><p>Saved ads live on your free account, so they are here whenever you come back.<br>Guests can still create, preview, hear voices and download flyers.</p><button type="button" class="btn-grad" id="adsLoginBtn">Log in / create free account</button></div>';
+    $("adsLoginBtn").addEventListener("click",function(){openAuth("Create a free account to save ads — you also get 2 free video trials.",function(){loadAds()})});
     return;
   }
-  if(video.playing||video.exporting)stopVideo();
-  var text=$("scriptOut").textContent,token=++previewState.token;
-  previewState.loading=true; previewState.text=text;
-  btn.textContent="Loading voice…";
-  fetchVoice(text).then(function(entry){
-    if(token!==previewState.token)return;
-    previewState.loading=false; previewState.playing=true;
-    voicePlayer.src=entry.url;
-    try{voicePlayer.currentTime=0}catch(e){}
-    btn.textContent="■ Stop preview";
-    $("copyStatus").textContent="Playing the real "+voiceLabel(entry.voice)+" voice — the same voice that goes inside your exported video. Listening never uses a free trial.";
-    voicePlayer.onended=function(){
-      if(token===previewState.token){previewState.playing=false;btn.textContent="▶ Hear a preview"}
-    };
-    var pp=voicePlayer.play();
-    if(pp&&pp.catch)pp.catch(function(){
-      if(token===previewState.token){
-        previewState.playing=false; btn.textContent="▶ Hear a preview";
-        $("copyStatus").textContent="Your browser blocked audio playback — tap Hear a preview again.";
-      }
-    });
+  area.innerHTML='<div class="empty"><p>Loading your ads…</p></div>';
+  api("/api/ads").then(function(r){
+    if(r.ok&&r.data&&Array.isArray(r.data.ads)){adsCache=r.data.ads;renderAds()}
+    else if(r.status===401){user=null;renderAccount();loadAds()}
+    else area.innerHTML='<div class="empty"><h3>Could not load your ads</h3><p>'+esc(apiError(r))+'</p></div>';
   }).catch(function(){
-    if(token!==previewState.token)return;
-    previewState.loading=false;
-    if(window.speechSynthesis){
-      previewState.playing=true; btn.textContent="■ Stop preview";
-      $("copyStatus").textContent="The real voice could not load (check your connection) — playing your device's built-in voice instead.";
-      deviceSpeak(text,state.lang,function(){
-        if(token===previewState.token){previewState.playing=false;btn.textContent="▶ Hear a preview"}
-      });
-    }else{
-      btn.textContent="▶ Hear a preview";
-      $("copyStatus").textContent="The real voice could not load — check your connection and try again.";
-    }
+    area.innerHTML='<div class="empty"><h3>Could not reach CovaAds</h3><p>The account service may not be switched on yet. Your saved ads are safe — try Refresh in a bit.</p></div>';
   });
-});
+}
+function renderAds(){
+  var area=$("adsArea");
+  if(!adsCache||!adsCache.length){
+    area.innerHTML='<div class="empty"><h3>No saved ads yet</h3><p>Make an ad you like, then tap “Save current ad” and it will live here.</p><button type="button" class="btn-grad" data-nav="create">Create your first ad</button></div>';
+    return;
+  }
+  var html='<div class="ads-grid">';
+  adsCache.forEach(function(ad){
+    var when=ad.createdAt?new Date(ad.createdAt).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}):"";
+    html+='<article class="ad-card"><h3>'+esc(ad.product||"Untitled ad")+'</h3>'+
+      '<div class="ad-price">'+esc(ad.price||"")+'</div>'+
+      '<div class="ad-meta">'+esc(ad.business||"")+(ad.location?" · "+esc(ad.location):"")+'<br>'+
+      'Style: '+esc(ad.style||"bold")+' · Voice: '+esc(ad.voice?voiceLabel(ad.voice):"Luna")+
+      (when?'<br>Saved '+esc(when):"")+'</div>'+
+      '<div class="card-actions"><button type="button" class="btn-grad" data-load-ad="'+esc(ad.id)+'">Load ad</button>'+
+      '<button type="button" class="btn-ghost" data-delete-ad="'+esc(ad.id)+'">Delete</button></div></article>';
+  });
+  area.innerHTML=html+"</div>";
+  area.querySelectorAll("[data-load-ad]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var ad=adsCache.filter(function(a){return String(a.id)===b.dataset.loadAd})[0];
+      if(ad)applyAd(ad);
+    });
+  });
+  area.querySelectorAll("[data-delete-ad]").forEach(function(b){
+    b.addEventListener("click",function(){deleteAd(b.dataset.deleteAd,b)});
+  });
+}
+function applyAd(ad){
+  FIELDS.forEach(function(f){if(ad[f]!=null)$(f).value=ad[f]});
+  if(ad.style&&STYLES[ad.style])state.style=ad.style;
+  if(ad.template&&DRAW[ad.template])state.template=ad.template;
+  if(ad.theme&&THEMES[ad.theme])state.theme=ad.theme;
+  if(ad.scriptStyle&&["english","pidgin","hype"].indexOf(ad.scriptStyle)>=0)state.lang=ad.scriptStyle;
+  pressGroup("styleSeg","style",state.style);
+  pressGroup("templateBtns","template",state.template);
+  pressGroup("themeBtns","theme",state.theme);
+  pressGroup("scriptTabs","lang",state.lang);
+  pressGroup("videoLang","lang",state.lang);
+  if(ad.voice&&VOICES.indexOf(ad.voice)>=0)selectVoice(ad.voice);
+  showView("create");
+  update();
+  toast("Ad loaded — scenes and script rebuilt. Photo is not stored, so add one if you like.");
+}
+function deleteAd(id,btn){
+  btn.disabled=true; btn.textContent="Deleting…";
+  api("/api/ads/"+encodeURIComponent(id),{method:"DELETE"}).then(function(r){
+    if(r.ok){adsCache=(adsCache||[]).filter(function(a){return String(a.id)!==String(id)});renderAds();toast("Ad deleted.")}
+    else{btn.disabled=false;btn.textContent="Delete";toast(apiError(r,"Could not delete that ad."),5200)}
+  }).catch(function(){
+    btn.disabled=false;btn.textContent="Delete";
+    toast("Could not reach CovaAds to delete. Please try again.",5200);
+  });
+}
 
-/* start */
-initVoicePickers();
-renderTrials();
+/* ---------- start ---------- */
+try{
+  var savedVoice=localStorage.getItem("covaads_voice");
+  if(VOICES.indexOf(savedVoice)>=0)state.voice=savedVoice;
+}catch(e){}
+buildVoiceCards();
+renderAccount();
 loadPreset(PRESETS[0],false);
 renderExamples();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){update();renderExamples()});
+var startView=(location.hash||"").replace("#","");
+if(startView==="ads"||startView==="pricing")showView(startView);
+if(startView==="login")openAuth(null,null);
+api("/api/me").then(function(r){
+  if(r.ok&&r.data&&r.data.user){
+    user=r.data.user; renderAccount();
+    if($("view-ads").classList.contains("active"))loadAds();
+  }
+  /* any failure: stay in guest mode quietly */
+}).catch(function(){/* guest mode */});
+
 })();
 </script>
 </body>
