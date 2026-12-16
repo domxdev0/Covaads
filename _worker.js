@@ -1,18 +1,21 @@
-// CovaAds v2 — Cloudflare Pages advanced-mode worker.
+// CovaAds v3 — Cloudflare Pages advanced-mode worker.
+// v3 adds POST /api/generate (prompt-first AI ad writer, Workers AI text model)
+// and prompt/format/stock-clip fields on saved ads. All v2 routes unchanged.
 //
 // Routing: /api/* is handled here; everything else is served from the
 // static assets binding (env.ASSETS), i.e. index.html and friends.
 //
 // Bindings expected (see wrangler.toml / README.md):
 //   env.DB     — D1 database "covaads-db" (tables auto-created on first use)
-//   env.AI     — Workers AI (FLUX image generation)
+//   env.AI     — Workers AI (FLUX image generation + Llama text generation)
 //   env.ASSETS — Pages static assets (automatic in advanced mode)
 // Optional env var:
 //   env.IMAGE_DAILY_CAP — per-user daily AI image cap (default 10)
+//   env.GENERATE_DAILY_CAP — per-user daily AI generation cap (default 20)
 //
 // No imports, no dependencies, no secrets in code. Contract: ../CONTRACT.md.
 
-const VERSION = "v2";
+const VERSION = "v3";
 const SESSION_COOKIE = "cova_session";
 const SESSION_MAX_AGE_S = 30 * 24 * 60 * 60; // 30 days
 const PBKDF2_ITERATIONS = 100000;
@@ -21,6 +24,10 @@ const FREE_TRIALS = 2;
 const REFUND_WINDOW_MS = 30 * 60 * 1000;
 const MAX_ADS_PER_USER = 100;
 const DEFAULT_IMAGE_DAILY_CAP = 10;
+const DEFAULT_GENERATE_DAILY_CAP = 20;
+// Verified active in Cloudflare Workers AI catalog / deprecation changelog
+// (2026-12-16): the -fast Llama variants remain active.
+const TEXT_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 const IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell";
 const RATE_LIMIT_MAX_FAILURES = 10;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
@@ -44,6 +51,15 @@ const AD_FIELD_CAPS = {
   scriptStyle: 60,
   script: 2000,
   caption: 2000,
+  // v3 prompt-first fields (phone stores the generic link/handle).
+  prompt: 600,
+  format: 20,
+  ugcStyle: 30,
+  hook: 240,
+  scenes: 1600,
+  hashtags: 400,
+  imagePrompt: 500,
+  clipId: 80,
 };
 const AD_FIELDS = Object.keys(AD_FIELD_CAPS);
 // JS field name -> DB column name (only scriptStyle differs).
@@ -207,7 +223,23 @@ function ensureSchema(db) {
           count INTEGER NOT NULL DEFAULT 0,
           PRIMARY KEY (user_id, day)
         )`),
+        db.prepare(`CREATE TABLE IF NOT EXISTS generate_usage (
+          user_id TEXT NOT NULL REFERENCES users(id),
+          day TEXT NOT NULL,
+          count INTEGER NOT NULL DEFAULT 0,
+          PRIMARY KEY (user_id, day)
+        )`),
       ]);
+      // Migration: ads tables created by v2 lack the v3 columns (CREATE TABLE
+      // IF NOT EXISTS above is a no-op for them). Add any missing column.
+      const info = await db.prepare("PRAGMA table_info(ads)").all();
+      const existing = new Set((info.results || []).map((r) => r.name));
+      for (const field of AD_FIELDS) {
+        const col = AD_COLUMN[field];
+        if (!existing.has(col)) {
+          await db.prepare(`ALTER TABLE ads ADD COLUMN ${col} TEXT NOT NULL DEFAULT ''`).run();
+        }
+      }
     })();
     // Don't cache a failed init — the next request should retry.
     pending.catch(() => schemaPromises.delete(db));
@@ -619,6 +651,7 @@ async function handleImage(request, env) {
   const user = await requireUser(request, db);
   const body = await readJsonBody(request);
 
+  const imagePrompt = sanitisePromptPart(body.imagePrompt, 400);
   const product = sanitisePromptPart(body.product, 200);
   const benefit = sanitisePromptPart(body.benefit, 200);
   const category = sanitisePromptPart(body.category, 60);
@@ -662,14 +695,20 @@ async function handleImage(request, env) {
       .run()
       .catch(() => {});
 
-  const promptParts = [
+  const promptParts = imagePrompt
+    ? [
+        imagePrompt,
+        "vertical portrait composition, natural light, photorealistic, " +
+          "professional marketing shot, no text, no watermark, no logo",
+      ]
+    : [
     `Product advertising photo of ${product}`,
     category ? `(${category})` : "",
     benefit ? `highlighting: ${benefit}` : "",
     style ? `${style} style` : "",
     "vertical portrait composition, vibrant colours, studio lighting, " +
       "clean background, professional marketing shot, no text, no watermark, no logo",
-  ].filter(Boolean);
+      ].filter(Boolean);
 
   let result;
   try {
@@ -690,6 +729,133 @@ async function handleImage(request, env) {
     .first();
   const remainingToday = Math.max(cap - (usage ? usage.count : cap), 0);
   return jsonResponse(200, { image: `data:image/jpeg;base64,${base64}`, remainingToday });
+}
+
+// ---------------------------------------------------------------------------
+// POST /api/generate — prompt-first AI ad writer (Workers AI text model).
+// Login required, per-user daily cap with reserve/refund like /api/image.
+// The model is asked for strict JSON; the response is parsed defensively and
+// every field is sanitised/whitelisted. Any failure -> 503 AI_UNAVAILABLE so
+// the frontend can fall back to its local heuristic parser (never dead-ends).
+// ---------------------------------------------------------------------------
+
+const GENERATE_CATEGORIES = ["app","food","ecommerce","fitness","beauty","realestate","course","service","other"];
+const GENERATE_CTAS = ["Shop now","Download the app","Book now","Order now","Learn more","Get started","Sign up free"];
+
+function cleanGeneratedText(value, cap) {
+  if (typeof value !== "string") return "";
+  return value.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, cap);
+}
+
+function parseGeneratedAd(raw) {
+  let obj = null;
+  if (raw && typeof raw === "object") obj = raw;
+  else if (typeof raw === "string") {
+    const start = raw.indexOf("{"), end = raw.lastIndexOf("}");
+    if (start < 0 || end <= start) return null;
+    try { obj = JSON.parse(raw.slice(start, end + 1)); } catch { return null; }
+  }
+  if (!obj || typeof obj !== "object") return null;
+  const scenes = Array.isArray(obj.scenes)
+    ? obj.scenes.map((x) => cleanGeneratedText(x, 180)).filter(Boolean).slice(0, 4)
+    : [];
+  const ad = {
+    brand: cleanGeneratedText(obj.brand || obj.business, 60),
+    product: cleanGeneratedText(obj.product, 90),
+    hook: cleanGeneratedText(obj.hook, 160),
+    benefit: cleanGeneratedText(obj.benefit, 160),
+    price: cleanGeneratedText(obj.price, 40),
+    link: cleanGeneratedText(obj.link, 60),
+    location: cleanGeneratedText(obj.location, 60),
+    category: GENERATE_CATEGORIES.includes(obj.category) ? obj.category : "other",
+    cta: GENERATE_CTAS.includes(obj.cta) ? obj.cta : "Learn more",
+    scenes,
+    script: cleanGeneratedText(obj.script, 1000),
+    caption: cleanGeneratedText(obj.caption, 1000),
+    hashtags: cleanGeneratedText(
+      Array.isArray(obj.hashtags) ? obj.hashtags.join(" ") : obj.hashtags, 300),
+    imagePrompt: cleanGeneratedText(obj.imagePrompt, 400),
+  };
+  if (!ad.product || scenes.length !== 4 || !ad.script) return null;
+  if (!ad.hook) ad.hook = scenes[0];
+  if (!ad.brand) ad.brand = ad.product.split(/\s+/).slice(0, 3).join(" ");
+  if (!ad.benefit) ad.benefit = scenes[1];
+  if (!ad.caption) ad.caption = ad.hook;
+  return ad;
+}
+
+async function handleGenerate(request, env) {
+  const db = env.DB;
+  const user = await requireUser(request, db);
+  const body = await readJsonBody(request);
+  const prompt = sanitisePromptPart(body.prompt, 600);
+  if (prompt.length < 8) {
+    throw new HttpError(400, "Describe your ad in a sentence first.", "INVALID_PROMPT");
+  }
+  const format = body.format === "ugc" ? "ugc" : "ad";
+  const ugcStyle = ["review","unboxing","howto","testimonial"].includes(body.ugcStyle)
+    ? body.ugcStyle : "review";
+  const tone = ["friendly","bold","premium"].includes(body.tone) ? body.tone : "friendly";
+  if (!env.AI) {
+    throw new HttpError(503, "AI generation isn't available right now.", "AI_UNAVAILABLE");
+  }
+  const capOverride = Number.parseInt(env.GENERATE_DAILY_CAP, 10);
+  const cap = Number.isInteger(capOverride) && capOverride >= 0 ? capOverride : DEFAULT_GENERATE_DAILY_CAP;
+  const day = new Date().toISOString().slice(0, 10);
+  if (cap === 0) {
+    throw new HttpError(429, "You've used all your AI generations for today. Come back tomorrow.", "GENERATE_CAP", { remainingToday: 0 });
+  }
+  const reserve = await db
+    .prepare(
+      `INSERT INTO generate_usage (user_id, day, count) VALUES (?, ?, 1)
+       ON CONFLICT(user_id, day) DO UPDATE SET count = count + 1
+       WHERE generate_usage.count < ?`
+    )
+    .bind(user.id, day, cap)
+    .run();
+  if (!reserve.meta || reserve.meta.changes !== 1) {
+    throw new HttpError(429, "You've used all your AI generations for today. Come back tomorrow.", "GENERATE_CAP", { remainingToday: 0 });
+  }
+  const releaseReservation = () =>
+    db.prepare("UPDATE generate_usage SET count = MAX(count - 1, 0) WHERE user_id = ? AND day = ?")
+      .bind(user.id, day).run().catch(() => {});
+
+  const styleGuide = format === "ugc"
+    ? `Format: UGC-style creator video (${ugcStyle}). Scenes and script are FIRST PERSON, casual, talking-to-camera ("Okay so I tried...", "POV:", honest-review energy). Caption is in creator voice and includes #ad. imagePrompt describes a creator holding or using the product at home, selfie angle, natural light (used only if stock footage is unavailable). Never claim a real named person endorses the product.`
+    : `Format: polished ad video, ${tone} tone. Scenes: 1 hook, 2 benefit, 3 offer/price, 4 call to action. imagePrompt describes a vertical product/lifestyle advertising photo.`;
+  const system = [
+    "You are the ad writer inside CovaAds, a tool that turns one sentence into a 15-second vertical ad video for TikTok, Instagram Reels and YouTube Shorts.",
+    "The user may advertise anything: an app, restaurant, food brand, e-commerce product, fitness program, skincare, real estate, a course, or a local service.",
+    styleGuide,
+    "Prices in USD. Only include a price/offer if the user mentioned one or it is clearly implied (e.g. first month free); otherwise price is empty string. Never invent discounts, ratings, user counts or testimonials with numbers.",
+    "Respond with ONLY a JSON object, no markdown, with exactly these keys:",
+    '{"brand":"short brand name","product":"what is being advertised, max 8 words","hook":"scroll-stopping first line","benefit":"one strong benefit line","price":"$29 or First month free or empty","link":"domain or @handle if mentioned, else empty","location":"City, ST if mentioned, else empty","category":"one of app,food,ecommerce,fitness,beauty,realestate,course,service,other","cta":"one of: Shop now, Download the app, Book now, Order now, Learn more, Get started, Sign up free","scenes":["scene 1 line","scene 2 line","scene 3 line","scene 4 line with CTA"],"script":"the 4 scene lines joined as a natural 15-second voiceover","caption":"social caption without hashtags","hashtags":"6-8 hashtags separated by spaces","imagePrompt":"vertical image description, no text in image"}',
+  ].join("\n");
+
+  let result;
+  try {
+    result = await env.AI.run(TEXT_MODEL, {
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: `Ad prompt: ${prompt}` },
+      ],
+      max_tokens: 800,
+      temperature: 0.7,
+    });
+  } catch {
+    await releaseReservation();
+    throw new HttpError(503, "AI generation isn't available right now.", "AI_UNAVAILABLE");
+  }
+  const ad = parseGeneratedAd(result && (result.response ?? result));
+  if (!ad) {
+    await releaseReservation();
+    throw new HttpError(503, "AI generation isn't available right now.", "AI_UNAVAILABLE");
+  }
+  const usage = await db
+    .prepare("SELECT count FROM generate_usage WHERE user_id = ? AND day = ?")
+    .bind(user.id, day).first();
+  const remainingToday = Math.max(cap - (usage ? usage.count : cap), 0);
+  return jsonResponse(200, { ad, format, ugcStyle, remainingToday });
 }
 
 function handleHealth(env) {
@@ -721,6 +887,7 @@ const ROUTES = [
     needsDb: true,
   },
   { method: "POST", pattern: /^\/api\/image$/, handler: handleImage, needsDb: true },
+  { method: "POST", pattern: /^\/api\/generate$/, handler: handleGenerate, needsDb: true },
   { method: "GET", pattern: /^\/api\/health$/, handler: (request, env) => handleHealth(env), needsDb: false },
 ];
 

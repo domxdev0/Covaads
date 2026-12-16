@@ -1,4 +1,4 @@
-# CovaAds v2 — Cloudflare Pages configuration.
+# CovaAds v3 — Cloudflare Pages configuration.
 #
 # IMPORTANT: once this file is deployed with the site, it becomes the source
 # of truth for the Pages project configuration — binding edits in the
@@ -25,10 +25,12 @@ binding = "DB"
 database_name = "covaads-db"
 database_id = "e1a1cdcf-4dcc-4908-b31d-9e3368c01385"
 
-# Workers AI, used for FLUX ad-image generation (POST /api/image).
+# Workers AI: FLUX ad-image generation (POST /api/image) and Llama text
+# generation for the prompt-first ad writer (POST /api/generate).
 [ai]
 binding = "AI"
 
-# Optional: override the per-user daily AI image cap (default 10).
+# Optional: override per-user daily AI caps (image default 10, generate default 20).
 # [vars]
 # IMAGE_DAILY_CAP = "10"
+# GENERATE_DAILY_CAP = "20"
