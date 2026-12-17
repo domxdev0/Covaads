@@ -165,6 +165,13 @@ details.more-voices .voice-grid{margin-top:10px}
 .btn-hear:hover{background:#1e293b}
 .btn-hear:disabled{opacity:.6;cursor:wait}
 .export-line{display:flex;gap:11px;color:#334155;line-height:1.5;font-size:.95rem;margin-top:16px}
+.export-result{margin-top:18px;border:2px solid #bbf7d0;background:#f0fdf4;border-radius:16px;padding:18px}
+.export-result h3{margin:0 0 6px;font-size:1.08rem;color:#14532d}
+.export-result p{margin:0 0 14px;color:#166534;font-size:.93rem;line-height:1.5}
+.export-result a.btn-grad{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:0}
+.export-result .btn-ghost{width:100%;margin-top:10px}
+.export-progress{height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:14px;display:none}
+.export-progress i{display:block;height:100%;width:0;background:var(--grad);border-radius:999px;transition:width .25s}
 .export-line .ic{flex:none;width:26px;height:26px;border-radius:50%;background:var(--amber-bg);color:var(--amber);display:grid;place-items:center;font-size:.8rem;font-weight:900}
 .pro-line{display:flex;align-items:center;gap:12px;margin-top:20px;font-weight:700;color:#334155}
 .pro-tag{background:var(--grad);color:#fff;font-size:.78rem;font-weight:900;padding:5px 12px;border-radius:999px;letter-spacing:.05em}
@@ -335,7 +342,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:36px 0 48px;colo
     <button type="button" class="chip" data-ugc-style="howto" aria-pressed="false">How-to</button>
     <button type="button" class="chip" data-ugc-style="testimonial" aria-pressed="false">Testimonial</button>
    </div>
-   <p class="note" id="ugcNote" style="display:none;margin:0 0 14px">UGC-style video with licensed stock footage matched to your prompt — no real creator is endorsing your product. <button type="button" class="mini-btn" id="shuffleClipBtn" style="margin-left:6px">↻ Shuffle clip</button></p>
+   <p class="note" id="ugcNote" style="display:none;margin:0 0 14px">UGC-style video with licensed stock footage matched to your prompt — no real creator is endorsing your product. <span id="clipLabel"></span> <button type="button" class="mini-btn" id="shuffleClipBtn" style="margin-left:6px">↻ Different creator</button></p>
    <div class="promptbox">
     <textarea id="promptInput" maxlength="600" rows="4" aria-label="Describe your ad video" placeholder="Describe your ad video… e.g. A 15-second ad for my meal-prep app for busy professionals, first week free"></textarea>
    </div>
@@ -440,10 +447,17 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:36px 0 48px;colo
     <h2 style="font-size:1.45rem">Export</h2>
     <p class="sub" style="margin-bottom:18px">Ready for TikTok, Instagram Reels and YouTube Shorts.</p>
     <button type="button" class="btn-grad" id="exportVideoBtn" style="margin-top:0">⬇&nbsp; Export video with voice</button>
+    <div class="export-progress" id="exportProgress" aria-hidden="true"><i id="exportProgressFill"></i></div>
+    <div class="export-result" id="exportResult" hidden>
+     <h3>✅ Your video is ready</h3>
+     <p id="exportResultNote">Tap the button below to save the video file to your device.</p>
+     <a class="btn-grad" id="downloadVideoBtn" href="#" download="covaads-video.mp4">⬇&nbsp; Download video</a>
+     <button type="button" class="btn-ghost" id="shareVideoBtn" hidden>Save / share video…</button>
+    </div>
     <div class="export-line"><span class="ic" aria-hidden="true">⚡</span><span id="trialLine">1 trial will be used — you have 2 free trials left.</span></div>
     <div class="export-line"><span class="ic" aria-hidden="true">◐</span><span>Free exports include a small <strong>CovaAds watermark</strong>. Go Pro for clean HD exports.</span></div>
     <div class="pro-line"><span class="pro-tag">PRO</span><span>Pro $20/month · clean HD, no watermark</span></div>
-    <p class="note">Export records in real time with the voice inside the file — keep this tab open. The WebM file uploads to TikTok, Reels and Shorts from a computer; if an app on your phone refuses it, open it in CapCut and export.</p>
+    <p class="note" id="exportFormatNote">Export records in real time with the voice inside the file — keep this tab open and on screen. When it finishes, a big Download video button appears here so you can save the file.</p>
    </div>
   </div>
  </div>
@@ -890,42 +904,179 @@ function render(canvas,d,template,themeKey,img,wm){
    Direct asset URLs send Access-Control-Allow-Origin: *, so canvas capture
    works with crossOrigin="anonymous" and no proxy is needed. */
 var STOCK_CLIPS=[
- {id:"creator-talk",title:"Creator talking to camera",cats:["other","course","ecommerce"],styles:["review","testimonial","howto"],tags:"creator talking camera review product influencer speaking",url:"https://assets.mixkit.co/videos/42323/42323-720.mp4"},
- {id:"creator-speaker",title:"Creator recording a video",cats:["course","app","other"],styles:["howto","testimonial","review"],tags:"creator recording course teaching speaker laptop business coach",url:"https://assets.mixkit.co/videos/34486/34486-720.mp4"},
- {id:"app-phone",title:"Woman using her phone",cats:["app","other"],styles:["review","howto","testimonial"],tags:"app phone smartphone mobile software chatting texting",url:"https://assets.mixkit.co/videos/49939/49939-720.mp4"},
- {id:"business-phone",title:"Businesswoman on her phone",cats:["app","service","course"],styles:["testimonial","review"],tags:"business office professional phone saas work entrepreneur",url:"https://assets.mixkit.co/videos/311/311-720.mp4"},
- {id:"food-healthy",title:"Woman enjoying a healthy meal",cats:["food"],styles:["review","testimonial","howto"],tags:"food meal salad healthy eating restaurant lunch dinner rice bowl",url:"https://assets.mixkit.co/videos/26095/26095-720.mp4"},
- {id:"food-lunch",title:"Woman eating lunch at home",cats:["food"],styles:["review","testimonial"],tags:"food lunch kitchen eating meal prep home cooking",url:"https://assets.mixkit.co/videos/26096/26096-720.mp4"},
- {id:"beauty-tutorial",title:"Skincare tutorial with ring light",cats:["beauty"],styles:["howto","review"],tags:"skincare serum cream beauty tutorial glow routine makeup",url:"https://assets.mixkit.co/videos/50422/50422-720.mp4"},
- {id:"beauty-cream",title:"Applying skincare cream",cats:["beauty"],styles:["review","testimonial","howto"],tags:"skincare moisturizer cream face beauty self care",url:"https://assets.mixkit.co/videos/50426/50426-720.mp4"},
- {id:"unboxing",title:"Couple unboxing a package",cats:["ecommerce","other"],styles:["unboxing"],tags:"unboxing package box delivery product order arrived parcel",url:"https://assets.mixkit.co/videos/42122/42122-720.mp4"},
- {id:"unboxing-excited",title:"Excited couple opening a package",cats:["ecommerce"],styles:["unboxing","review"],tags:"unboxing package box excited delivery product shopping",url:"https://assets.mixkit.co/videos/42125/42125-720.mp4"},
- {id:"fitness-tutorial",title:"Fitness creator tutorial",cats:["fitness"],styles:["howto","review","testimonial"],tags:"fitness workout gym coach training exercise dumbbell strength",url:"https://assets.mixkit.co/videos/5053/5053-720.mp4"},
- {id:"home-clean",title:"Woman cleaning her home",cats:["service","realestate"],styles:["review","howto","testimonial"],tags:"cleaning home house service tidy living room",url:"https://assets.mixkit.co/videos/43392/43392-720.mp4"},
- {id:"home-clean-2",title:"Dancing while cleaning",cats:["service","realestate"],styles:["review","testimonial"],tags:"cleaning home house happy service",url:"https://assets.mixkit.co/videos/43393/43393-720.mp4"},
- {id:"fashion-model",title:"Fashion model showing outfit",cats:["ecommerce","beauty"],styles:["review","testimonial"],tags:"fashion clothes outfit dress style model shopping",url:"https://assets.mixkit.co/videos/52281/52281-720.mp4"}
+ {id:"creator-talk",person:"creator-talk",title:"Creator talking to camera",cats:["other","course","ecommerce"],styles:["review","testimonial","howto"],tags:"creator talking camera review product influencer speaking",url:"https://assets.mixkit.co/videos/42323/42323-720.mp4"},
+ {id:"creator-speaker",person:"creator-speaker",title:"Creator recording a video",cats:["course","app","other"],styles:["howto","testimonial","review"],tags:"creator recording course teaching speaker laptop business coach",url:"https://assets.mixkit.co/videos/34486/34486-720.mp4"},
+ {id:"app-phone",person:"app-phone",title:"Woman using her phone",cats:["app","other"],styles:["review","howto","testimonial"],tags:"app phone smartphone mobile software chatting texting",url:"https://assets.mixkit.co/videos/49939/49939-720.mp4"},
+ {id:"business-phone",person:"business-phone",title:"Businesswoman on her phone",cats:["app","service","course"],styles:["testimonial","review"],tags:"business office professional phone saas work entrepreneur",url:"https://assets.mixkit.co/videos/311/311-720.mp4"},
+ {id:"food-healthy",person:"food-woman",title:"Woman enjoying a healthy meal",cats:["food"],styles:["review","testimonial","howto"],tags:"food meal salad healthy eating restaurant lunch dinner rice bowl",url:"https://assets.mixkit.co/videos/26095/26095-720.mp4"},
+ {id:"food-lunch",person:"food-woman",title:"Woman eating lunch at home",cats:["food"],styles:["review","testimonial"],tags:"food lunch kitchen eating meal prep home cooking",url:"https://assets.mixkit.co/videos/26096/26096-720.mp4"},
+ {id:"beauty-tutorial",person:"beauty-woman",title:"Skincare tutorial with ring light",cats:["beauty"],styles:["howto","review"],tags:"skincare serum cream beauty tutorial glow routine makeup",url:"https://assets.mixkit.co/videos/50422/50422-720.mp4"},
+ {id:"beauty-cream",person:"beauty-woman",title:"Applying skincare cream",cats:["beauty"],styles:["review","testimonial","howto"],tags:"skincare moisturizer cream face beauty self care",url:"https://assets.mixkit.co/videos/50426/50426-720.mp4"},
+ {id:"unboxing",person:"unboxing-couple",title:"Couple unboxing a package",cats:["ecommerce","other"],styles:["unboxing"],tags:"unboxing package box delivery product order arrived parcel",url:"https://assets.mixkit.co/videos/42122/42122-720.mp4"},
+ {id:"unboxing-excited",person:"unboxing-couple",title:"Excited couple opening a package",cats:["ecommerce"],styles:["unboxing","review"],tags:"unboxing package box excited delivery product shopping",url:"https://assets.mixkit.co/videos/42125/42125-720.mp4"},
+ {id:"fitness-tutorial",person:"fitness-creator",title:"Fitness creator tutorial",cats:["fitness"],styles:["howto","review","testimonial"],tags:"fitness workout gym coach training exercise dumbbell strength",url:"https://assets.mixkit.co/videos/5053/5053-720.mp4"},
+ {id:"home-clean",person:"cleaning-woman",title:"Woman cleaning her home",cats:["service","realestate"],styles:["review","howto","testimonial"],tags:"cleaning home house service tidy living room",url:"https://assets.mixkit.co/videos/43392/43392-720.mp4"},
+ {id:"home-clean-2",person:"cleaning-woman",title:"Dancing while cleaning",cats:["service","realestate"],styles:["review","testimonial"],tags:"cleaning home house happy service",url:"https://assets.mixkit.co/videos/43393/43393-720.mp4"},
+ {id:"fashion-model",person:"fashion-model",title:"Fashion model showing outfit",cats:["ecommerce","beauty"],styles:["review","testimonial"],tags:"fashion clothes outfit dress style model shopping",url:"https://assets.mixkit.co/videos/52281/52281-720.mp4"},
+ {id:"podcast-man-mic",person:"podcast-man-mic",title:"Man speaking into studio microphone",cats:["course", "other"],styles:["testimonial", "review", "howto"],tags:"podcast microphone course coach talking studio man headphones",url:"https://assets.mixkit.co/videos/2955/2955-720.mp4"},
+ {id:"podcast-mature-woman",person:"podcast-mature-woman",title:"Mature woman talking on podcast",cats:["course", "other"],styles:["testimonial", "review"],tags:"podcast microphone mature woman talking course coach interview",url:"https://assets.mixkit.co/videos/52191/52191-720.mp4"},
+ {id:"older-man-chess",person:"older-man-chess",title:"Older man portrait at chess board",cats:["other", "course"],styles:["testimonial", "review"],tags:"older senior man portrait chess testimonial trust wisdom",url:"https://assets.mixkit.co/videos/49910/49910-720.mp4"},
+ {id:"app-man-office-phone",person:"app-man-office-phone",title:"Man on phone in office",cats:["app", "course", "service"],styles:["review", "testimonial", "howto"],tags:"app phone office man glasses saas business software call",url:"https://assets.mixkit.co/videos/44751/44751-720.mp4"},
+ {id:"app-man-smiling-phone",person:"app-man-smiling-phone",title:"Man smiling at his phone",cats:["app", "other", "ecommerce"],styles:["review", "testimonial"],tags:"app phone smartphone man smiling social messages shopping",url:"https://assets.mixkit.co/videos/41167/41167-720.mp4"},
+ {id:"app-woman-kitchen-phone",person:"app-woman-kitchen-phone",title:"Woman with phone in kitchen",cats:["app", "food", "other"],styles:["review", "testimonial", "howto"],tags:"app phone kitchen woman smartphone recipe home smiling camera",url:"https://assets.mixkit.co/videos/4820/4820-720.mp4"},
+ {id:"app-man-earphones",person:"app-man-earphones",title:"Man on call with earphones",cats:["app", "other"],styles:["testimonial", "review"],tags:"app phone earphones call man talking portrait",url:"https://assets.mixkit.co/videos/39818/39818-720.mp4"},
+ {id:"creator-woman-outdoors",person:"creator-woman-outdoors",title:"Woman filming herself outdoors",cats:["other", "app", "course"],styles:["review", "testimonial", "howto"],tags:"creator vlog outdoors woman hat braids phone selfie talking",url:"https://assets.mixkit.co/videos/2743/2743-720.mp4"},
+ {id:"food-man-cooking",person:"food-man-cooking",title:"Man cooking at home",cats:["food"],styles:["howto", "review", "testimonial"],tags:"food cooking kitchen man stove meal recipe home chef",url:"https://assets.mixkit.co/videos/12165/12165-720.mp4"},
+ {id:"food-man-blender",person:"food-man-blender",title:"Man making a green smoothie",cats:["food", "fitness"],styles:["howto", "review"],tags:"food smoothie blender healthy juice man kitchen protein",url:"https://assets.mixkit.co/videos/901/901-720.mp4"},
+ {id:"food-couple-pizza",person:"food-couple-pizza",title:"Couple eating pizza outdoors",cats:["food"],styles:["review", "testimonial"],tags:"food pizza restaurant couple eating dinner cafe table",url:"https://assets.mixkit.co/videos/44025/44025-720.mp4"},
+ {id:"food-older-pastry-chef",person:"food-older-pastry-chef",title:"Older pastry chef at oven",cats:["food", "service"],styles:["howto", "testimonial", "review"],tags:"food bakery pastry chef oven cake older woman professional",url:"https://assets.mixkit.co/videos/50031/50031-720.mp4"},
+ {id:"food-woman-lunch-prep",person:"food-woman-lunch-prep",title:"Woman preparing lunch",cats:["food"],styles:["howto", "review"],tags:"food lunch meal prep kitchen woman cooking eggs morning",url:"https://assets.mixkit.co/videos/42908/42908-720.mp4"},
+ {id:"fitness-man-squats",person:"fitness-man-squats",title:"Man doing dumbbell squats",cats:["fitness"],styles:["howto", "review", "testimonial"],tags:"fitness gym man dumbbell squats muscle workout strength",url:"https://assets.mixkit.co/videos/52082/52082-720.mp4"},
+ {id:"fitness-man-dumbbell",person:"fitness-man-dumbbell",title:"Man training with dumbbell",cats:["fitness"],styles:["howto", "review"],tags:"fitness gym man dumbbell reps training coach workout",url:"https://assets.mixkit.co/videos/40788/40788-720.mp4"},
+ {id:"fitness-couple-gym",person:"fitness-couple-gym",title:"Man and woman training together",cats:["fitness"],styles:["howto", "testimonial", "review"],tags:"fitness gym couple dumbbell training workout together",url:"https://assets.mixkit.co/videos/44413/44413-720.mp4"},
+ {id:"fitness-woman-yoga",person:"fitness-woman-yoga",title:"Woman doing yoga at home",cats:["fitness"],styles:["howto", "review", "testimonial"],tags:"fitness yoga woman home stretch wellness pilates routine",url:"https://assets.mixkit.co/videos/43722/43722-720.mp4"},
+ {id:"beauty-woman-face-cream",person:"beauty-woman-face-cream",title:"Woman applying face cream",cats:["beauty"],styles:["howto", "review", "testimonial"],tags:"beauty skincare cream face woman glow routine serum",url:"https://assets.mixkit.co/videos/51185/51185-720.mp4"},
+ {id:"beauty-woman-lip-makeup",person:"beauty-woman-lip-makeup",title:"Woman applying lip makeup",cats:["beauty", "ecommerce"],styles:["howto", "review"],tags:"beauty makeup lipstick lips woman closeup cosmetics",url:"https://assets.mixkit.co/videos/39681/39681-720.mp4"},
+ {id:"beauty-makeup-artist",person:"beauty-makeup-artist",title:"Makeup artist at work",cats:["beauty", "service"],styles:["howto", "review", "testimonial"],tags:"beauty makeup artist salon highlighter cosmetics service",url:"https://assets.mixkit.co/videos/40541/40541-720.mp4"},
+ {id:"beauty-woman-mirror-makeup",person:"beauty-woman-mirror-makeup",title:"Woman doing makeup in mirror",cats:["beauty"],styles:["howto", "review"],tags:"beauty makeup mirror morning routine woman cosmetics",url:"https://assets.mixkit.co/videos/42919/42919-720.mp4"},
+ {id:"unboxing-woman-box",person:"unboxing-woman-box",title:"Woman opening a box at home",cats:["ecommerce", "realestate", "other"],styles:["unboxing", "review"],tags:"unboxing box package delivery woman home moving product",url:"https://assets.mixkit.co/videos/2300/2300-720.mp4"},
+ {id:"unboxing-delivery-door",person:"unboxing-delivery-door",title:"Parcel delivered to her door",cats:["ecommerce", "service"],styles:["unboxing", "review", "testimonial"],tags:"delivery parcel package door woman order arrived ecommerce",url:"https://assets.mixkit.co/videos/31297/31297-720.mp4"},
+ {id:"service-man-cleaning",person:"service-man-cleaning",title:"Man cleaning and singing at home",cats:["service", "realestate"],styles:["review", "testimonial", "howto"],tags:"cleaning home service man mop house tidy happy",url:"https://assets.mixkit.co/kikkrz6o0a705qypwu8m5pdtjj3y"},
+ {id:"service-barber",person:"service-barber",title:"Barber cutting a client's hair",cats:["service", "beauty"],styles:["howto", "review", "testimonial"],tags:"barber haircut salon grooming man beard service shop",url:"https://assets.mixkit.co/videos/43241/43241-720.mp4"},
+ {id:"home-couple-terrace",person:"home-couple-terrace",title:"Couple chatting at beach house",cats:["realestate", "other"],styles:["testimonial", "review"],tags:"home house terrace couple real estate lifestyle porch",url:"https://assets.mixkit.co/videos/44523/44523-720.mp4"},
+ {id:"home-couple-dancing",person:"home-couple-dancing",title:"Couple dancing at home",cats:["realestate", "other"],styles:["testimonial", "review"],tags:"home house couple dancing living room happy lifestyle",url:"https://assets.mixkit.co/videos/8753/8753-720.mp4"},
+ {id:"home-mature-couple",person:"home-mature-couple",title:"Mature couple in the park",cats:["realestate", "other"],styles:["testimonial", "review"],tags:"mature couple older park home lifestyle testimonial trust",url:"https://assets.mixkit.co/xfjdbs6rv5kletloehkbzb1rf1n1"},
+ {id:"fashion-man-urban",person:"fashion-man-urban",title:"Man modelling streetwear",cats:["ecommerce", "beauty"],styles:["review", "testimonial"],tags:"fashion man streetwear denim cap outfit model style",url:"https://assets.mixkit.co/videos/1236/1236-720.mp4"},
+ {id:"fashion-woman-dress-store",person:"fashion-woman-dress-store",title:"Woman modelling dress in store",cats:["ecommerce", "beauty"],styles:["review", "testimonial"],tags:"fashion dress woman store clothes outfit shopping model",url:"https://assets.mixkit.co/videos/805/805-720.mp4"},
+ {id:"fashion-man-model",person:"fashion-man-model",title:"Man modelling fashion poses",cats:["ecommerce", "beauty"],styles:["review", "testimonial"],tags:"fashion man model outfit clothing poses style brand",url:"https://assets.mixkit.co/35a7yjz42xfkef9gxysbx1qj08dm"}
 ];
 function clipById(id){return STOCK_CLIPS.filter(function(c){return c.id===id})[0]||null}
-function pickClip(prompt,category,style){
-  var text=(" "+(prompt||"")+" ").toLowerCase(), best=null,bestScore=-1;
-  STOCK_CLIPS.forEach(function(c){
-    var score=0;
-    if(c.cats.indexOf(category)>=0)score+=6;
-    if(c.styles.indexOf(style)>=0)score+=3;
-    c.tags.split(" ").forEach(function(w){if(w.length>3&&text.indexOf(w)>=0)score+=2});
-    if(score>bestScore){bestScore=score;best=c}
-  });
-  return best||STOCK_CLIPS[0];
+function clipPerson(c){return c.person||c.id}
+/* Recently used clips/characters, so consecutive UGC generations do not
+   keep landing on the same face. Persisted across visits. */
+var RECENT_CLIPS_KEY="covaads_recent_clips_v1";
+function recentClips(){
+  try{var v=JSON.parse(localStorage.getItem(RECENT_CLIPS_KEY)||"[]");return Array.isArray(v)?v:[]}
+  catch(e){return []}
 }
+function rememberClip(clip){
+  if(!clip)return;
+  try{
+    var list=recentClips().filter(function(id){return id!==clip.id});
+    list.unshift(clip.id);
+    localStorage.setItem(RECENT_CLIPS_KEY,JSON.stringify(list.slice(0,10)));
+  }catch(e){}
+}
+function scoreClip(c,text,category,style){
+  var score=0;
+  if(c.cats.indexOf(category)>=0)score+=6;
+  if(c.styles.indexOf(style)>=0)score+=3;
+  var tagHits=0;
+  c.tags.split(" ").forEach(function(w){if(w.length>3&&text.indexOf(w)>=0)tagHits++});
+  score+=Math.min(tagHits,4)*3;
+  return score;
+}
+/* Candidate pool: category matches first (widened to style/tag matches only
+   when a category has too few clips), best scores first. */
+function clipPool(prompt,category,style){
+  var text=(" "+(prompt||"")+" ").toLowerCase();
+  var scored=STOCK_CLIPS.map(function(c){return {clip:c,score:scoreClip(c,text,category,style)}})
+    .sort(function(a,b){return b.score-a.score});
+  var best=scored[0].score;
+  /* Near-best matches first, but widen until there are at least 4 different
+     people to choose from — a category with one face must not mean the
+     same character every time. */
+  var thresholds=[best-5,best-8,6,3,1,0];
+  var pool=scored;
+  for(var i=0;i<thresholds.length;i++){
+    pool=scored.filter(function(x){return x.score>=thresholds[i]});
+    var persons={};
+    pool.forEach(function(x){persons[clipPerson(x.clip)]=1});
+    if(Object.keys(persons).length>=4)break;
+  }
+  return pool.length?pool:scored;
+}
+function chooseFromPool(pool,avoidIds,avoidPersons,currentPerson,currentId){
+  var tiers=[
+    function(x){return avoidIds.indexOf(x.clip.id)<0&&avoidPersons.indexOf(clipPerson(x.clip))<0},
+    function(x){return clipPerson(x.clip)!==currentPerson},
+    function(x){return x.clip.id!==currentId},
+    function(){return true}
+  ];
+  var options=[];
+  for(var t=0;t<tiers.length;t++){
+    options=pool.filter(tiers[t]);
+    if(options.length)break;
+  }
+  /* Weighted random among matches: same prompt, different creator each
+     time instead of one deterministic winner. */
+  /* Sharply favour the best matches; widened-pool clips only win when
+     avoidance rules out the category favourites. */
+  var bestScore=options[0].score;
+  options.forEach(function(x){if(x.score>bestScore)bestScore=x.score});
+  function weight(x){return Math.pow(2,x.score-bestScore)}
+  var total=0;
+  options.forEach(function(x){total+=weight(x)});
+  var r=Math.random()*total;
+  for(var i=0;i<options.length;i++){
+    r-=weight(options[i]);
+    if(r<=0)return options[i].clip;
+  }
+  return options[options.length-1].clip;
+}
+function pickClip(prompt,category,style){
+  var pool=clipPool(prompt,category,style);
+  var recent=recentClips();
+  var avoidIds=recent.slice(0,3);
+  var avoidPersons=recent.slice(0,3).map(function(id){
+    var c=clipById(id); return c?clipPerson(c):id;
+  });
+  if(typeof state!=="undefined"&&state.clipId){
+    avoidIds.push(state.clipId);
+    var cur=clipById(state.clipId);
+    if(cur)avoidPersons.push(clipPerson(cur));
+  }
+  var curClip=(typeof state!=="undefined")?clipById(state.clipId):null;
+  var clip=chooseFromPool(pool,avoidIds,avoidPersons,curClip?clipPerson(curClip):"",curClip?curClip.id:"");
+  rememberClip(clip);
+  return clip;
+}
+function shuffleClip(prompt,category,style){
+  var pool=clipPool(prompt,category,style);
+  var current=(typeof state!=="undefined")?clipById(state.clipId):null;
+  var avoidIds=current?[current.id]:[];
+  var avoidPersons=current?[clipPerson(current)]:[];
+  /* Shuffle must visibly change the person, so widen the pool if the
+     near-best set only contains the current character. */
+  var others=pool.filter(function(x){return clipPerson(x.clip)!==avoidPersons[0]});
+  if(others.length<2){
+    var text=(" "+(prompt||"")+" ").toLowerCase();
+    pool=STOCK_CLIPS.map(function(c){return {clip:c,score:scoreClip(c,text,category,style)}})
+      .filter(function(x){return x.score>0})
+      .sort(function(a,b){return b.score-a.score});
+  }
+  var clip=chooseFromPool(pool,avoidIds,avoidPersons,current?clipPerson(current):"",current?current.id:"");
+  rememberClip(clip);
+  return clip;
+}
+window.__covaPickClip=pickClip;
+window.__covaShuffleClip=shuffleClip;
+window.__covaStockClips=STOCK_CLIPS;
+window.__covaClipDebug=function(){return {clipState:clipState,src:clipVideo.currentSrc,
+  readyState:clipVideo.readyState,networkState:clipVideo.networkState,
+  error:clipVideo.error&&clipVideo.error.code,videoWidth:clipVideo.videoWidth,
+  clipId:(typeof state!=="undefined")?state.clipId:""}};
 var clipVideo=document.createElement("video");
 clipVideo.crossOrigin="anonymous"; clipVideo.muted=true; clipVideo.loop=true;
 clipVideo.playsInline=true; clipVideo.preload="auto";
 var clipState={id:"",ready:false,failed:false};
 function loadClip(clip){
   if(!clip)return;
-  if(clipState.id===clip.id&&clipState.ready)return;
-  clipState={id:clip.id,ready:false,failed:false};
+  if(clipState.id===clip.id&&(clipState.ready||clipState.loading))return;
+  clipState={id:clip.id,ready:false,failed:false,loading:true,url:clip.url};
   state.clipId=clip.id;
+  var lbl=document.getElementById("clipLabel");
+  if(lbl)lbl.textContent="Clip: "+clip.title+".";
   clipVideo.src=clip.url;
   clipVideo.load();
 }
@@ -933,14 +1084,19 @@ clipVideo.addEventListener("loadeddata",function(){
   try{clipVideo.currentTime=Math.min(1.2,(clipVideo.duration||2)/3)}catch(e){}
 });
 clipVideo.addEventListener("seeked",function(){
-  clipState.ready=true; clipState.failed=false;
+  clipState.ready=true; clipState.failed=false; clipState.loading=false;
   if(state.format==="ugc"&&!video.playing&&!video.exporting)update();
 });
 clipVideo.addEventListener("canplay",function(){
+  clipState.loading=false;
   if(!clipState.ready){clipState.ready=true;if(state.format==="ugc"&&!video.playing&&!video.exporting)update()}
 });
 clipVideo.addEventListener("error",function(){
-  clipState.ready=false; clipState.failed=true;
+  /* Ignore aborts from a superseded clip load — they are not failures of
+     the clip the user is actually looking at. */
+  if(clipVideo.error&&clipVideo.error.code===1)return;
+  if(clipState.url&&clipVideo.currentSrc&&clipVideo.currentSrc!==clipState.url)return;
+  clipState.ready=false; clipState.failed=true; clipState.loading=false;
   if(state.format==="ugc"){
     $("genStatus").textContent="That stock clip could not load, so we are using a designed visual instead. Shuffle the clip or add your own photo under Refine.";
     if(!video.playing&&!video.exporting)update();
@@ -1734,13 +1890,16 @@ function stopVideo(message){
   if(video.bufferSource){try{video.bufferSource.stop()}catch(e){}video.bufferSource=null}
   if(video.recorder&&video.recorder.state!=="inactive"){video.cancelled=true;video.recorder.stop()}
   video.exporting=false;
+  if(typeof setExportProgress==="function")setExportProgress(null);
   $("exportVideoBtn").disabled=false;
   setPlayIcon(false);
   if(message)$("videoStatus").textContent=message;
 }
-function animateVideo(snap,durs,onDone,deviceVoice){
+function animateVideo(snap,durs,onDone,deviceVoice,onProgress){
   if(snap.format==="ugc"&&snap.clipReady&&snap.photoSource!=="photo"){
-    try{clipVideo.currentTime=0}catch(e){}
+    /* Don't force a seek to 0 — seeking stalls the first frames of the
+       recording. Only rewind if the clip is about to end; it loops anyway. */
+    try{if(clipVideo.duration&&clipVideo.currentTime>clipVideo.duration-1)clipVideo.currentTime=0}catch(e){}
     var cp=clipVideo.play(); if(cp&&cp.catch)cp.catch(function(){});
   }
   var total=durs.reduce(function(a,b){return a+b},0);
@@ -1762,6 +1921,10 @@ function animateVideo(snap,durs,onDone,deviceVoice){
     }
     var idx=drawVideoFrame(elapsed,snap,durs);
     if(idx!==lastIdx){lastIdx=idx;setSceneDots(idx)}
+    if(onProgress)onProgress(Math.min(1,elapsed/total),elapsed,total);
+    if(snap.format==="ugc"&&snap.clipReady&&clipVideo.paused&&!clipVideo.ended){
+      var rp=clipVideo.play(); if(rp&&rp.catch)rp.catch(function(){});
+    }
     if(video.captureTrack&&video.captureTrack.requestFrame)video.captureTrack.requestFrame();
     if(deviceVoice&&idx!==video.spoken){video.spoken=idx;deviceSpeak(snap.lines[idx],snap.tone)}
     $("videoProgressFill").style.width=(elapsed/total*100)+"%";
@@ -1819,7 +1982,101 @@ $("generateBtn").addEventListener("click",function(){
   },false);
 });
 
-/* ---------- export (trial consume -> record -> refund on failure/silent) ---------- */
+/* ---------- export (trial consume -> record -> refund on failure/silent) ----------
+   MP4 first: phones, TikTok, Reels and Shorts all accept MP4, while many
+   phone apps refuse WebM. Only fall back to WebM when the browser cannot
+   record MP4. The finished file is offered through a persistent
+   "Download video" button (auto-download after a long async recording is
+   blocked by mobile browsers because it is no longer a user gesture). */
+function pickExportMime(withVoice){
+  if(typeof MediaRecorder==="undefined"||!MediaRecorder.isTypeSupported)return null;
+  function supported(m){try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}}
+  /* 1) True H.264/AAC MP4 — plays everywhere (phones, TikTok, Reels).
+        Only trust MP4 when an explicit avc1/h264 codec string is accepted:
+        some Chrome builds accept plain "video/mp4" but mux VP9/Opus into
+        it, which iPhones refuse — worse than an honest WebM. */
+  var mp4=withVoice?[
+    "video/mp4;codecs=avc1.640028,mp4a.40.2",
+    "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+    "video/mp4;codecs=avc1,mp4a.40.2",
+    "video/mp4;codecs=h264,aac"
+  ]:[
+    "video/mp4;codecs=avc1.640028",
+    "video/mp4;codecs=avc1.42E01E",
+    "video/mp4;codecs=avc1",
+    "video/mp4;codecs=h264"
+  ];
+  for(var i=0;i<mp4.length;i++)
+    if(supported(mp4[i]))return {mime:mp4[i],ext:"mp4"};
+  /* 2) WebM (VP9/VP8 + Opus) — Chrome/Firefox/Android. */
+  var webm=withVoice?[
+    "video/webm;codecs=vp9,opus",
+    "video/webm;codecs=vp8,opus",
+    "video/webm"
+  ]:[
+    "video/webm;codecs=vp9",
+    "video/webm;codecs=vp8",
+    "video/webm"
+  ];
+  for(var j=0;j<webm.length;j++)
+    if(supported(webm[j]))return {mime:webm[j],ext:"webm"};
+  /* 3) Plain MP4 only (Safari records real H.264/AAC this way and has no
+        WebM recording, so this branch is effectively Safari). */
+  if(supported("video/mp4"))return {mime:"video/mp4",ext:"mp4"};
+  return null;
+}
+function exportSupported(){
+  var cv=$("videoCanvas");
+  return !!(cv&&cv.captureStream&&typeof MediaRecorder!=="undefined");
+}
+window.__covaPickExportMime=pickExportMime;
+document.addEventListener("DOMContentLoaded",function(){
+  var note=$("exportFormatNote"); if(!note)return;
+  if(!exportSupported()){
+    note.textContent="Video export is not supported in this browser. Try Chrome on Android or a computer — or update Safari. Previews and flyers still work here, and no trial is used until a video records.";
+    return;
+  }
+  var p=pickExportMime(true);
+  note.textContent="Export records in real time with the voice inside the file — keep this tab open and on screen. "+
+    (p&&p.ext==="mp4"?"Your browser records MP4, which uploads straight to TikTok, Reels and Shorts.":
+     "Your browser records WebM (it cannot record MP4); it uploads to TikTok, Reels and Shorts from a computer, and most phones can open it in CapCut.")+
+    " When it finishes, a big Download video button appears here.";
+});
+var lastExportUrl=null,lastExportFile=null;
+function clearExportResult(){
+  var box=$("exportResult"); if(box)box.hidden=true;
+  if(lastExportUrl){try{URL.revokeObjectURL(lastExportUrl)}catch(e){} lastExportUrl=null}
+  lastExportFile=null;
+}
+function showExportResult(blob,ext,filename,note){
+  clearExportResult();
+  lastExportUrl=URL.createObjectURL(blob);
+  try{lastExportFile=new File([blob],filename,{type:blob.type})}catch(e){lastExportFile=null}
+  var a=$("downloadVideoBtn");
+  a.href=lastExportUrl; a.download=filename;
+  a.innerHTML="⬇&nbsp; Download video ("+ext.toUpperCase()+" · "+(blob.size/1048576).toFixed(1)+" MB)";
+  $("exportResultNote").textContent=note;
+  var share=$("shareVideoBtn");
+  var canShare=false;
+  try{canShare=!!(lastExportFile&&navigator.canShare&&navigator.canShare({files:[lastExportFile]}))}catch(e){}
+  share.hidden=!canShare;
+  $("exportResult").hidden=false;
+  /* Try to start the download straight away; if the browser blocks it
+     (common on phones after a long recording), the button above stays
+     there so one tap saves the file. The blob URL is kept alive. */
+  try{a.click()}catch(e){}
+  try{$("exportResult").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}
+}
+$("shareVideoBtn").addEventListener("click",function(){
+  if(!lastExportFile)return;
+  navigator.share({files:[lastExportFile],title:"My CovaAds video"}).catch(function(){});
+});
+function setExportProgress(frac){
+  var bar=$("exportProgress"),fill=$("exportProgressFill");
+  if(frac==null){bar.style.display="none";fill.style.width="0%";return}
+  bar.style.display="block";
+  fill.style.width=Math.round(Math.max(0,Math.min(1,frac))*100)+"%";
+}
 function blobArrayBuffer(blob){
   if(blob.arrayBuffer)return blob.arrayBuffer();
   return new Promise(function(resolve,reject){
@@ -1847,23 +2104,47 @@ function refundTrial(receipt,why){
     }).catch(function(){});
 }
 $("exportVideoBtn").addEventListener("click",function(){
-  if(video.exporting)return;
+  if(video.exporting)return; /* also blocks double-click double-consume */
   if(!requireLogin("Create a free account to export — you get 2 free trials with the real voice inside the video.",function(){$("exportVideoBtn").click()}))return;
-  var cv=$("videoCanvas");
-  if(!cv.captureStream||typeof MediaRecorder==="undefined"){
-    $("videoStatus").textContent="Video export is not supported in this browser (Safari often blocks it). Try Chrome on desktop or Android — the preview and flyer still work here, and no trial was used.";
+  if(!exportSupported()){
+    $("videoStatus").textContent="Video export is not supported in this browser, so no trial was used. Try Chrome on Android or a computer — or update Safari to the latest version. The preview and flyer still work here.";
     toast("Export is not supported in this browser — try Chrome. No trial used.",6000);
     return;
   }
   stopPreview();
   if(video.playing)stopVideo();
-  var token=++video.loadToken;
+  clearExportResult();
+  /* UGC export must record the moving creator clip, not a still fallback:
+     give the clip a chance to load before any trial is consumed. */
+  if(state.format==="ugc"&&state.photoSource!=="photo"&&!clipState.ready&&!clipState.failed){
+    var waitBtn=$("exportVideoBtn");
+    waitBtn.disabled=true; waitBtn.innerHTML="Loading creator clip…";
+    $("videoStatus").textContent="Loading the creator clip for your UGC video…";
+    var waited=0;
+    var waitTimer=setInterval(function(){
+      waited+=250;
+      if(clipState.ready||clipState.failed||waited>=10000){
+        clearInterval(waitTimer);
+        waitBtn.disabled=false; waitBtn.innerHTML="⬇&nbsp; Export video with voice";
+        $("exportVideoBtn").click();
+      }
+    },250);
+    return;
+  }
+  var token=video.loadToken;
+  video.exporting=true; video.cancelled=false;
   var btn=$("exportVideoBtn");
   btn.disabled=true; btn.innerHTML="Checking your trials…";
+  setExportProgress(0.02);
+  function bail(msg){
+    video.exporting=false; setExportProgress(null);
+    btn.disabled=false; btn.innerHTML="⬇&nbsp; Export video with voice";
+    if(msg)toast(msg,6000);
+  }
   api("/api/trials/consume",{method:"POST"}).then(function(r){
-    if(token!==video.loadToken)return;
+    if(token!==video.loadToken){bail();return}
     if(!r.ok){
-      btn.disabled=false; btn.innerHTML="⬇&nbsp; Export video with voice";
+      bail();
       if(r.status===401){user=null;renderAccount();openAuth("Please log in again to export.",null);return}
       if(r.data&&r.data.code==="NO_TRIALS"){
         setTrials(0);
@@ -1877,23 +2158,22 @@ $("exportVideoBtn").addEventListener("click",function(){
     setTrials(r.data.trialsLeft);
     var receipt=r.data.receipt;
     var snap=currentSnap(),text=snap.lines.join(" ");
-    video.exporting=true; video.cancelled=false;
-    btn.innerHTML="Recording… keep this tab open";
+    btn.innerHTML="Loading the voice…";
     $("videoStatus").textContent="Loading the "+voiceLabel(state.voice)+" voice for your video…";
     fetchVoice(text).then(function(entry){
-      if(token!==video.loadToken){refundTrial(receipt,"the export was cancelled.");return}
+      if(token!==video.loadToken){bail();refundTrial(receipt,"the export was cancelled.");return}
       startExport(snap,entry,token,receipt);
     }).catch(function(){
-      if(token!==video.loadToken){refundTrial(receipt,"the export was cancelled.");return}
+      if(token!==video.loadToken){bail();refundTrial(receipt,"the export was cancelled.");return}
       startExport(snap,null,token,receipt);
     });
   }).catch(function(){
-    btn.disabled=false; btn.innerHTML="⬇&nbsp; Export video with voice";
-    toast("Could not reach CovaAds to check your trials — the account service may not be switched on yet. No trial was used.",6500);
+    bail("Could not reach CovaAds to check your trials — check your connection and try again. No trial was used.");
   });
 });
 function finishExportUi(){
   video.exporting=false; video.captureTrack=null; video.bufferSource=null;
+  setExportProgress(null);
   var btn=$("exportVideoBtn");
   btn.disabled=false; btn.innerHTML="⬇&nbsp; Export video with voice";
   setPlayIcon(false);
@@ -1915,6 +2195,20 @@ function startExport(snap,entry,token,receipt){
     }).catch(function(){return null});
   }
   audioSetup.then(function(audio){
+    var settled=false, watchdog=null, stopGuard=null;
+    function fail(message,why){
+      if(settled)return; settled=true;
+      clearTimeout(watchdog); clearTimeout(stopGuard);
+      try{if(video.recorder&&video.recorder.state!=="inactive")video.recorder.stop()}catch(e){}
+      video.recorder=null;
+      if(video.bufferSource){try{video.bufferSource.stop()}catch(e){}}
+      video.playing=false; cancelAnimationFrame(video.raf);
+      try{clipVideo.pause()}catch(e){}
+      finishExportUi();
+      $("videoStatus").textContent=message;
+      toast(message,6500);
+      refundTrial(receipt,why);
+    }
     if(token!==video.loadToken){finishExportUi();refundTrial(receipt,"the export was cancelled.");return}
     var withVoice=!!(entry&&audio);
     var durs=withVoice?scaledDurations(snap.lines,entry.duration+0.5):sceneDurations(snap.lines);
@@ -1922,7 +2216,7 @@ function startExport(snap,entry,token,receipt){
     var canvasStream;
     try{canvasStream=cv.captureStream(30)}catch(e){
       finishExportUi();
-      $("videoStatus").textContent="This browser refused to record the video. Try Chrome.";
+      $("videoStatus").textContent="This browser refused to record the video, so your trial was returned. Try Chrome on Android or a computer.";
       refundTrial(receipt,"the browser could not record.");
       return;
     }
@@ -1937,66 +2231,96 @@ function startExport(snap,entry,token,receipt){
       stream=new MediaStream(canvasStream.getVideoTracks().concat(dest.stream.getAudioTracks()));
       video.bufferSource=source;
     }
-    var candidates=withVoice?
-      ["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"]:
-      ["video/webm;codecs=vp8","video/webm;codecs=vp9","video/webm","video/mp4"];
-    var mime=candidates.filter(function(m){
-      try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}
-    })[0];
-    var ext=(mime&&mime.indexOf("mp4")>=0)?"mp4":"webm";
+    var picked=pickExportMime(withVoice);
     var chunks=[];
     try{
-      video.recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:7000000,audioBitsPerSecond:128000}:undefined);
+      video.recorder=new MediaRecorder(stream,picked?
+        {mimeType:picked.mime,videoBitsPerSecond:6000000,audioBitsPerSecond:128000}:
+        {videoBitsPerSecond:6000000,audioBitsPerSecond:128000});
     }catch(e){
-      finishExportUi();
-      $("videoStatus").textContent="This browser refused to record the video. Try Chrome.";
-      refundTrial(receipt,"the browser could not record.");
-      return;
+      /* Codec string rejected despite isTypeSupported — retry with defaults
+         and read the real format back from recorder.mimeType. */
+      try{video.recorder=new MediaRecorder(stream)}catch(e2){
+        finishExportUi();
+        $("videoStatus").textContent="This browser refused to record the video, so your trial was returned. Try Chrome on Android or a computer.";
+        refundTrial(receipt,"the browser could not record.");
+        return;
+      }
     }
-    video.recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
-    video.recorder.onerror=function(){
-      $("videoStatus").textContent="This browser could not record the video. Try Chrome on Android or a computer.";
+    var recorder=video.recorder;
+    recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+    recorder.onerror=function(){
+      fail("Recording failed in this browser, so your trial was returned. Please tap Export to try again — Chrome on Android or a computer works best.",
+           "the recording failed.");
     };
-    video.recorder.onstop=function(){
+    recorder.onstop=function(){
+      if(settled)return; settled=true;
+      clearTimeout(watchdog); clearTimeout(stopGuard);
       var wasCancelled=video.cancelled;
       video.recorder=null;
       finishExportUi();
       if(wasCancelled){
-        $("videoStatus").textContent="Export cancelled.";
+        $("videoStatus").textContent="Export cancelled — your trial was returned.";
         refundTrial(receipt,"the export was cancelled.");
         return;
       }
-      if(!chunks.length){
-        $("videoStatus").textContent="Export produced no video in this browser. Try Chrome.";
+      var actualMime=(recorder.mimeType||(picked&&picked.mime)||"video/webm").split(";")[0];
+      var ext=actualMime.indexOf("mp4")>=0?"mp4":(actualMime.indexOf("webm")>=0?"webm":"mp4");
+      var blob=new Blob(chunks,{type:actualMime});
+      if(!chunks.length||blob.size<20000){
+        $("videoStatus").textContent="The export produced no usable video in this browser, so your trial was returned. Please tap Export to try again, or use Chrome.";
+        toast("Export produced no video — trial returned. Tap Export to retry.",6500);
         refundTrial(receipt,"no video was produced.");
         return;
       }
-      var blob=new Blob(chunks,{type:mime?mime.split(";")[0]:"video/webm"});
-      var d=readData(),a=document.createElement("a");
-      a.href=URL.createObjectURL(blob);
-      a.download=slug(d.business)+"-video-ad-9x16."+ext;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){URL.revokeObjectURL(a.href)},6000);
+      var d=readData();
+      var filename="covaads-"+slug(d.business)+"-"+(snap.format==="ugc"?"ugc-video":"ad-video")+"."+ext;
       if(withVoice){
         var left=user?user.trialsLeft:0;
-        $("videoStatus").textContent="Video exported ("+(blob.size/1048576).toFixed(1)+" MB "+ext.toUpperCase()+") with the "+voiceLabel(entry.voice)+" voice inside the file. "+
-          (left>0?"You have "+left+" free trial"+(left===1?"":"s")+" left.":"That was your last free trial — Pro is $20/month when checkout opens.");
-        toast("Video exported with the "+voiceLabel(entry.voice)+" voice inside it.");
+        var note="Your "+total.toFixed(0)+"-second "+ext.toUpperCase()+" video ("+(blob.size/1048576).toFixed(1)+" MB) has the "+
+          voiceLabel(entry.voice)+" voice inside it. If the download did not start by itself, tap Download video. "+
+          (left>0?"You have "+left+" free trial"+(left===1?"":"s")+" left.":
+                  "That was your last free trial — Pro is $20/month when checkout opens.");
+        showExportResult(blob,ext,filename,note);
+        $("videoStatus").textContent="✅ Video ready — tap Download video in the Export panel to save the "+ext.toUpperCase()+" file.";
+        toast("Your video is ready — tap Download video to save it.");
       }else{
-        $("videoStatus").textContent="Video exported ("+(blob.size/1048576).toFixed(1)+" MB "+ext.toUpperCase()+"), but the real voice could not be added this time, so it is silent with captions burned in. Check your connection and export again for the voice.";
+        var snote="This "+ext.toUpperCase()+" video ("+(blob.size/1048576).toFixed(1)+" MB) came out silent because the real voice could not be added, so your trial was returned. You can still download it, or check your connection and export again for the voice.";
+        showExportResult(blob,ext,filename,snote);
+        $("videoStatus").textContent="Video ready but silent — trial returned. Tap Download video to save it, or export again for the voice.";
         refundTrial(receipt,"the export came out silent.");
       }
     };
     $("videoStatus").textContent=withVoice?
-      "Recording your "+total.toFixed(0)+"-second video with the "+voiceLabel(entry.voice)+" voice in real time — keep this tab open and on screen.":
+      "Recording your "+total.toFixed(0)+"-second video with the "+voiceLabel(entry.voice)+" voice in real time — keep this tab open and on screen. A Download video button will appear here when it is done.":
       "The real voice could not load, so this export will be silent with captions and your trial will be returned. Recording in real time, keep this tab open…";
-    video.recorder.start(250);
-    if(source)source.start();
+    var btn=$("exportVideoBtn");
+    btn.innerHTML="Recording… 0% — keep this tab open";
+    setExportProgress(0.01);
+    try{recorder.start(250)}catch(e){
+      fail("This browser refused to start recording, so your trial was returned. Try Chrome on Android or a computer.",
+           "the browser could not record.");
+      return;
+    }
+    if(source){try{source.start()}catch(e){}}
+    /* Watchdog: export must never hang. Stop the recorder shortly after the
+       script ends even if the animation callback is lost (tab throttling),
+       and fail+refund if onstop never arrives. */
+    watchdog=setTimeout(function(){
+      try{if(recorder.state!=="inactive")recorder.stop()}catch(e){}
+      stopGuard=setTimeout(function(){
+        fail("The export timed out in this browser, so your trial was returned. Please tap Export to try again and keep the tab on screen.",
+             "the export timed out.");
+      },8000);
+    },Math.ceil(total*1000)+6000);
     animateVideo(snap,durs,function(){
       setTimeout(function(){
-        if(video.recorder&&video.recorder.state!=="inactive")video.recorder.stop();
-      },300);
-    },false);
+        try{if(recorder.state!=="inactive")recorder.stop()}catch(e){}
+      },350);
+    },false,function(frac){
+      setExportProgress(frac);
+      btn.innerHTML="Recording… "+Math.round(frac*100)+"% — keep this tab open";
+    });
   });
 }
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"ad"}
@@ -2200,12 +2524,9 @@ $("ugcStyleChips").addEventListener("click",function(e){
 });
 $("shuffleClipBtn").addEventListener("click",function(){
   var d=readData();
-  var pool=STOCK_CLIPS.filter(function(c){return c.cats.indexOf(d.category)>=0||c.styles.indexOf(state.ugcStyle)>=0});
-  if(pool.length<2)pool=STOCK_CLIPS;
-  var i=pool.map(function(c){return c.id}).indexOf(state.clipId);
-  var next=pool[(i+1)%pool.length];
+  var next=shuffleClip(state.prompt||$("promptInput").value,d.category,state.ugcStyle);
   loadClip(next);
-  $("genStatus").textContent="Stock clip: "+next.title+" (licensed footage).";
+  $("genStatus").textContent="New creator clip: "+next.title+" (licensed footage). Shuffle again for a different person.";
   update();
 });
 PROMPT_EXAMPLES.forEach(function(p){

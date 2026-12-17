@@ -15,7 +15,7 @@
 //
 // No imports, no dependencies, no secrets in code. Contract: ../CONTRACT.md.
 
-const VERSION = "v3";
+const VERSION = "v3.1";
 const SESSION_COOKIE = "cova_session";
 const SESSION_MAX_AGE_S = 30 * 24 * 60 * 60; // 30 days
 const PBKDF2_ITERATIONS = 100000;

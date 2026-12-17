@@ -132,10 +132,21 @@ All responses JSON. Errors: `{error, code?}`. Full contract in
 | `POST /api/image` | ✓ | AI scene image (FLUX.1 Schnell, optional `imagePrompt`) → `{image: data URI, remainingToday}`. Daily cap 10/user → 429 `IMAGE_CAP`; AI down → 503. |
 | `GET /api/health` | — | `{ok, version, bindings}` — cheap, never 500s. |
 
-Export flow: frontend consumes a trial first (gets a receipt), records the
-video with voice (UGC stock clip plays muted under the captions), and
-refunds with the receipt if recording fails or falls back to silent — so
-users only pay a trial for a successful voiced export.
+Export flow: frontend checks recording support *before* consuming a trial,
+then consumes a trial (gets a receipt), records the video with voice (UGC
+stock clip plays muted under the captions), and refunds with the receipt if
+recording fails, times out, produces no usable file, or falls back to
+silent — so users only pay a trial for a successful voiced export.
+Format is MP4 (H.264/AAC) whenever the browser can truly record it —
+explicit `avc1` codec strings only, because some Chrome builds accept plain
+`video/mp4` but mux VP9/Opus into it, which iPhones refuse; those fall back
+to honest WebM (VP9/VP8 + Opus), and Safari's plain-MP4 path is used when
+WebM recording is unavailable. The finished file is offered via a persistent
+**Download video** button (plus Save/share where `navigator.share` supports
+files): auto-download after a long async recording is blocked on mobile
+browsers, so the button — with format, size and a kept-alive blob URL — is
+the reliable path. Progress %, a watchdog timeout, and plain-English
+retry errors are built in; double-clicks cannot double-consume.
 
 ## Security notes
 
@@ -181,11 +192,15 @@ users only pay a trial for a successful voiced export.
   UTC midnight; slots are reserved before the model call and refunded on
   failure. Guests generate locally (heuristic parser + template/stock
   visuals) with no AI cost.
-- **UGC footage** is a small curated stock library (14 clips); matching is
-  keyword/category based, so niche prompts get the closest generic creator
-  clip. Users can shuffle clips or upload their own photo/video still.
+- **UGC footage** is a curated stock library (45 clips, 41 distinct people);
+  matching is keyword/category based with rotation that avoids repeating
+  the same character on consecutive generations, so niche prompts get the
+  closest generic creator clip. Users can shuffle to a different creator
+  or upload their own photo/video still.
   The person in the footage is a stock model, not an endorser — the UI
   says so.
-- **Export** records in real time (WebM; best in Chrome). Safari may not
-  support recording — the UI says so before consuming a trial.
+- **Export** records in real time. MP4 (H.264/AAC) where the browser
+  supports it, WebM otherwise — the Export panel states which format the
+  current browser will produce. Older Safari may not support recording at
+  all — the UI says so before consuming a trial.
 - Sessions last 30 days with no "log out everywhere" UI.
